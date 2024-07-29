@@ -45,16 +45,12 @@ const Navbar = () => {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>
                       <Link href="/pyqs">
-                        <p className="block px-4 py-2 hover:bg-gray-700">
-                          PYQs
-                        </p>
+                        <p className="block px-4 py-2">PYQs</p>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem>
                       <Link href="/syllabus">
-                        <p className="block px-4 py-2 hover:bg-gray-700">
-                          SYLLABUS
-                        </p>
+                        <p className="block px-4 py-2">SYLLABUS</p>
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
