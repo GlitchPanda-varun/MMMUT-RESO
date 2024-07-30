@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/carousel";
 
 const images = [
+  "https://www.mmmut.xyz/eventassets/1.jpeg",
   "https://www.mmmut.xyz/eventassets/7.jpeg",
   "https://www.mmmut.xyz/eventassets/8.jpeg",
   "https://www.mmmut.xyz/eventassets/9.jpeg",
