@@ -98,6 +98,7 @@ export default function CarouselPlugin() {
             </div>
             <div class="absolute right-0 top-0 h-24 w-24 rounded-2xl bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--primary))] opacity-60 blur-3xl"></div>
           </div>
+          {/*  */}
           {/* <div className="w-auto">
             <div className="w-auto border-[1px] rounded-3xl p-4">
               <div className="p-3 justify-center flex pt-12">
