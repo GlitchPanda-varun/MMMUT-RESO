@@ -176,15 +176,15 @@ const Navbar = () => {
                   <div className="absolute left-1/2 bottom-full transform -translate-x-1/2 border-[10px] border-transparent border-t-white"></div>
                 </div>
               </div>
-              <button className="ml-4 bg-transparent border border-white hover:bg-white hover:text-black text-white font-bold py-2 px-4 rounded-3xl transition-colors duration-500">
+              <button className="ml-4 bg-transparent border border-white hover:bg-white hover:text-black text-white font-bold py-2 px-4 rounded-3xl transition-colors duration-500 group">
                 <Link href="/Login">
-                  <div className="pl-3 pr-4 group">
+                  <div className="pl-3 pr-4">
                     <div className="flex gap-2">
                       <span>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 448 512"
-                          className="w-6 h-6 group-hover:fill-black transition-colors duration-500"
+                          className="w-6 h-6 group-hover:fill-black transition-colors duration-200"
                           fill="white"
                         >
                           <path d="M224 224a96 96 0 1 0 0-192 96 96 0 1 0 0 192zm128-96A128 128 0 1 1 96 128a128 128 0 1 1 256 0zM185.6 418.1l-57.2-76.3C72.6 358.8 32 410.7 32 472l0 8 384 0 0-8c0-61.3-40.6-113.2-96.4-130.1l-57.2 76.3c-19.2 25.6-57.6 25.6-76.8 0zM132.1 307.8c5.8-1.3 11.7 1.2 15.3 5.9l63.9 85.2c6.4 8.5 19.2 8.5 25.6 0l63.9-85.2c3.6-4.7 9.5-7.2 15.3-5.9C391.4 324.3 448 391.5 448 472l0 8c0 17.7-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32l0-8c0-80.5 56.6-147.7 132.1-164.1z" />
