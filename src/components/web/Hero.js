@@ -3,16 +3,16 @@ import React from "react";
 const Hero = () => {
   return (
     <section
-      className="hero w-full"
+      className="hero w-full h-screen  flex flex-col justify-center items-center text-white"
       style={{
         background:
           "url('https://firebasestorage.googleapis.com/v0/b/indi-rp.appspot.com/o/mmmut.xyz%2Fpublic%2FBackground.png?alt=media&token=405ad950-7a2b-468c-9d0d-5877a8e5ee93') no-repeat center center/cover",
         backgroundBlendMode: "multiply",
       }}
     >
-      <div className="p-4 md:p-12 h-full w-full flex flex-col justify-center items-center">
+      <div className="p-5 h-full w-full flex flex-col justify-center items-center">
         <div className="p-2 w-full text-center flex flex-col gap-3">
-          <div className="p-5 flex flex-wrap justify-center">
+          <div className="p-5 flex flex-wrap justify-center mb-12">
             <span className="font-semibold p-4 text-lg md:text-xl border border-gray-100 rounded-3xl tracking-widest">
               Our website has welcomed over 7,000 visitors! Thank you for your
               support and engagement
@@ -77,7 +77,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="h-screen"></div>
+          {/* <div className="h-screen"></div> */}
           <div className="pb-8">
             <div className="p-5 flex flex-wrap flex-col justify-center gap-1">
               <span className="font-semibold text-lg md:text-xl tracking-wider">

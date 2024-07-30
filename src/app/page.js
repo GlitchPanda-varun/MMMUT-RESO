@@ -5,7 +5,7 @@ import Navbar from "@/components/web/Navbar";
 export default function Home() {
   return (
     <>
-      <Hero></Hero>
+      <Hero />
     </>
   );
 }
