@@ -79,7 +79,7 @@ const Profile = () => {
                   <span>Department: {user.department}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span>Father's Name: {user.fathername}</span>
+                  <span>Father Name: {user.fathername}</span>
                 </div>
               </CardContent>
             </Card>
