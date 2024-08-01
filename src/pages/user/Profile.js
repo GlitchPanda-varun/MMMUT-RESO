@@ -41,10 +41,15 @@ const Profile = () => {
       <Navbar></Navbar>
       <div className="w-full max-w-3xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center space-y-6">
-          <div className="flex flex-col items-center space-y-4">
-            <Avatar className="w-24 mt-12 h-24">
+          <div className="flex flex-col items-center space-y-4 ">
+            <p className="mt-12 text-muted-foreground max-w-md font-semibold text-center">
+              MADAN MOHAN MALVIYA UNIVERSITY OF TECHNOLOGY
+            </p>
+            <Avatar className="mt-4 w-24 h-24 rounded-full border-[1px]">
               <AvatarImage />
-              <AvatarFallback>{user.avatar}</AvatarFallback>
+              <AvatarFallback>
+                <img src={user.avatar} alt={user.name} />
+              </AvatarFallback>
             </Avatar>
             <div className="text-center space-y-1">
               <h1 className="text-2xl font-bold">{user.name}</h1>
@@ -55,9 +60,6 @@ const Profile = () => {
               </p>
               <p className="text-muted-foreground">Semester: {user.semester}</p>
             </div>
-            <p className="text-muted-foreground max-w-md font-semibold text-center">
-              MADAN MOHAN MALVIYA UNIVERSITY OF TECHNOLOGY
-            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
             <Card>
@@ -67,12 +69,49 @@ const Profile = () => {
               <CardContent className="grid gap-2">
                 <div className="flex items-center gap-2">
                   <span>Email: {user.email}</span>
+                  <span>
+                    {user.isEmailVerified ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 512 512"
+                        className="w-5 h-5"
+                        fill="green"
+                      >
+                        <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM363.3 203.3c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L224 297.4l-52.7-52.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l64 64c6.2 6.2 16.4 6.2 22.6 0l128-128z" />
+                      </svg>
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 512 512"
+                        className="w-5 h-5"
+                        fill="red"
+                      >
+                        <path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+                      </svg>
+                    )}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span prefetch={false}>
-                    Email Verification:{" "}
-                    {user.isEmailVerified ? "Done" : "Not Done"}
-                  </span>
+                  <span prefetch={false}>Email Verification: </span>
+                  {user.isEmailVerified ? (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 512 512"
+                      className="w-5 h-5"
+                      fill="green"
+                    >
+                      <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM363.3 203.3c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L224 297.4l-52.7-52.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l64 64c6.2 6.2 16.4 6.2 22.6 0l128-128z" />
+                    </svg>
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 512 512"
+                      className="w-5 h-5"
+                      fill="red"
+                    >
+                      <path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+                    </svg>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
