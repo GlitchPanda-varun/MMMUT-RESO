@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function JobCard({ data }) {
     const timestamp = data.datePosted;
     const date = new Date(timestamp);
-    console.log(date);
+    // console.log(date);
 
     
     const months = [
@@ -15,11 +15,8 @@ export default function JobCard({ data }) {
     const day = date.getDate();
     const monthIndex = date.getMonth();
     const year = date.getFullYear();
-    console.log(day,monthIndex,year);
 
     const formattedDate = `${day} ${months[monthIndex]} ${year}`;
-    console.log(formattedDate);
-
     return (
     <div key={data?._id} className="bg-[#1f2c41]  text-white rounded-2xl transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35] ">
         <div className="flex gap-2  items-center p-6">
@@ -43,10 +40,7 @@ export default function JobCard({ data }) {
 
             </div>
         </div>
-        <div className="flex justify-between items-center p-6"><span className="text-xs text-gray-500">Posted on {formattedDate}</span> <button onClick={(e) => {
-      e.preventDefault();
-      window.location.href=data.detailsLink;
-      }} className=" bg-purple-700  text-sm p-2 px-5 rounded-full ">Details</button>
+        <div className="flex justify-between items-center p-6"><span className="text-xs text-gray-500">Posted on {formattedDate}</span> <Link className=" bg-purple-700  text-sm p-2 px-5 rounded-full " href={data.detailsLink}>Details</Link>
         </div>
     </div>
     )

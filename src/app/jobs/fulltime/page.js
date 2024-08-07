@@ -3,11 +3,11 @@
 import { Tabs, Tab } from "@nextui-org/react";
 import { usePathname } from "next/navigation";
 import JobCard from "@/jobsComponent/JobCard";
-import { useEffect, useState } from "react";
+import { useEffect, useState,useCallback } from "react";
 import Link from "next/link";
 
 export default function JobOpportunitiesSlug() {
-    const [internJobs, setInternJobs] = useState([]);
+    const [fulltimeJobs, setFulltimeJobs] = useState([]);
     const [filteredJobs, setFilteredJobs] = useState([]);
     const [selectedBatch, setSelectedBatch] = useState("All");
     const [selectedOrder, setSelectedOrder] = useState("Recent");
@@ -17,30 +17,27 @@ export default function JobOpportunitiesSlug() {
         const storedData = localStorage.getItem('jobsData');
         if (storedData) {
             const jobs = JSON.parse(storedData);
-            const internJobs = jobs.filter(job => job.serviceType === "Fulltime");
-            setInternJobs(internJobs);
-            setFilteredJobs(internJobs);
+            const fulltimeJobs = jobs.filter(job => job.serviceType === "Fulltime");
+            setFulltimeJobs(fulltimeJobs);
+            setFilteredJobs(fulltimeJobs);
         } else {
+            setFulltimeJobs([]);
+            setFilteredJobs([]);
             console.error('No data found in local storage.');
         }
     }, []);
 
+
+    const filterAndSortJobs = useCallback(() => {
+        const filteredSortedData = fulltimeJobs
+            .filter(item => selectedBatch === "All" || item.batch.includes(selectedBatch))
+            .sort((a, b) => selectedOrder === "Recent" ? new Date(b.datePosted) - new Date(a.datePosted) : new Date(a.datePosted) - new Date(b.datePosted));
+        setFilteredJobs(filteredSortedData);
+    }, [selectedBatch, selectedOrder, fulltimeJobs]);
+
     useEffect(() => {
         filterAndSortJobs();
-    }, [selectedBatch, selectedOrder, internJobs]);
-
-    const filterAndSortJobs = () => {
-        let filteredData = selectedBatch === "All" ? internJobs : internJobs.filter(item => item.batch.includes(selectedBatch));
-        
-        const sortedData = filteredData.slice();
-        if (selectedOrder === "Recent") {
-            sortedData.sort((a, b) => new Date(b.datePosted) - new Date(a.datePosted));
-        } else if (selectedOrder === "Oldest") {
-            sortedData.sort((a, b) => new Date(a.datePosted) - new Date(b.datePosted));
-        }
-        
-        setFilteredJobs(sortedData);
-    };
+    }, [filterAndSortJobs]);
 
     const handleBatchChange = (event) => {
         setSelectedBatch(event.target.value);

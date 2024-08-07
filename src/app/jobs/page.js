@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import JobCard from "@/jobsComponent/JobCard";
 import Link from "next/link";
-// import DataStored from "../imp/DataStored";
 
 export default function JobOpportunities() {
     const fetchDataAndStore = async () => {
@@ -16,37 +15,38 @@ export default function JobOpportunities() {
             }
             const result = await response.json();
             const data = result.jobs;
-
             // Transform the data without datePosted
             const transformedData = data.map(item => ({
                 ...item,
                 batch: item.batch.split(' ').map(batch => batch.trim()),
             }));
-
             // Store data in local storage
             const storageData = transformedData;
             localStorage.setItem('jobsData', JSON.stringify(storageData));
-
             return transformedData;
         } catch (error) {
             console.error('Error fetching or processing data:', error);
             return [];
         }
     };
-
     const pathname = usePathname();
     const [selectedBatch, setSelectedBatch] = useState("All");
     const [selectedOrder, setSelectedOrder] = useState("Recent");
-    const [all, setAll] = useState([]);
+    const [allJobs, setAllJobs] = useState([]);
 
     useEffect(() => {
-        const storedData = localStorage.getItem('jobsData');
-        if (storedData) {
-            const parsedData = JSON.parse(storedData);
-            setAll(parsedData);
-            console.log('Data loaded from local storage:', parsedData);
-        } else {
-            fetchDataAndStore().then(data => setAll(data));
+        try {
+            const storedData = localStorage.getItem('jobsData');
+            if (storedData) {
+                const parsedData = JSON.parse(storedData);
+                setAllJobs(parsedData);
+                // console.log('Data loaded from local storage:', parsedData);
+            } else {
+                fetchDataAndStore().then(data => setAllJobs(data));
+            }
+        } catch (error) {
+            console.error('Error parsing JSON data from local storage:', error);
+            fetchDataAndStore().then(data => setAllJobs(data));
         }
     }, []);
 
@@ -59,7 +59,7 @@ export default function JobOpportunities() {
         setSelectedOrder(event.target.value);
     };
 
-    const filteredData = selectedBatch === "All" ? all : all.filter(item => item.batch.includes(selectedBatch));
+    const filteredData = selectedBatch === "All" ? allJobs : allJobs.filter(item => item.batch.includes(selectedBatch));
 
     const sortedData = [...filteredData];
     if (selectedOrder === "Recent") {
