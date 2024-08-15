@@ -80,7 +80,17 @@ const Navbar = () => {
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <Link href="/syllabus">
-                          <p className="block px-4 py-2">SYLLABUS</p>
+                          <p className="block px-4 py-2">Syllabus</p>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <Link href="/notes">
+                          <p className="block px-4 py-2">Notes</p>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <Link href="/assignments">
+                          <p className="block px-4 py-2">Assignments</p>
                         </Link>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -90,6 +100,9 @@ const Navbar = () => {
                   </Link>
                   <Link href="/placement">
                     <p className="hover:text-gray-300">Placement</p>
+                  </Link>
+                  <Link href="/notices">
+                    <p className="hover:text-gray-300">Notices</p>
                   </Link>
                 </div>
               </div>

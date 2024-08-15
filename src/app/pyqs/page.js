@@ -1,6 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from 'react-toastify';
+import { Button } from "@/components/ui/button";
+import { ClipLoader } from 'react-spinners';
 
 export default function Pyqs() {
   const [course, setCourse] = useState('');
@@ -10,6 +19,7 @@ export default function Pyqs() {
   const [type, setPaperType] = useState('');
   const [Pyqs, setPyqs] = useState(null);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     // Reset error state when any field changes
@@ -17,6 +27,7 @@ export default function Pyqs() {
 
     // Trigger the API call only if all fields are selected
     if (course && session && department && semester && type) {
+      setLoading(true);
       const queryParams = new URLSearchParams({
         course,
         session,
@@ -28,6 +39,7 @@ export default function Pyqs() {
       // Fetch the data from the API using GET request
       fetch(`https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`)
         .then((response) => {
+          setLoading(false);
           if (!response.ok) {
             throw new Error('Network response was not ok');
           }
@@ -40,144 +52,125 @@ export default function Pyqs() {
           } else {
             setPyqs(null);
             setError('Data not available');
+            toast.error('Previous year question papers not found');
           }
         })
         .catch((error) => {
+          setLoading(false);
           console.error('Error fetching data:', error);
           setPyqs(null);
           setError('Google is not available');
+          toast.error('Error fetching data');
         });
     }
   }, [course, session, department, semester, type]);
 
+  const handleSelection = (setter) => (value) => {
+    setter(value);
+  };
+
   return (
-    <div className="p-4">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gray-100 rounded-lg">
-        <div className="inline-block w-full md:w-auto">
-          <label className="block text-gray-700 font-bold mb-2" htmlFor="course">
-            Select your course
-          </label>
-          <select
-            id="course"
-            value={course}
-            onChange={(e) => setCourse(e.target.value)}
-            className="block w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Select your course</option>
-            <option value="Btech">BTECH</option>
-            <option value="MCA">MCA</option>
-            <option value="BPharma">BPharma</option>
-            <option value="BBA">BBA</option>
-            <option value="MBA">MBA</option>
-            <option value="MTech">MTech</option>
-          </select>
+    <>
+      <div className="p-4">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gray-100 rounded-lg">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>{course || 'Select your course'}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('Btech')}>BTECH</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('MCA')}>MCA</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('BPharma')}>BPharma</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('BBA')}>BBA</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('MBA')}>MBA</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setCourse)('MTech')}>MTech</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>{session || 'Select your session'}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => handleSelection(setSession)('2021-2025')}>2021-2025</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSession)('2022-2026')}>2022-2026</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>{department || 'Select your branch'}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('CSE')}>CSE</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('IT')}>IT</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('ECE')}>ECE</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('CHE')}>Chemical Engineering</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('CE')}>Civil Engineering</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setDepartment)('ME')}>ME</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>{semester || 'Select semester'}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('1')}>Semester 1</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('2')}>Semester 2</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('3')}>Semester 3</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('4')}>Semester 4</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('5')}>Semester 5</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('6')}>Semester 6</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('7')}>Semester 7</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setSemester)('8')}>Semester 8</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>{type || 'Select paper'}</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={() => handleSelection(setPaperType)('MINOR-1')}>MINOR-1</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setPaperType)('MINOR-2')}>MINOR-2</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleSelection(setPaperType)('MAJOR')}>MAJOR</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
-        <div className="inline-block w-full md:w-auto">
-          <label className="block text-gray-700 font-bold mb-2" htmlFor="session">
-            Select your session
-          </label>
-          <select
-            id="session"
-            value={session}
-            onChange={(e) => setSession(e.target.value)}
-            className="block w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Select your session</option>
-            <option value="2021-2025">2021-2025</option>
-            <option value="2022-2026">2022-2026</option>
-          </select>
-        </div>
-
-        <div className="inline-block w-full md:w-auto">
-          <label className="block text-gray-700 font-bold mb-2" htmlFor="branch">
-            Select your branch
-          </label>
-          <select
-            id="department"
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-            className="block w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Select your branch</option>
-            <option value="CSE">CSE</option>
-            <option value="IT">IT</option>
-            <option value="ECE">ECE</option>
-            <option value="CHE">Chemical Engneering</option>
-            <option value="CE">Civil Engneering</option>
-            <option value="ME">ME</option>
-          </select>
-        </div>
-
-        <div className="inline-block w-full md:w-auto">
-          <label className="block text-gray-700 font-bold mb-2" htmlFor="semester">
-            Select semester
-          </label>
-          <select
-            id="semester"
-            value={semester}
-            onChange={(e) => setSemester(e.target.value)}
-            className="block w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Select semester</option>
-            <option value="1">Semester 1</option>
-            <option value="2">Semester 2</option>
-            <option value="3">Semester 3</option>
-            <option value="4">Semester 4</option>
-            <option value="5">Semester 5</option>
-            <option value="6">Semester 6</option>
-            <option value="7">Semester 7</option>
-            <option value="8">Semester 8</option>
-          </select>
-        </div>
-
-        <div className="inline-block w-full md:w-auto">
-          <label className="block text-gray-700 font-bold mb-2" htmlFor="paper">
-            Select paper
-          </label>
-          <select
-            id="type"
-            value={type}
-            onChange={(e) => setPaperType(e.target.value)}
-            className="block w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="">Select paper</option>
-            <option value="MINOR-1">MINOR-1</option>
-            <option value="MINOR-2">MINOR-2</option>
-            <option value="MAJOR">MAJOR</option>
-          </select>
-        </div>
-      </div>
-
-      {Pyqs ? (
-        <div className="container mx-auto p-4">
-          <h1 className="text-2xl font-bold text-center mb-4">Pyqs</h1>
-          <div className="bg-white shadow-lg rounded-lg overflow-hidden">
-            <iframe
-              src={Pyqs}
-              className="w-full h-screen"
-              frameBorder="0"
-              scrolling="no"
-              sandbox="allow-same-origin allow-scripts"
-              allowFullScreen
-            ></iframe>
+        {loading ? (
+          <div className="flex justify-center items-center">
+            <ClipLoader />
           </div>
-        </div>
-      ) : error ? (
-        <div className="container mx-auto p-4">
-          <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
-          <p className="text-center text-red-600">{error}</p>
-        </div>
-      ) : null}
-    </div>
+        ) : Pyqs ? (
+          <div className="container mx-auto p-4">
+            <h1 className="text-2xl font-bold text-center mb-4">Pyqs</h1>
+            <div className="bg-white shadow-lg rounded-lg overflow-hidden">
+              <iframe
+                src={Pyqs}
+                className="w-full h-screen"
+                frameBorder="0"
+                scrolling="no"
+                sandbox="allow-same-origin allow-scripts"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </div>
+        ) : error ? (
+          <div className="container mx-auto p-4">
+            <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
+            <p className="text-center text-red-600">{error}</p>
+            <div className="flex justify-center mt-4">
+              <img 
+                src="https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif" 
+                alt="Error" 
+                className="w-68 h-56"
+              />
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </>
   );
 }
-
-
-
-
-
-
-
-
-
