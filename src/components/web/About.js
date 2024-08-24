@@ -24,10 +24,9 @@ const About = () => {
                 ongoing development by providing students with thorough notes,
                 previous year questions, and necessary academic resources.
                 <br />
-                &quot;We are a team of students, passionate about technology,
+                We are a team of students, passionate about technology,
                 contributing to the student community through our technical
-                skills and knowledge, empowering students&apos; academic
-                journey.&quot;
+                skills and knowledge, empowering students academic journey.
               </p>
             </div>
           </div>

@@ -27,8 +27,7 @@ const About = () => {
                 <br />
                 We are a team of students, passionate about technology,
                 contributing to the student community through our technical
-                skills and knowledge, empowering students&apos; academic
-                journey.
+                skills and knowledge, empowering students academic journey.
               </p>
             </div>
           </div>
