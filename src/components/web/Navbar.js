@@ -33,6 +33,7 @@ const Navbar = () => {
   const handleLogout = (e) => {
     try {
       localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("user");
       localStorage.removeItem("userName");
       localStorage.setItem("isLoggedIn", false);
       router.push("/auth/Login");
