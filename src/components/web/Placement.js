@@ -1,5 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
-//  npm run dev
 import React from "react";
 
 const About = () => {
@@ -20,7 +18,7 @@ const About = () => {
               <p className="text-center p-4 text-3xl font-semibold text-[#d3dce1]">
                 About us
               </p>
-              <p className="pt-2  sm:text-sm md:text-[14px] lg:text-base text-white font-thin text-ellipsis">
+              <p className="pt-2 sm:text-sm md:text-[14px] lg:text-base text-white font-thin text-ellipsis">
                 At <span className="text-[#efefe5]">MMMUT. XYZ</span>, <br />
                 Our vision is establishing an approachable and stimulating
                 learning environment that fosters academic excellence and
@@ -29,7 +27,8 @@ const About = () => {
                 <br />
                 We are a team of students, passionate about technology,
                 contributing to the student community through our technical
-                skills and knowledge, empowering students' academic journey.
+                skills and knowledge, empowering students&apos; academic
+                journey.
               </p>
             </div>
           </div>
