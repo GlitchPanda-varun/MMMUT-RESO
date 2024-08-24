@@ -68,72 +68,63 @@ export default function AssignmentSection() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#240046] to-[#10002B] text-white p-4">
+    <div className="flex flex-col min-h-screen bg-gradient-to-r from-[#21153a] via-[#110034] to-[#09001E] text-white p-4">
       <h1 className="text-3xl font-bold text-center mb-8">Assignments</h1>
 
       <div className="flex flex-col lg:flex-row flex-1 gap-4">
         {/* Assignments List */}
         <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col max-h-[88vh] overflow-hidden">
           <div className="p-4 flex-1 overflow-auto">
-            <div className="mb-6 flex flex-col lg:flex-row justify-between items-center">
-              <h2 className="text-xl font-bold mb-4 lg:mb-0">
-                All Assignments
-              </h2>
-              <div className="flex gap-4">
-                <select
-                  value={selectedBranch}
-                  onChange={handleBranchChange}
-                  className="p-2 border border-gray-700 bg-[#10002B] text-white rounded-md"
-                >
-                  <option value="">Select Branch</option>
-                  {branches.map((branch) => (
-                    <option key={branch} value={branch}>
-                      {branch}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div className="mb-6 flex justify-between items-center">
+              <h2 className="text-xl font-bold">All Assignments</h2>
+              <select
+                value={selectedBranch}
+                onChange={handleBranchChange}
+                className="p-2 border border-gray-700 bg-[#10002B] text-white rounded-md"
+              >
+                <option value="">Select Branch</option>
+                {branches.map((branch) => (
+                  <option key={branch} value={branch}>
+                    {branch}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {/* Assignments Cards */}
-            {loading ? (
-              <div className="flex justify-center items-center h-full">
-                <RingLoader color="#ffffff" loading={loading} size={60} />
-              </div>
-            ) : filteredAssignments.length > 0 ? (
-              filteredAssignments.map((assignment) => (
-                <div
-                  key={assignment._id}
-                  className="bg-[#240046] border border-[#4B0082] shadow-lg rounded-lg p-4 cursor-pointer hover:bg-[#4B0082]"
-                  onClick={() => handleViewAssignment(assignment)}
-                >
-                  <h2 className="text-lg font-bold mb-2 text-white">
-                    {assignment.title}
-                  </h2>
-                  <p className="text-sm mb-1 text-white">
-                    {assignment.description}
-                  </p>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-white">{`Deadline: ${new Date(
-                      assignment.deadline
-                    ).toDateString()}`}</span>
-                    <span
-                      className={`font-bold ${
-                        assignment.status === "Submitted"
-                          ? "text-green-500"
-                          : "text-red-500"
-                      }`}
-                    >
-                      {assignment.status}
-                    </span>
+            <div className="flex flex-col gap-4">
+              {filteredAssignments.length > 0 ? (
+                filteredAssignments.map((assignment) => (
+                  <div
+                    key={assignment.id}
+                    className="bg-[#240046] border border-[#4B0082] shadow-lg rounded-lg p-4 cursor-pointer hover:bg-[#4B0082]"
+                    onClick={() => handleViewAssignment(assignment)}
+                  >
+                    <h2 className="text-lg font-bold mb-2 text-white">
+                      {assignment.title}
+                    </h2>
+                    <p className="text-sm mb-1 text-white">
+                      {assignment.description}
+                    </p>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-white">{`Deadline: ${assignment.deadline}`}</span>
+                      <span
+                        className={`font-bold ${
+                          assignment.status === "Submitted"
+                            ? "text-green-500"
+                            : "text-red-500"
+                        }`}
+                      >
+                        {assignment.status}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))
-            ) : (
-              <p className="text-center text-gray-400">
-                No assignments found for the selected branch.
-              </p>
-            )}
+                ))
+              ) : (
+                <p className="text-center text-gray-400">
+                  No assignments found for the selected branch.
+                </p>
+              )}
+            </div>
           </div>
         </div>
 

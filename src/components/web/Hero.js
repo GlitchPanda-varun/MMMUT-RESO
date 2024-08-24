@@ -3,7 +3,7 @@ import React from "react";
 const Hero = () => {
   return (
     <section
-      className="hero w-full h-screen  flex flex-col justify-center items-center text-white scroll-smooth"
+      className="hero w-full  flex flex-col justify-center items-center text-white scroll-smooth"
       style={{
         background:
           "url('https://firebasestorage.googleapis.com/v0/b/indi-rp.appspot.com/o/mmmut.xyz%2Fpublic%2FBackground.png?alt=media&token=405ad950-7a2b-468c-9d0d-5877a8e5ee93') no-repeat center center/cover",
@@ -29,7 +29,7 @@ const Hero = () => {
           <div className="p-5">
             <div className="flex flex-col md:flex-row justify-center gap-5 items-center">
               {/* Explore Button Start here */}
-              <div className="flex justify-center items-center gap-2 w-32 md:w-40 h-12 md:h-14 bg-[#ECECEC] text-center rounded-3xl font-arial cursor-pointer transition duration-200 hover:scale-105 group">
+              <div className="flex justify-center items-center gap-2 w-36 md:w-40 h-12 md:h-14 bg-[#ECECEC] text-center rounded-3xl font-arial cursor-pointer transition duration-200 hover:scale-105 group">
                 <span className="text-[#2a2a2b] font-semibold">EXPLORE</span>
                 <span className="">
                   <svg
@@ -43,20 +43,20 @@ const Hero = () => {
               </div>
 
               {/* Download Button Start Here */}
-              <div className="relative group w-32 md:w-40 h-12 md:h-14 bg-[#ECECEC] text-center rounded-3xl font-arial transition hover:scale-105 duration-300 cursor-pointer">
+              <div className="relative group w-36 md:w-40 h-12 md:h-14 bg-[#ECECEC] text-center rounded-3xl font-arial transition-transform hover:scale-105 duration-300 cursor-pointer overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 flex items-center font-semibold font-sans text-lg justify-center text-[#2a2a2b] transition-all duration-500 group-hover:-translate-y-full">
+                  <div className="absolute inset-0 flex items-center justify-center   font-semibold font-sans text-lg text-[#2a2a2b] transition-transform duration-500 group-hover:translate-y-[-100%]">
                     <div className="flex items-center gap-2">
                       <span className="text-white">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 333333 333333"
                           className="w-10 h-10"
-                          shape-rendering="geometricPrecision"
-                          text-rendering="geometricPrecision"
-                          image-rendering="optimizeQuality"
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
+                          shapeRendering="geometricPrecision"
+                          textRendering="geometricPrecision"
+                          imageRendering="optimizeQuality"
+                          fillRule="evenodd"
+                          clipRule="evenodd"
                         >
                           <defs>
                             <linearGradient
@@ -67,8 +67,8 @@ const Hero = () => {
                               x2="161777"
                               y2="160738"
                             >
-                              <stop offset="0" stop-color="#0ad778" />
-                              <stop offset="1" stop-color="#01ef75" />
+                              <stop offset="0" stopColor="#0ad778" />
+                              <stop offset="1" stopColor="#01ef75" />
                             </linearGradient>
                             <linearGradient
                               id="a"
@@ -78,8 +78,8 @@ const Hero = () => {
                               x2="157831"
                               y2="240739"
                             >
-                              <stop offset="0" stop-color="#fe3e4a" />
-                              <stop offset="1" stop-color="#e31f50" />
+                              <stop offset="0" stopColor="#fe3e4a" />
+                              <stop offset="1" stopColor="#e31f50" />
                             </linearGradient>
                             <linearGradient
                               id="b"
@@ -89,8 +89,8 @@ const Hero = () => {
                               x2="243116"
                               y2="166714"
                             >
-                              <stop offset="0" stop-color="#febe00" />
-                              <stop offset="1" stop-color="#ffd900" />
+                              <stop offset="0" stopColor="#febe00" />
+                              <stop offset="1" stopColor="#ffd900" />
                             </linearGradient>
                             <linearGradient
                               id="d"
@@ -100,8 +100,8 @@ const Hero = () => {
                               x2="142634"
                               y2="208786"
                             >
-                              <stop offset="0" stop-color="#02c4ff" />
-                              <stop offset="1" stop-color="#01e2ff" />
+                              <stop offset="0" stopColor="#02c4ff" />
+                              <stop offset="1" stopColor="#01e2ff" />
                             </linearGradient>
                           </defs>
                           <path d="M166667 0c92048 0 166667 74619 166667 166667s-74619 166667-166667 166667S0 258715 0 166667 74619 0 166667 0z" />
@@ -126,7 +126,7 @@ const Hero = () => {
                       <span className="text-xl">Samagra</span>
                     </div>
                   </div>
-                  <span className="absolute -inset-5 flex items-center justify-center text-black top-full transition-all duration-500 group-hover:-top-5">
+                  <span className="absolute inset-0 hidden  group-hover:flex hover:justify-center group-hover:visible items-center justify-center text-black top-full transition-all duration-500  group-hover:top-1/2">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       aria-hidden="true"
@@ -147,15 +147,14 @@ const Hero = () => {
                     </svg>
                   </span>
                 </div>
-                <div className="absolute bottom-[calc(100%+18px)] left-1/2 transform -translate-x-1/2 bg-white text-black text-sm rounded-md px-2 py-1 opacity-0 invisible transition-all duration-500 group-hover:opacity-100 group-hover:visible">
+                <div className="absolute bottom-[-3rem] left-1/2 transform group-hover:transform-translate-x-1/2 bg-white text-black text-sm rounded-md px-2 py-1  opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:visible">
                   Size: 17Mb
-                  <div className="absolute left-1/2 bottom-full transform -translate-x-1/2 border-[10px] border-transparent border-t-white"></div>
+                  <div className="absolute left-1/2 bottom-full transform -translate-x-1/2 border-[10px] hidden border-transparent border-t-white"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* <div className="h-screen"></div> */}
           <div className="pb-8">
             <div className="p-5 flex flex-wrap flex-col justify-center gap-1">
               <span className="font-semibold text-lg md:text-xl tracking-wider">
