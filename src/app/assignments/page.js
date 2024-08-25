@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { RingLoader } from "react-spinners";
+import { useRouter } from "next/navigation";
 
 export default function AssignmentSection() {
   const predefinedBranches = ["CSE", "ECE", "EE", "IT", "CH", "CE", "ME"];
@@ -9,9 +10,17 @@ export default function AssignmentSection() {
   const [assignments, setAssignments] = useState([]);
   const [branches, setBranches] = useState(predefinedBranches);
   const [selectedBranch, setSelectedBranch] = useState("");
+  const router = useRouter();
   const [filteredAssignments, setFilteredAssignments] = useState([]);
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   const [loading, setLoading] = useState(false); // Start with false
+
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (!isLoggedIn || isLoggedIn === "false") {
+      router.push("/auth/Login");
+    }
+  }, [router]);
 
   const fetchAssignments = async (branch) => {
     setLoading(true); // Start loading

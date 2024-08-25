@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import PlacementBarChart from '@/components/ui/chart';
 import PlacementTable from '@/components/ui/table';
 import CompanyCard from '@/components/ui/companyCard';
+import { RingLoader } from 'react-spinners';
+
 
 const PlacementPage = () => {
   const [placementData, setPlacementData] = useState({});
@@ -55,9 +57,14 @@ const PlacementPage = () => {
             company[`${selectedBranch.toLowerCase()}_girls`] !== '0'
         );
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+        if (loading) {
+          return (
+            <div className="flex justify-center items-center h-screen">
+              <RingLoader />
+            </div>
+          );
+        }
+        
 
   if (error) {
     return <div>Error: {error}</div>;
