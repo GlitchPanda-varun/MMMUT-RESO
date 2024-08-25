@@ -74,6 +74,7 @@ export default function Pyqs() {
   return (
     <>
       <div className="p-4">
+      <h1 class="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white"> Get your  <span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600"> PYQs</span> here!!</h1>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-[black] to-[#3434a8] rounded-lg">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
