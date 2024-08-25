@@ -1,4 +1,3 @@
-
 export default function Testimonials() {
   return (
     <div className="w-full text-white bg-gradient-to-r from-[#21153a] via-[#110034] to-[#09001E] scroll-smooth">
