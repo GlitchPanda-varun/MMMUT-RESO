@@ -99,7 +99,7 @@ const Navbar = () => {
                   <Link href="/cutoff">
                     <p className="hover:text-gray-300">Cutoff</p>
                   </Link>
-                  <Link href="/placement">
+                  <Link href="/placement/stats">
                     <p className="hover:text-gray-300">Placement</p>
                   </Link>
                   <Link href="/notices">
