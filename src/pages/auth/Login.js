@@ -69,7 +69,7 @@ const Login = () => {
         <meta name="description" content="Authentication" />
       </Helmet>
       <Navbar></Navbar>
-      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="flex items-center p-2 justify-center min-h-screen bg-gray-100">
         <Card className="w-full max-w-sm mx-auto p-4">
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-75 z-10">
