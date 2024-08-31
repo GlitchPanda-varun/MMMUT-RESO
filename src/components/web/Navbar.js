@@ -60,7 +60,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed z-50 w-full bg-blue-950 px-6 py-4 lg:px-10 flex justify-between items-center">
+      <nav className="fixed z-50 w-full bg-blue-950 px-6 py-4 lg:px-10 flex justify-between items-center h-16">
         <Link href="/" className="flex items-center gap-1">
           <Image
             src="https://i.postimg.cc/ZqLJFw49/logo.png"
@@ -94,6 +94,7 @@ const Navbar = () => {
         </button>
 
         {/* Desktop Menu */}
+
         <div className="hidden lg:flex space-x-6 items-center">
           <div className="relative group w-8 md:w-36 h-2 md:h-10 bg-[#ECECEC] text-center rounded-3xl font-arial transition hover:scale-105 duration-300 cursor-pointer">
             <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
