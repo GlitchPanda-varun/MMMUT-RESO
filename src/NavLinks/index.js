@@ -1,32 +1,25 @@
 export const sideBarLinks = [
-    {
-      label: "Home",
-      route: "/",
-      imgURL: "/public/icons/Home.svg",
-    },
+
     {
       label: "Jobs",
       route: "/jobs",
-      imgURL: "/icons/jsddk.jpg",
+      imgURL: "icons/Jobs.svg",
     },
     {
-      label: "Notes",
-      route: "/notes",
-      imgURL: "/icons/jsddk.jpg",
+      label: "Notices",
+      route: "/notices",
+      imgURL: "icons/Notices.svg",
     },
-    {
-      label: "Resources",
-      route: "/resources",
-      imgURL: "/icons/jsddk.jpg",
-    },
+
     {
       label: "Cutoff",
       route: "/cutoff",
-      imgURL: "/icons/jsddk.jpg",
+      imgURL: "/icons/Cutoff.svg",
     },
-    {
-        label: "Assignments",
-        route: "/assignments",
-        imgURL: "/icons/jsddk.jpg",
+    
+      {
+        label: "Placements",
+        route: "/placements",
+        imgURL: "/icons/Placements.svg",
       },
   ];
