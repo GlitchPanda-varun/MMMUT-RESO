@@ -1,3 +1,5 @@
+"use client";
+
 import PlacementBarChart from "@/components/ui/chart";
 import PlacementTable from "@/components/ui/table";
 import CompanyCard from "@/components/ui/companyCard";
@@ -6,6 +8,8 @@ import axios from "axios";
 import { Helmet } from "react-helmet";
 import Navbar from "@/components/web/Navbar";
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 const Stats = ({ data }) => {
   const [selectedBranch, setSelectedBranch] = useState("All");
@@ -30,12 +34,23 @@ const Stats = ({ data }) => {
 
   return (
     <>
+      <nav className="bg-[#F6F6C9]">
+        <Link href="/" className="flex items-center gap-1">
+          <Image
+            src="https://i.postimg.cc/ZqLJFw49/logo.png"
+            width={52}
+            height={52}
+            alt="MMMUT_LOGO"
+            className="max-sm:size-20 p-1"
+          />
+          <p className="text-[25px] font-extrabold text-black">MMMUT RESO</p>
+        </Link>
+      </nav>
       <Helmet>
         <title>MMMUT Placement Stats</title>
         <meta name="description" content="Placements MMMUT" />
       </Helmet>
-      <Navbar />
-      <div className="container mx-auto my-8">
+      <div className="mx-auto my-8">
         <h1 className="text-3xl font-bold mb-8 text-center">
           Placement Statistics
         </h1>

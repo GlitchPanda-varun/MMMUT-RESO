@@ -13,6 +13,9 @@ const nextConfig = {
       "res.cloudinary.com",
       "i.postimg.cc",
       "cdnjs.cloudflare.com",
+      "cdnl.iconscout.com",
+      "cdn-icons-mp4",
+      "app.lottiefiles.com",
     ],
   },
 };

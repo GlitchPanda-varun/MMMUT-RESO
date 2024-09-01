@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import styles from './Navbar.module.css';
+import styles from "./Navbar.module.css";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,7 +16,6 @@ import {
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Button } from "../ui/button";
-
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,16 +61,16 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed z-50 w-full bg-blue-950 px-6 py-4 lg:px-10 flex justify-between items-center h-16">
+      <nav className="fixed z-50 w-full shadow-lg bg-[#F6F6C9] px-6 py-4 lg:px-10 flex justify-between items-center h-16">
         <Link href="/" className="flex items-center gap-1">
           <Image
             src="https://i.postimg.cc/ZqLJFw49/logo.png"
-            width={42}
-            height={42}
-            alt="JMEET_LOGO"
-            className="max-sm:size-10 p-1"
+            width={52}
+            height={52}
+            alt="MMMUT_LOGO"
+            className="max-sm:size-20 p-1"
           />
-          <p className="text-[25px] font-extrabold text-white">MMMUT RESO</p>
+          <p className="text-[25px] font-extrabold text-black">MMMUT RESO</p>
         </Link>
 
         {/* Hamburger Icon */}
@@ -261,74 +260,119 @@ const Navbar = () => {
             </svg>
           </button>
 
-          <Link href="/" onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black">
-          <img src="/icons/home.svg" alt="Home Icon" className="inline w-4 h-4 mr-2" />
+          <Link
+            href="/"
+            onClick={closeMobileMenu}
+            className="w-full text-center py-2 border-b border-black"
+          >
+            <img
+              src="/icons/home.svg"
+              alt="Home Icon"
+              className="inline w-4 h-4 mr-2"
+            />
             Home
           </Link>
 
-          <Link href=" https://play.google.com/store/apps/details?id=com.indigle.samagra " onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black">
-          <img src="/icons/samagra.svg" alt="Home Icon" className="inline w-4 h-4 mr-2" />
+          <Link
+            href=" https://play.google.com/store/apps/details?id=com.indigle.samagra "
+            onClick={closeMobileMenu}
+            className="w-full text-center py-2 border-b border-black"
+          >
+            <img
+              src="/icons/samagra.svg"
+              alt="Home Icon"
+              className="inline w-4 h-4 mr-2"
+            />
             Samagra
-          </Link> 
-
-          <Link href="/resources" onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black" >
-          <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="flex items-center justify-center w-full p-2 rounded-lg">
-              <img
-                src="/icons/Resources.svg" 
-                alt="Resources"
-                className="w-4 h-4 mr-2"
-                
-              />
-              Resources
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="bg-black text-white rounded-md shadow-lg mt-0 py-0">
-            <DropdownMenuLabel>Resources</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Link href="/pyqs">
-                <p className="block px-4 py-2">PYQs</p>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link href="/syllabus">
-                <p className="block px-4 py-2">Syllabus</p>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link href="/notes">
-                <p className="block px-4 py-2">Notes</p>
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link href="/assignments">
-                <p className="block px-4 py-2">Assignments</p>
-              </Link>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
           </Link>
 
-          <Link href="#notices" onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black">
-          <img src="/icons/notices.svg" alt="Home Icon" className="inline w-4 h-4 mr-2" />
+          <Link
+            href="/resources"
+            onClick={closeMobileMenu}
+            className="w-full text-center py-2 border-b border-black"
+          >
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="flex items-center justify-center w-full p-2 rounded-lg">
+                  <img
+                    src="/icons/Resources.svg"
+                    alt="Resources"
+                    className="w-4 h-4 mr-2"
+                  />
+                  Resources
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-black text-white rounded-md shadow-lg mt-0 py-0">
+                <DropdownMenuLabel>Resources</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Link href="/pyqs">
+                    <p className="block px-4 py-2">PYQs</p>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link href="/syllabus">
+                    <p className="block px-4 py-2">Syllabus</p>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link href="/notes">
+                    <p className="block px-4 py-2">Notes</p>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link href="/assignments">
+                    <p className="block px-4 py-2">Assignments</p>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Link>
+
+          <Link
+            href="#notices"
+            onClick={closeMobileMenu}
+            className="w-full text-center py-2 border-b border-black"
+          >
+            <img
+              src="/icons/notices.svg"
+              alt="Home Icon"
+              className="inline w-4 h-4 mr-2"
+            />
             Notices
           </Link>
 
-          <Link href="#placement" onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black">
-          <img src="/icons/placements.svg" alt="Home Icon" className="inline w-4 h-4 mr-2" />
+          <Link
+            href="#placement"
+            onClick={closeMobileMenu}
+            className="w-full text-center py-2 border-b border-black"
+          >
+            <img
+              src="/icons/placements.svg"
+              alt="Home Icon"
+              className="inline w-4 h-4 mr-2"
+            />
             Placements
           </Link>
 
-
           {isLoggedIn ? (
             <>
-              <Link href="/user/Profile" onClick={closeMobileMenu} className="w-full text-center py-2 border-b border-black">
-              <img src="/icons/profile.svg" alt="Home Icon" className="inline w-4 h-4 mr-2" />
+              <Link
+                href="/user/Profile"
+                onClick={closeMobileMenu}
+                className="w-full text-center py-2 border-b border-black"
+              >
+                <img
+                  src="/icons/profile.svg"
+                  alt="Home Icon"
+                  className="inline w-4 h-4 mr-2"
+                />
                 Profile
               </Link>
-              <Button onClick={handleLogout} className="w-full text-center py-2 border-b border-black">
+              <Button
+                onClick={handleLogout}
+                className="w-full text-center py-2 border-b border-black"
+              >
                 Logout
               </Button>
             </>

@@ -2,25 +2,25 @@ export const sideBarLinks = [
   {
     label: "Jobs",
     route: "/jobs",
-    imgURL: "icons/Jobs.svg",
+    imgURL: "https://i.postimg.cc/Yq1DLy1Y/jobs-open-svgrepo-com.png",
   },
   {
     label: "Notices",
     route: "/notices",
-    imgURL: "icons/Notices.svg",
+    imgURL: "https://i.postimg.cc/0y1gLwCd/paper-svgrepo-com-1.png",
   },
 
   {
     label: "Cutoff",
     route: "/cutoff",
-    imgURL: "/icons/Cutoff.svg",
+    imgURL:
+      "https://i.postimg.cc/d1tysDJL/growth-graph-increase-svgrepo-com.png",
   },
 
   {
     label: "Placements",
     route: "/placement/stats",
-    imgURL: "/icons/Placements.svg",
+    imgURL:
+      "https://i.postimg.cc/xd9wdVhX/business-employee-employer-svgrepo-com.png",
   },
 ];
-
-
