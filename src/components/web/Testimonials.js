@@ -78,7 +78,7 @@ export default function Testimonials() {
                   </Avatar>
                   <blockquote className="text-lg font-semibold leading-snug sm:text-xl">
                     I was hesitant at first, but the onboarding process was so
-                    smooth and the team was incredibly helpful. I'm so glad I
+                    smooth and the team was incredibly helpful. I am so glad I
                     made the switch.
                   </blockquote>
                   <div className="space-y-1">
