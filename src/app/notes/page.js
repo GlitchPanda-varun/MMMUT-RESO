@@ -76,7 +76,7 @@ export default function NotesSection({
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4 pt-12">
       <h1 className="text-3xl font-bold text-center mb-8">Notes</h1>
       <div className="flex flex-col lg:flex-row gap-4 mb-4">
         <div className="flex-1">
