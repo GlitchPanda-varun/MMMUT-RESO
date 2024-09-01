@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/web/Navbar";
+import Hero from "@/components/web/Hero";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -11,10 +12,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={inter.className}>
-        <Navbar></Navbar>
-        {children}
+        <Navbar />
+
+        <div className="flex">
+          <Hero />
+          <main className="flex-1 p-6">{children}</main>
+        </div>
       </body>
     </html>
   );

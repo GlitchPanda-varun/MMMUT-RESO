@@ -11,6 +11,8 @@ const nextConfig = {
       "www.mmmut.ac.in",
       "firebasestorage.googleapis.com",
       "res.cloudinary.com",
+      "i.postimg.cc",
+      "cdnjs.cloudflare.com",
     ],
   },
 };

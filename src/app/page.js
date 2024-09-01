@@ -5,13 +5,15 @@ import Testimonials from "@/components/web/Testimonials";
 import About from "@/components/web/About";
 import Footer from "@/components/web/Footer";
 import Placement from "@/components/web/Placement";
+import Info from "@/components/web/Info";
 export default function Home() {
   return (
     <>
-      <Hero />
-      <About/>
+      <Info />
+      <About />
+
       <Testimonials />
-   <Footer/>
+      <Footer />
     </>
   );
 }

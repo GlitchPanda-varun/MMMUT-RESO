@@ -13,15 +13,20 @@ import { Helmet } from "react-helmet";
 import axios from "axios";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { RingLoader } from "react-spinners";
 
 const Profile = () => {
   const [user, setUser] = useState(null);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchData = async () => {
       const userData = localStorage.getItem("user");
       if (userData) {
         setUser(JSON.parse(userData));
+      } else {
+        router.push("/auth/Login");
       }
     };
 
@@ -29,7 +34,9 @@ const Profile = () => {
   }, []);
 
   if (!user) {
-    return <div>Loading...</div>;
+    return (
+      <RingLoader className="flex justify-center w-{40} h-{40}"></RingLoader>
+    );
   }
 
   return (

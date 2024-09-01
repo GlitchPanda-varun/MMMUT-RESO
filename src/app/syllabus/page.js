@@ -56,7 +56,7 @@ export default function SyllabusSection() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4 pt-12">
       <ToastContainer />
       <h1 className="text-3xl font-bold text-center mb-8">Syllabus</h1>
 
