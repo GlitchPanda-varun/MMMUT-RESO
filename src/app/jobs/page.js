@@ -73,7 +73,7 @@ export default function JobOpportunities() {
   }
 
   return (
-    <div className="w-full h-full bg-gradient-to-b from-[black] to-[#5dbc8b] text-white ">
+    <div className="w-full h-full pt-12 py-2 bg-gradient-to-b from-[black] to-[#5dbc8b] text-white ">
       <div className="md:px-20 mx-auto container w-screen px-6 pb-24 lg:px-12">
         <h1 className="text-3xl font-bold leading-9 tracking-tight text-center text-white sm:text-4xl sm:leading-10">
           All Jobs
