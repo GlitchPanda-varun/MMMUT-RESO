@@ -35,8 +35,8 @@ export default function Testimonials() {
                     <AvatarFallback>JW</AvatarFallback>
                   </Avatar>
                   <blockquote className="text-lg font-semibold leading-snug sm:text-xl">
-                    The customer service I received was exceptional. The\n
-                    support team went above and beyond to address my\n concerns.
+                    The customer service I received was exceptional. The support
+                    team went above and beyond to address my concerns.
                   </blockquote>
                   <div className="space-y-1">
                     <div className="font-semibold">Jules Winnfield</div>
@@ -56,8 +56,8 @@ export default function Testimonials() {
                     <AvatarFallback>MW</AvatarFallback>
                   </Avatar>
                   <blockquote className="text-lg font-semibold leading-snug sm:text-xl">
-                    The platform has been a game-changer for our business.\n The
-                    features are top-notch and the support is\n unparalleled.
+                    The platform has been a game-changer for our business. The
+                    features are top-notch and the support is unparalleled.
                   </blockquote>
                   <div className="space-y-1">
                     <div className="font-semibold">Mia Wallace</div>
@@ -77,8 +77,8 @@ export default function Testimonials() {
                     <AvatarFallback>VV</AvatarFallback>
                   </Avatar>
                   <blockquote className="text-lg font-semibold leading-snug sm:text-xl">
-                    I was hesitant at first, but the onboarding process was\n so
-                    smooth and the team was incredibly helpful. I'm so\n glad I
+                    I was hesitant at first, but the onboarding process was so
+                    smooth and the team was incredibly helpful. I'm so glad I
                     made the switch.
                   </blockquote>
                   <div className="space-y-1">
