@@ -10,34 +10,30 @@ import {
   DropdownMenuSeparator,
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
-import Button from "../ui/button"; // Replace with actual import
+import Button from "../ui/button";
+import { usePathname } from "next/navigation";
 import { sideBarLinks } from "@/NavLinks";
 
 const Hero = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const userName = "User"; // Replace with actual user name
+  const userName = "User";
+  const pathname = usePathname();
 
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
   };
 
-  const handleLogout = () => {
-    // Implement logout logic
-  };
+  const getLinkClasses = (linkPath) =>
+    `flex items-center p-4 rounded-lg justify-start ${
+      pathname === linkPath ? "bg-blue-500 text-white" : ""
+    }`;
 
   return (
     <div className="sticky left-0 top-0 flex h-screen w-fit flex-col justify-between p-6 pt-28 max-sm:hidden lg:w-[264px]">
       <div className="flex flex-col gap-6">
-        <Link
-          href="/"
-          className="flex items-center p-4 rounded-lg justify-start"
-        >
-          <img
-            src="/icons/Home.svg"
-            alt="Home"
-            className="w-6 h-6 mr-4" // Adjust size as needed
-          />
+        <Link href="/" className={getLinkClasses("/")}>
+          <img src="/icons/Home.svg" alt="Home" className="w-6 h-6 mr-4" />
           Home
         </Link>
         <DropdownMenu>
@@ -56,22 +52,46 @@ const Hero = () => {
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <Link href="/pyqs">
-                <p className="block px-4 py-2">PYQs</p>
+                <p
+                  className={`block px-4 py-2 ${
+                    pathname === "/pyqs" ? "bg-blue-500 text-white" : ""
+                  }`}
+                >
+                  PYQs
+                </p>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Link href="/syllabus">
-                <p className="block px-4 py-2">Syllabus</p>
+                <p
+                  className={`block px-4 py-2 ${
+                    pathname === "/syllabus" ? "bg-blue-500 text-white" : ""
+                  }`}
+                >
+                  Syllabus
+                </p>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Link href="/notes">
-                <p className="block px-4 py-2">Notes</p>
+                <p
+                  className={`block px-4 py-2 ${
+                    pathname === "/notes" ? "bg-blue-500 text-white" : ""
+                  }`}
+                >
+                  Notes
+                </p>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Link href="/assignments">
-                <p className="block px-4 py-2">Assignments</p>
+                <p
+                  className={`block px-4 py-2 ${
+                    pathname === "/assignments" ? "bg-blue-500 text-white" : ""
+                  }`}
+                >
+                  Assignments
+                </p>
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -80,13 +100,9 @@ const Hero = () => {
           <Link
             href={link.route}
             key={link.label}
-            className="flex items-center p-4 rounded-lg justify-start"
+            className={getLinkClasses(link.route)}
           >
-            <img
-              src={link.imgURL}
-              alt={link.label}
-              className="w-6 h-6 mr-4" // Adjust size as needed
-            />
+            <img src={link.imgURL} alt={link.label} className="w-6 h-6 mr-4" />
             {link.label}
           </Link>
         ))}
