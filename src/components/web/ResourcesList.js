@@ -93,6 +93,9 @@ const ResourcesList = () => {
             <h4 class="text-4xl font-extrabold dark:text-white">
               Install Now!!
             </h4>
+            <p className="font-extralight pt-2 rounded-md">
+              Register yourself here to use full services
+            </p>
           </div>
         </div>
       </section>

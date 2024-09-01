@@ -1,6 +1,7 @@
 import React from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
+import ImpLink from "./ImpLink";
 
 const Info = () => {
   const now = new Date();
@@ -48,6 +49,7 @@ const Info = () => {
           </span>
         </h1>
         <ResourcesList></ResourcesList>
+        <ImpLink></ImpLink>
       </section>
     </>
   );
