@@ -1,9 +1,8 @@
 "use client";
 import { Tabs, Tab } from "@nextui-org/react";
-import { Select, SelectSection, SelectItem } from "@nextui-org/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import JobCard from "@/jobsComponent/JobCard";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export default function JobOpportunities() {
@@ -17,20 +16,18 @@ export default function JobOpportunities() {
       }
       const result = await response.json();
       const data = result.jobs;
-      // Transform the data without datePosted
       const transformedData = data.map((item) => ({
         ...item,
         batch: item.batch.split(" ").map((batch) => batch.trim()),
       }));
-      // Store data in local storage
-      const storageData = transformedData;
-      localStorage.setItem("jobsData", JSON.stringify(storageData));
+      localStorage.setItem("jobsData", JSON.stringify(transformedData));
       return transformedData;
     } catch (error) {
       console.error("Error fetching or processing data:", error);
       return [];
     }
   };
+
   const pathname = usePathname();
   const [selectedBatch, setSelectedBatch] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState("Recent");
@@ -42,7 +39,6 @@ export default function JobOpportunities() {
       if (storedData) {
         const parsedData = JSON.parse(storedData);
         setAllJobs(parsedData);
-        // console.log('Data loaded from local storage:', parsedData);
       } else {
         fetchDataAndStore().then((data) => setAllJobs(data));
       }
@@ -73,9 +69,9 @@ export default function JobOpportunities() {
   }
 
   return (
-    <div className="w-full h-full pt-12 py-2 bg-gradient-to-b from-[black] to-[#5dbc8b] text-white ">
-      <div className="md:px-20 mx-auto container w-screen px-6 pb-24 lg:px-12">
-        <h1 className="text-3xl font-bold leading-9 tracking-tight text-center text-white sm:text-4xl sm:leading-10">
+    <div className="sticky top-0 w-full h-full pt-12 py-4 bg-black text-white">
+      <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
+        <h1 className="text-3xl font-bold leading-9 tracking-tight py-6 pt-6 text-center text-white sm:text-4xl sm:leading-10 main-content pt-16">
           All Jobs
         </h1>
         <div className="text-white rounded bg-[#1f2c41] w-full">
@@ -83,41 +79,62 @@ export default function JobOpportunities() {
             aria-label="Options"
             defaultSelectedKey={"alljobs"}
             selectedKey={pathname}
+            className="bg-[#1f2c41] rounded-t-md"
           >
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
+                pathname === "/jobs" ? "bg-[#121f35]" : "bg-[#1f2c41]"
+              }`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
-            ></Tab>
+            >
+              All Jobs
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
+                pathname === "/jobs/intern" ? "bg-[#121f35]" : "bg-[#1f2c41]"
+              }`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
-            ></Tab>
+            >
+              Intern
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
+                pathname === "/jobs/fulltime"
+                  ? "bg-[#121f35]"
+                  : "bg-[#1f2c41]"
+              }`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
-            ></Tab>
+            >
+              Full Time
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
+                pathname === "/jobs/hackathon"
+                  ? "bg-[#121f35]"
+                  : "bg-[#1f2c41]"
+              }`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"
-            ></Tab>
+            >
+              Hackathon
+            </Tab>
           </Tabs>
         </div>
-        <div className="w-full h-0.5 bg-slate-700 my-2 "></div>
+        <div className="w-full h-0.5 bg-slate-700 my-2"></div>
         <div className="flex gap-2 text-white">
           <select
-            className="p-2 rounded px-3 bg-[#1f2c41] transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+            className="p-2 rounded px-3 bg-[#1f2c41] text-white transition duration-300 ease-in-out transform hover:bg-[#121f35]"
             value={selectedBatch}
             onChange={handleBatchChange}
           >
@@ -133,7 +150,7 @@ export default function JobOpportunities() {
             <option>All</option>
           </select>
           <select
-            className="p-2 rounded  bg-[#1f2c41] transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+            className="p-2 rounded bg-[#1f2c41] text-white transition duration-300 ease-in-out transform hover:bg-[#121f35]"
             defaultValue={"Recent"}
             onChange={handleOrderChange}
           >

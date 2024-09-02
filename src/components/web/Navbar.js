@@ -209,7 +209,7 @@ const Navbar = () => {
           {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className=" font-bold">{userName}</button>
+                <button className=" font-bold text-black">{userName}</button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black  rounded-md shadow-lg mt-2">
                 <DropdownMenuLabel>Quick Access</DropdownMenuLabel>

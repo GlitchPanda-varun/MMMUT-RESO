@@ -1,5 +1,3 @@
-"use client";
-
 import PlacementBarChart from "@/components/ui/chart";
 import PlacementTable from "@/components/ui/table";
 import CompanyCard from "@/components/ui/companyCard";
@@ -13,7 +11,7 @@ import Image from "next/image";
 
 const Stats = ({ data }) => {
   const [selectedBranch, setSelectedBranch] = useState("All");
-  const [selectedSession, setSelectedSession] = useState("2021-22");
+  const [selectedSession, setSelectedSession] = useState("2021-22"); // Default session
 
   const handleBranchChange = (event) => {
     setSelectedBranch(event.target.value);
@@ -34,7 +32,7 @@ const Stats = ({ data }) => {
 
   return (
     <>
-      <nav className="bg-[#F6F6C9]">
+      <nav className="w-full shadow-lg bg-[#F6F6C9] px-6 py-4 lg:px-10 flex justify-between items-center h-16">
         <Link href="/" className="flex items-center gap-1">
           <Image
             src="https://i.postimg.cc/ZqLJFw49/logo.png"
@@ -45,12 +43,13 @@ const Stats = ({ data }) => {
           />
           <p className="text-[25px] font-extrabold text-black">MMMUT RESO</p>
         </Link>
-      </nav>
+        </nav>
       <Helmet>
         <title>MMMUT Placement Stats</title>
         <meta name="description" content="Placements MMMUT" />
       </Helmet>
-      <div className="mx-auto my-8">
+
+      <div className="container mx-auto my-8">
         <h1 className="text-3xl font-bold mb-8 text-center">
           Placement Statistics
         </h1>

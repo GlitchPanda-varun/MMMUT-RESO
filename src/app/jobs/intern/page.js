@@ -52,12 +52,12 @@ export default function JobOpportunitiesSlug() {
   };
 
   return (
-    <div className="w-full h-full bg-gradient-to-b from-[black] to-[#5dbc8b] text-white">
-      <div className="md:px-20 mx-auto container w-screen px-6 pb-24 lg:px-12">
-        <h1 className="text-3xl font-bold leading-9 tracking-tight text-center text-white sm:text-4xl sm:leading-10">
+    <div className="sticky top-0 w-full h-full pt-12 py-4 bg-black text-white">
+      <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
+        <h1 className="text-3xl font-bold leading-9 pt-6 py-6 tracking-tight text-center sm:text-4xl sm:leading-10">
           Intern
         </h1>
-        <div className=" flex text-white rounded bg-[#1f2c41] w-full justify-between">
+        <div className="flex text-white rounded bg-[#1f2c41] w-full">
           <Tabs
             aria-label="Options"
             defaultSelectedKey={"alljobs"}
@@ -65,38 +65,46 @@ export default function JobOpportunitiesSlug() {
           >
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs" ? "bg-[#14202f]" : ""}`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
-            ></Tab>
+            >
+              All Jobs
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/intern" ? "bg-[#14202f]" : ""}`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
-            ></Tab>
+            >
+              Intern
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/fulltime" ? "bg-[#14202f]" : ""}`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
-            ></Tab>
+            >
+              Full Time
+            </Tab>
             <Tab
               as={Link}
-              className="bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/hackathon" ? "bg-[#14202f]" : ""}`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"
-            ></Tab>
+            >
+              Hackathon
+            </Tab>
           </Tabs>
         </div>
-        <div className="w-full h-0.5 bg-slate-700 my-2 "></div>
-        <div className="flex gap-2 text-white">
+        <div className="w-full h-0.5 bg-gray-700 my-2"></div>
+        <div className="flex gap-2">
           <select
-            className="p-2 rounded px-3 bg-[#1f2c41] transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+            className="p-2 rounded px-3 bg-[#1f2c41] text-white transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#16324a]"
             value={selectedBatch}
             onChange={handleBatchChange}
           >
@@ -112,7 +120,7 @@ export default function JobOpportunitiesSlug() {
             <option>All</option>
           </select>
           <select
-            className="p-2 rounded  bg-[#1f2c41] transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#121f35]"
+            className="p-2 rounded bg-[#1f2c41] text-white transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[#16324a]"
             defaultValue={"Recent"}
             onChange={handleOrderChange}
           >
