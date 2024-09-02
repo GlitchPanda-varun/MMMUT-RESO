@@ -13,7 +13,7 @@ import Image from "next/image";
 
 const Stats = ({ data }) => {
   const [selectedBranch, setSelectedBranch] = useState("All");
-  const [selectedSession, setSelectedSession] = useState("2021-22"); // Default session
+  const [selectedSession, setSelectedSession] = useState("2021-22");
 
   const handleBranchChange = (event) => {
     setSelectedBranch(event.target.value);
