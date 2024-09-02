@@ -5,7 +5,7 @@ import ImpLink from "./ImpLink";
 
 const Info = () => {
   const now = new Date();
-  const time = now.toLocaleTimeString("en-US", {
+  const time = now.toLocaleTimeString("en-IN", {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -16,7 +16,6 @@ const Info = () => {
   return (
     <>
       <section className="flex flex-col gap-5 pt-16 text-white">
-        {/* Header Section */}
         <div className="h-[303px] w-full rounded-[20px] bg-hero bg-cover">
           <div className="flex h-full flex-col justify-between max-md:px-5 max-md:py-8 lg:p-11">
             <h1 className="mb-4 text-xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-4xl">
