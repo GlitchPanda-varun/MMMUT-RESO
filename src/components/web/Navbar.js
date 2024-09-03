@@ -61,17 +61,20 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed z-50 w-full shadow-lg bg-[#F6F6C9] px-6 py-4 lg:px-10 flex justify-between items-center h-16">
-        <Link href="/" className="flex items-center gap-1">
-          <Image
-            src="https://i.postimg.cc/ZqLJFw49/logo.png"
-            width={52}
-            height={52}
-            alt="MMMUT_LOGO"
-            className="max-sm:size-20 p-1"
-          />
-          <p className="text-[25px] font-extrabold text-black">MMMUT RESO</p>
-        </Link>
+
+      <nav className={`${styles.navbar}`}>
+  <Link href="/" className="flex items-center gap-1">
+    <Image
+      src="https://i.postimg.cc/wxPhqSMZ/logo.png"
+      width={72}
+      height={72}
+      alt="MMMUT_LOGO"
+      className="max-sm:size-20 p-1"
+    />
+    <p className="text-[25px] font-extrabold text-white">MMMUT RESO</p>
+  </Link>
+
+ 
 
         {/* Hamburger Icon */}
         <button
@@ -209,7 +212,7 @@ const Navbar = () => {
           {isLoggedIn ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className=" font-bold text-black">{userName}</button>
+                <button className=" font-bold text-white">{userName}</button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black  rounded-md shadow-lg mt-2">
                 <DropdownMenuLabel>Quick Access</DropdownMenuLabel>
