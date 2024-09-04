@@ -75,8 +75,9 @@ export default function NotesSection({
     setSelectedNote(note);
   };
 
+  
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4 pt-12">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-gray-900 text-white p-4 pt-12">
       <h1 className="text-3xl font-bold text-center mb-8">Notes</h1>
       <div className="flex flex-col lg:flex-row gap-4 mb-4">
         <div className="flex-1">
@@ -87,7 +88,7 @@ export default function NotesSection({
             id="branch"
             value={selectedBranch}
             onChange={(e) => setSelectedBranch(e.target.value)}
-            className="w-full p-2 border border-gray-700 bg-[#240046] text-white rounded"
+            className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
           >
             <option value="">Select Branch</option>
             {branches.map((branch) => (
@@ -106,7 +107,7 @@ export default function NotesSection({
             id="session"
             value={selectedSession}
             onChange={(e) => setSelectedSession(e.target.value)}
-            className="w-full p-2 border border-gray-700 bg-[#240046] text-white rounded"
+            className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
           >
             <option value="">Select Session</option>
             {sessions.map((session) => (
@@ -120,7 +121,7 @@ export default function NotesSection({
       <div className="flex flex-col lg:flex-row flex-1 gap-4">
         {/* Filters Section */}
 
-        <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col max-h-[88vh] overflow-hidden">
+        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
           <div className="p-4 flex-1 overflow-auto">
             {loading ? (
               <div className="flex justify-center items-center h-full">
@@ -137,7 +138,7 @@ export default function NotesSection({
                     notes.map((note) => (
                       <div
                         key={note._id}
-                        className="bg-[#240046] border border-[#4B0082] shadow-lg rounded-lg p-4 cursor-pointer hover:bg-[#4B0082]"
+                        className="bg-gray-900 border border-gray-800 shadow-lg rounded-lg p-4 cursor-pointer hover:bg-gray-800"
                         onClick={() => handleViewNote(note)}
                       >
                         <h2 className="text-lg font-bold mb-2 text-white">
@@ -166,7 +167,7 @@ export default function NotesSection({
           </div>
         </div>
 
-        <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col">
+        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col">
           <div className="flex-1 p-4 lg:p-6 relative">
             {selectedNote ? (
               <>
@@ -200,4 +201,4 @@ export default function NotesSection({
       </div>
     </div>
   );
-}
+};

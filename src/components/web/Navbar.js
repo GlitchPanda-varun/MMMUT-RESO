@@ -129,7 +129,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`fixed inset-y-0 right-0 w-1/2 bg-blue-900 z-40 transition-transform transform ${
+          className={`fixed inset-y-0 right-0 w-1/2 bg-blue-900 z- transition-transform transform ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           } lg:hidden flex flex-col items-center justify-center space-y-6`}
         >
