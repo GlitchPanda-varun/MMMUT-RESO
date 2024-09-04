@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import {
   DropdownMenu,
@@ -9,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
-import { ClipLoader } from "react-spinners";
+import { RingLoader } from "react-spinners";
 
 export default function Pyqs() {
   const [course, setCourse] = useState("");
@@ -22,10 +21,8 @@ export default function Pyqs() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Reset error state when any field changes
     setError(null);
 
-    // Trigger the API call only if all fields are selected
     if (course && session && department && semester && type) {
       setLoading(true);
       const queryParams = new URLSearchParams({
@@ -36,7 +33,6 @@ export default function Pyqs() {
         type,
       }).toString();
 
-      // Fetch the data from the API using GET request
       fetch(
         `https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`
       )
@@ -74,8 +70,14 @@ export default function Pyqs() {
   return (
     <>
       <div className="p-4 pt-12">
-      <h1 class="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white"> Get your  <span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600"> PYQs</span> here!!</h1>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-[black] to-[#3434a8] rounded-lg">
+        <h1 className="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+         
+          <span className="underline underline-offset-3 decoration-8 decoration-grey-900 dark:decoration-blue-900">
+            PYQs
+          </span>
+          
+        </h1>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-gray-900 to-gray-800 rounded-lg">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button>{course || "Select your course"}</Button>
@@ -243,12 +245,13 @@ export default function Pyqs() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center items-center">
-            <ClipLoader />
-          </div>
+           <div className="flex justify-center items-center h-screen">
+           <RingLoader color="#ffffff" />
+         </div>
+         
         ) : Pyqs ? (
           <div className="container mx-auto p-4 bg-black">
-            <h1 className="text-2xl font-bold text-center mb-4">Pyqs</h1>
+            
             <div className="bg-white shadow-lg rounded-lg overflow-hidden">
               <iframe
                 src={Pyqs}
@@ -268,7 +271,7 @@ export default function Pyqs() {
               <img
                 src="https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif"
                 alt="Error"
-                className="w-68 h-56"
+                className="w-68 h-56 bg-transparent"
               />
             </div>
           </div>

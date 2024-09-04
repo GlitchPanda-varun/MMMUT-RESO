@@ -58,7 +58,8 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       backgroundImage: {
-        'custom-gradient': 'linear-gradient(to right top, #2f1763, #311a61, #321d60, #341f5e, #35225c, #332256, #30214f, #2e2149, #281e3d, #211b31, #1c1825, #16141a)',
+        "custom-gradient":
+          "linear-gradient(to right top, #2f1763, #311a61, #321d60, #341f5e, #35225c, #332256, #30214f, #2e2149, #281e3d, #211b31, #1c1825, #16141a)",
       },
       keyframes: {
         "accordion-down": {
@@ -69,10 +70,18 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // Add floating keyframes
+        float: {
+          "0%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-25px)" },
+          "100%": { transform: "translateY(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        // Add floating animation
+        float: "float 3s ease-in-out infinite",
       },
     },
   },

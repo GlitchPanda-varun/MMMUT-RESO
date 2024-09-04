@@ -46,7 +46,7 @@ export default function SyllabusSection() {
         setLoading(false);
       }
     } else {
-      toast.error("Session expired.Please login again.");
+      toast.error("Session expired. Please login again.");
       console.error("User data not found.");
     }
   };
@@ -56,13 +56,13 @@ export default function SyllabusSection() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4 pt-12">
+    <div className="flex flex-col min-h-screen py-6 bg-gradient-to-b from-[black] to-[#3434a8] text-white p-4 pt-12">
       <ToastContainer />
       <h1 className="text-3xl font-bold text-center mb-8">Syllabus</h1>
 
       <div className="flex flex-col lg:flex-row flex-1 gap-4">
         {/* Syllabus Container */}
-        <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col max-h-[88vh] overflow-hidden">
+        <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
           <div className="p-4 flex-1 overflow-auto">
             {/* Session Filter */}
             <div className="mb-6 flex justify-between items-center">
@@ -70,7 +70,7 @@ export default function SyllabusSection() {
               <select
                 value={selectedSession}
                 onChange={handleSessionChange}
-                className="p-2 border border-gray-700 bg-[#10002B] text-white rounded-md"
+                className="p-2 border border-gray-900 bg-gray-800 text-white rounded-md"
               >
                 <option value="">Select Session</option>
                 {sessions.map((session) => (
@@ -92,7 +92,7 @@ export default function SyllabusSection() {
                   syllabusData.map((resource) => (
                     <div
                       key={resource._id}
-                      className="bg-[#240046] border border-[#4B0082] shadow-lg rounded-lg p-4 cursor-pointer hover:bg-[#4B0082]"
+                      className="bg-gray-900 border border-gray-800 shadow-lg rounded-lg p-4 cursor-pointer hover:bg-gray-800"
                       onClick={() => handleViewSyllabus(resource)}
                     >
                       <h2 className="text-lg font-bold mb-2 text-white">
@@ -113,7 +113,7 @@ export default function SyllabusSection() {
                   ))
                 ) : (
                   <p className="text-center text-gray-400">
-                    No syllabi found for the selected session.
+                    No syllabus found for the selected session.
                   </p>
                 )}
               </div>
@@ -122,7 +122,7 @@ export default function SyllabusSection() {
         </div>
 
         {/* Syllabus Details */}
-        <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col">
+        <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col">
           <div className="flex-1 p-4 lg:p-6 relative">
             {selectedSyllabus ? (
               <>

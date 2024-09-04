@@ -1,22 +1,43 @@
-import React from "react";
+"use client";
+
+import React, { useState, useEffect } from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
 import ImpLink from "./ImpLink";
 
 const Info = () => {
-  const now = new Date();
-  const time = now.toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "full" }).format(
-    now
-  );
+  const [time, setTime] = useState("");
+  const [date, setDate] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+
+      const formattedTime = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      });
+      const formattedDate = new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "full",
+        timeZone: "Asia/Kolkata",
+      }).format(now);
+
+      setTime(formattedTime);
+      setDate(formattedDate);
+    };
+
+    updateTime();
+    const intervalId = setInterval(updateTime, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
 
   return (
     <>
       <section className="flex flex-col gap-5 pt-16 text-white">
-        {/* Header Section */}
         <div className="h-[303px] w-full rounded-[20px] bg-hero bg-cover">
           <div className="flex h-full flex-col justify-between max-md:px-5 max-md:py-8 lg:p-11">
             <h1 className="mb-4 text-xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-4xl">
@@ -25,7 +46,7 @@ const Info = () => {
               </span>
               <span className="px-2">
                 Your{" "}
-                <span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">
+                <span className="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">
                   Academic Companion
                 </span>
               </span>
@@ -42,14 +63,14 @@ const Info = () => {
           </div>
         </div>
 
-        <h1 class="flex items-center text-5xl font-extrabold dark:text-white">
+        <h1 className="flex items-center text-5xl font-extrabold dark:text-white">
           Available
-          <span class="bg-blue-100 text-blue-800 text-2xl font-semibold me-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ms-2">
+          <span className="bg-blue-100 text-blue-800 text-2xl font-semibold me-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800 ms-2">
             RESOURCES
           </span>
         </h1>
-        <ResourcesList></ResourcesList>
-        <ImpLink></ImpLink>
+        <ResourcesList />
+        <ImpLink />
       </section>
     </>
   );

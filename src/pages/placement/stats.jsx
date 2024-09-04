@@ -4,19 +4,20 @@ import CompanyCard from "@/components/ui/companyCard";
 import "../../app/globals.css";
 import axios from "axios";
 import { Helmet } from "react-helmet";
-import Navbar from "@/components/web/Navbar";
+import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 const Stats = ({ data }) => {
   const [selectedBranch, setSelectedBranch] = useState("All");
-  const [selectedSession, setSelectedSession] = useState("2021-22"); // Default session
+  const [selectedSession, setSelectedSession] = useState("2021-22");
 
   const handleBranchChange = (event) => {
     setSelectedBranch(event.target.value);
   };
 
   const handleSessionChange = (event) => {
-    setSelectedSession(event.target.value); // Update selected session
+    setSelectedSession(event.target.value);
   };
 
   const filteredCompanyData =
@@ -30,11 +31,24 @@ const Stats = ({ data }) => {
 
   return (
     <>
+      <nav className="w-full shadow-lg bg-gray-700 bg-opacity-90 backdrop-filter backdrop-blur-lg bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800 px-6 py-4 lg:px-10 flex justify-between items-center h-16">
+        <Link href="/" className="flex items-center gap-1">
+          <Image
+            src="https://i.postimg.cc/wxPhqSMZ/logo.png"
+            width={72}
+            height={72}
+            alt="MMMUT_LOGO"
+            className="max-sm:size-20 p-1"
+          />
+          <p className="text-[25px] font-extrabold text-white">MMMUT RESO</p>
+        </Link>
+      </nav>
+
       <Helmet>
         <title>MMMUT Placement Stats</title>
         <meta name="description" content="Placements MMMUT" />
       </Helmet>
-      <Navbar />
+
       <div className="container mx-auto my-8">
         <h1 className="text-3xl font-bold mb-8 text-center">
           Placement Statistics

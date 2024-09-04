@@ -11,7 +11,6 @@ export default function Home() {
     <>
       <Info />
       <About />
-
       <Testimonials />
       <Footer />
     </>
