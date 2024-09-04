@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import styles from "./Navbar.module.css";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -65,7 +64,25 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`${styles.navbar}`}>
+      <nav
+        style={{
+          position: "fixed",
+          zIndex: 50,
+          width: "100%",
+          height: "64px",
+          padding: "1rem 1.5rem",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          background:
+            "linear-gradient(135deg, rgba(31, 41, 55, 0.75), rgba(75, 85, 99, 0.75))",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+          borderRadius: "12px",
+          border: "1px solid rgba(255, 255, 255, 0.18)",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        }}
+      >
         <Link href="/" className="flex items-center gap-1">
           <Image
             src="https://i.postimg.cc/wxPhqSMZ/logo.png"
@@ -74,7 +91,11 @@ const Navbar = () => {
             alt="MMMUT_LOGO"
             className="p-1"
           />
-          <p className="text-[25px] font-extrabold text-white">MMMUT RESO</p>
+          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-4xl">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r gap-2 to-blue-400 from-zinc-400">
+              MMMUT RESO
+            </span>
+          </h1>
         </Link>
 
         {/* Hamburger Icon */}
@@ -112,12 +133,12 @@ const Navbar = () => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   <Link href="/user/Profile">
-                    <p className="block px-4 py-2">Profile</p>
+                    <p className="block px-4 py-6">Profile</p>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Button onClick={handleLogout}>
-                    <p className="block px-4 py-2">Logout</p>
+                    <p className="block px-4 py-6">Logout</p>
                   </Button>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -129,11 +150,11 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         <div
-          className={`fixed inset-y-0 right-0 w-1/2 bg-blue-900 z-40 transition-transform transform ${
+          className={`fixed inset-y-0 right-0 w-1/2 text-white z-40 transition-transform transform ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          } lg:hidden flex flex-col items-center justify-center space-y-6`}
+          } lg:hidden flex flex-col items-start p-6 space-y-4`}
         >
-          <button className="absolute top-4 right-4 " onClick={closeMobileMenu}>
+          <button className="self-end bg-blue-900" onClick={closeMobileMenu}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -149,132 +170,140 @@ const Navbar = () => {
               />
             </svg>
           </button>
+          <div className="bg-blue-600 w-full rounded-md p-4">
+            <Link
+              href="/"
+              onClick={closeMobileMenu}
+              className="w-full py-6 border-b border-gray-500  flex items-center gap-2"
+            >
+              <img src="/icons/home.svg" alt="Home Icon" className="w-5 h-5" />
+              <span>Home</span>
+            </Link>
 
-          <Link
-            href="/"
-            onClick={closeMobileMenu}
-            className="w-full text-center py-2 border-b border-black"
-          >
-            <img
-              src="/icons/home.svg"
-              alt="Home Icon"
-              className="inline w-4 h-4 mr-2"
-            />
-            Home
-          </Link>
+            <Link
+              href="https://play.google.com/store/apps/details?id=com.indigle.samagra"
+              onClick={closeMobileMenu}
+              className="w-full py-6 border-b border-gray-500 flex items-center gap-2"
+            >
+              <img
+                src="/icons/samagra.svg"
+                alt="Samagra Icon"
+                className="w-5 h-5"
+              />
+              <span>Samagra</span>
+            </Link>
 
-          <Link
-            href=" https://play.google.com/store/apps/details?id=com.indigle.samagra "
-            onClick={closeMobileMenu}
-            className="w-full text-center py-2 border-b border-black"
-          >
-            <img
-              src="/icons/samagra.svg"
-              alt="Home Icon"
-              className="inline w-4 h-4 mr-2"
-            />
-            Samagra
-          </Link>
-
-          <Link
-            href="/resources"
-            onClick={closeMobileMenu}
-            className="w-full text-center py-2 border-b border-black"
-          >
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center justify-center w-full p-2 rounded-lg">
-                  <img
-                    src="/icons/Resources.svg"
-                    alt="Resources"
-                    className="w-4 h-4 mr-2"
-                  />
-                  Resources
+                <button
+                  onClick={closeMobileMenu}
+                  className="w-full py-6 border-b border-gray-500 flex items-center justify-between"
+                >
+                  <div className="flex items-center gap-2">
+                    <img
+                      src="/icons/Resources.svg"
+                      alt="Resources Icon"
+                      className="w-5 h-5"
+                    />
+                    <span>Resources</span>
+                  </div>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    className="w-5 h-5 py-6"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 15l7-7 7 7"
+                    />
+                  </svg>
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-black text-white rounded-md shadow-lg mt-0 py-0">
-                <DropdownMenuLabel>Resources</DropdownMenuLabel>
-                <DropdownMenuSeparator />
+              <DropdownMenuContent className="w-full bg-blue-900 text-white rounded-md shadow-lg mt-2 py-6">
                 <DropdownMenuItem>
                   <Link href="/pyqs">
-                    <p className="block px-4 py-2">PYQs</p>
+                    <p className="block px-4 py-6">PYQs</p>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Link href="/syllabus">
-                    <p className="block px-4 py-2">Syllabus</p>
+                    <p className="block px-4 py-6">Syllabus</p>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Link href="/notes">
-                    <p className="block px-4 py-2">Notes</p>
+                    <p className="block px-4 py-6">Notes</p>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Link href="/assignments">
-                    <p className="block px-4 py-2">Assignments</p>
+                    <p className="block px-4 py-6">Assignments</p>
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          </Link>
 
-          <Link
-            href="#notices"
-            onClick={closeMobileMenu}
-            className="w-full text-center py-2 border-b border-black"
-          >
-            <img
-              src="/icons/notices.svg"
-              alt="Home Icon"
-              className="inline w-4 h-4 mr-2"
-            />
-            Notices
-          </Link>
-
-          <Link
-            href="#placement"
-            onClick={closeMobileMenu}
-            className="w-full text-center py-2 border-b border-black"
-          >
-            <img
-              src="/icons/placements.svg"
-              alt="Home Icon"
-              className="inline w-4 h-4 mr-2"
-            />
-            Placements
-          </Link>
-
-          {isLoggedIn ? (
-            <>
-              <Link
-                href="/user/Profile"
-                onClick={closeMobileMenu}
-                className="w-full text-center py-2 border-b border-black"
-              >
-                <img
-                  src="/icons/profile.svg"
-                  alt="Home Icon"
-                  className="inline w-4 h-4 mr-2"
-                />
-                Profile
-              </Link>
-              <Button
-                onClick={handleLogout}
-                className="w-full text-center py-2 border-b border-black"
-              >
-                Logout
-              </Button>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={handleLogin}
-              class=" bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800"
+            <Link
+              href="#notices"
+              onClick={closeMobileMenu}
+              className="w-full py-6 border-b border-gray-500 flex items-center gap-2"
             >
-              Login
-            </button>
-          )}
+              <img
+                src="/icons/notices.svg"
+                alt="Notices Icon"
+                className="w-5 h-5"
+              />
+              <span>Notices</span>
+            </Link>
+
+            <Link
+              href="#placement"
+              onClick={closeMobileMenu}
+              className="w-full py-6 border-b border-gray-500 flex items-center gap-2"
+            >
+              <img
+                src="/icons/placements.svg"
+                alt="Placements Icon"
+                className="w-5 h-5"
+              />
+              <span>Placements</span>
+            </Link>
+
+            {isLoggedIn ? (
+              <>
+                <Link
+                  href="/user/Profile"
+                  onClick={closeMobileMenu}
+                  className="w-full py-6 border-b border-gray-500 flex items-center gap-2"
+                >
+                  <img
+                    src="/icons/profile.svg"
+                    alt="Profile Icon"
+                    className="w-5 h-5"
+                  />
+                  <span>Profile</span>
+                </Link>
+                <Button
+                  onClick={handleLogout}
+                  className="w-full py-6 border-b border-gray-500"
+                >
+                  Logout
+                </Button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={handleLogin}
+                className="bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-6 w-full"
+              >
+                Login
+              </button>
+            )}
+          </div>
         </div>
       </nav>
 
