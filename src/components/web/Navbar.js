@@ -64,9 +64,9 @@ const Navbar = () => {
       <nav className="fixed z-50 w-full shadow-lg bg-[#F6F6C9] px-6 py-4 lg:px-10 flex justify-between items-center h-16">
         <Link href="/" className="flex items-center gap-1">
           <Image
-            src="https://i.postimg.cc/ZqLJFw49/logo.png"
-            width={52}
-            height={52}
+            src="https://i.postimg.cc/pT0kWMZm/MMMUT-LOGO-IFK-WHICH-ONE-copy-removebg-preview.png"
+            width={72}
+            height={72}
             alt="MMMUT_LOGO"
             className="max-sm:size-20 p-1"
           />
