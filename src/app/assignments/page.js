@@ -89,20 +89,19 @@ export default function AssignmentSection() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-r from-[#21153a] via-[#110034] to-[#09001E] text-white p-4 pt-12">
-      <h1 className="text-3xl font-bold  text-center mb-8">Assignments</h1>
+    <div className="flex flex-col min-h-screen bg-gray-900 text-white p-4 pt-12">
+      <h1 className="text-3xl font-bold text-center mb-8">Assignments</h1>
 
       <div className="flex flex-col lg:flex-row flex-1 gap-4">
     
-        <div className="flex-1 border border-gray-700 rounded-lg bg-[#240046] flex flex-col max-h-[88vh] overflow-hidden">
+        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
           <div className="p-4 flex-1 overflow-auto">
-
             <div className="mb-5 flex justify-between gap-1 items-center">
-              <h2 className="text-[14px] md:text-lg text-nowrap  font-bold">All Assignments</h2>
+              <h2 className="text-[14px] md:text-lg font-bold">All Assignments</h2>
               <select
                 value={selectedBranch}
                 onChange={handleBranchChange}
-                className="p-2 border border-gray-700 bg-gradient-to-r text-[14px] md:text-lg text-nowrap  from-[#21153a] via-[#110034] to-[#09001E] text-white rounded-md"
+                className="p-2 border border-gray-700 bg-gray-900 text-white rounded-md"
               >
                 <option value="">Select Branch</option>
                 {branches.map((branch) => (
@@ -113,13 +112,12 @@ export default function AssignmentSection() {
               </select>
             </div>
 
-        
             <div className="flex flex-col gap-4">
               {filteredAssignments.length > 0 ? (
                 filteredAssignments.map((assignment) => (
                   <div
                     key={assignment.id}
-                    className="bg-[#240046] p-2 rounded-md border bg-gradient-to-r from-[#21153a] via-[#110034] to-[#09001E] hover:bg-[#4B0082]"
+                    className="bg-gray-900 p-2 rounded-md border border-gray-700 hover:bg-gray-800"
                     onClick={() => handleViewAssignment(assignment)}
                   >
                     <h2 className="text-[12px] md:text-lg font-bold mb-2 text-white">
@@ -143,15 +141,15 @@ export default function AssignmentSection() {
           </div>
         </div>
 
-        <div className="flex-1 border border-gray-700 rounded-lg bg-gradient-to-r from-[#21153a] via-[#110034] to-[#09001E] flex flex-col">
-          <div className="flex-1  p-4 ">
+        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col">
+          <div className="flex-1 p-4">
             {selectedAssignment ? (
               <>
-                <div className="flex flex-col p-2 md:flex-row justify-between text-[14px] md:text-lg text-nowrap gap-2 items-center ">
+                <div className="flex flex-col p-2 md:flex-row justify-between text-[14px] md:text-lg gap-2 items-center">
                   <h2 className="text-xl font-bold text-white">
                     {selectedAssignment.title}
                   </h2>
-                  <button className=" text-[12px]  p-2 md:text-lg text-nowrap min-w-32 bg-red-600 text-white rounded hover:bg-red-500">
+                  <button className="text-[12px] p-2 md:text-lg min-w-32 bg-red-600 text-white rounded hover:bg-red-500">
                     View Attachments
                   </button>
                 </div>

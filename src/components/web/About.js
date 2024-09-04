@@ -6,7 +6,7 @@ const About = () => {
           <img
             src="https://i.imgur.com/WbQnbas.png"
             alt="About Us"
-            className="mx-auto animation-float"
+            className="mx-auto animate-float"
           />
         </div>
       </div>
