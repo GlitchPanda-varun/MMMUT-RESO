@@ -79,7 +79,11 @@ const ResourcesList = () => {
 
         <div
           className="bg-blue-800 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-blue-900 transition-colors"
-          onClick={() => navigateToPage("#")}
+          onClick={() =>
+            navigateToPage(
+              "https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+            )
+          }
         >
           <div className="flex-center p-3 rounded-[10px] mb-4">
             <Image
