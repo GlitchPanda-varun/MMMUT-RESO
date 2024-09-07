@@ -16,13 +16,16 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Button } from "../ui/button";
 import SamagraDownload from "./DownloadButton";
+import { usePathname } from "next/navigation";
 import LoginB from "./LoginB";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState("");
+  const [activeButton, setActiveButton] = useState("");
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const loggedInStatus = localStorage.getItem("isLoggedIn") === "true";
@@ -60,6 +63,10 @@ const Navbar = () => {
     } catch (error) {
       return;
     }
+  };
+
+  const handleButtonClick = (buttonName) => {
+    setActiveButton(buttonName);
   };
 
   return (
@@ -174,7 +181,7 @@ const Navbar = () => {
             <Link
               href="/"
               onClick={closeMobileMenu}
-              className="w-full py-6 border-b border-gray-500  flex items-center gap-2"
+              className="w-full py-6 border-b border-gray-500 flex items-center gap-2"
             >
               <img src="/icons/home.svg" alt="Home Icon" className="w-5 h-5" />
               <span>Home</span>
@@ -196,8 +203,12 @@ const Navbar = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
-                  onClick={closeMobileMenu}
                   className="w-full py-6 border-b border-gray-500 flex items-center justify-between"
+                  onClick={() => handleButtonClick("Resources")}
+                  style={{
+                    backgroundColor:
+                      activeButton === "Resources" ? "#1E3A8A" : "", 
+                  }}
                 >
                   <div className="flex items-center gap-2">
                     <img
@@ -224,27 +235,47 @@ const Navbar = () => {
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-full bg-blue-900 text-white rounded-md shadow-lg mt-2 py-6">
-                <DropdownMenuItem>
-                  <Link href="/pyqs">
-                    <p className="block px-4 py-6">PYQs</p>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/syllabus">
-                    <p className="block px-4 py-6">Syllabus</p>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/notes">
-                    <p className="block px-4 py-6">Notes</p>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/assignments">
-                    <p className="block px-4 py-6">Assignments</p>
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
+  <DropdownMenuItem>
+    <Link
+      href="/pyqs"
+      className={`block px-4 py-2 w-full rounded-md ${
+        pathname === "/pyqs" ? "bg-blue-500 text-white" : ""
+      }`}
+    >
+      PYQs
+    </Link>
+  </DropdownMenuItem>
+  <DropdownMenuItem>
+    <Link
+      href="/syllabus"
+      className={`block px-4 py-2 w-full rounded-md ${
+        pathname === "/syllabus" ? "bg-blue-500 text-white" : ""
+      }`}
+    >
+      Syllabus
+    </Link>
+  </DropdownMenuItem>
+  <DropdownMenuItem>
+    <Link
+      href="/notes"
+      className={`block px-4 py-2 w-full rounded-md ${
+        pathname === "/notes" ? "bg-blue-500 text-white" : ""
+      }`}
+    >
+      Notes
+    </Link>
+  </DropdownMenuItem>
+  <DropdownMenuItem>
+    <Link
+      href="/assignments"
+      className={`block px-4 py-2 w-full rounded-md ${
+        pathname === "/assignments" ? "bg-blue-500 text-white" : ""
+      }`}
+    >
+      Assignments
+    </Link>
+  </DropdownMenuItem>
+</DropdownMenuContent>
             </DropdownMenu>
 
             <Link
