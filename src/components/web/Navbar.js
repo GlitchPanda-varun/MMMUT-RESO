@@ -238,8 +238,8 @@ const Navbar = () => {
   <DropdownMenuItem>
     <Link
       href="/pyqs"
-      className={`block px-4 py-2 w-full rounded-md ${
-        pathname === "/pyqs" ? "bg-blue-500 text-white" : ""
+      className={`block px-4 py-2 w-40 ${
+        pathname === "/pyqs" ? "bg-blue-500 rounded-md text-white" : ""
       }`}
     >
       PYQs
@@ -248,8 +248,8 @@ const Navbar = () => {
   <DropdownMenuItem>
     <Link
       href="/syllabus"
-      className={`block px-4 py-2 w-full rounded-md ${
-        pathname === "/syllabus" ? "bg-blue-500 text-white" : ""
+      className={`block px-4 py-2 w-40  ${
+        pathname === "/syllabus" ? "bg-blue-500 rounded-md text-white" : ""
       }`}
     >
       Syllabus
@@ -258,8 +258,8 @@ const Navbar = () => {
   <DropdownMenuItem>
     <Link
       href="/notes"
-      className={`block px-4 py-2 w-full rounded-md ${
-        pathname === "/notes" ? "bg-blue-500 text-white" : ""
+      className={`block px-4 py-2 w-40 ${
+        pathname === "/notes" ? "bg-blue-500 rounded-md text-white" : ""
       }`}
     >
       Notes
@@ -268,8 +268,8 @@ const Navbar = () => {
   <DropdownMenuItem>
     <Link
       href="/assignments"
-      className={`block px-4 py-2 w-full rounded-md ${
-        pathname === "/assignments" ? "bg-blue-500 text-white" : ""
+      className={`block px-4 py-2 w-40 ${
+        pathname === "/assignments" ? "bg-blue-500 rounded-md text-white" : ""
       }`}
     >
       Assignments

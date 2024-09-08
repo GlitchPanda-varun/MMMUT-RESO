@@ -58,7 +58,7 @@ const Hero = () => {
               <DropdownMenuItem>
                 <Link href="/pyqs">
                   <p
-                    className={`block px-4 py-2 w-full ${
+                    className={`block px-4 py-2 w-40 ${
                       pathname === "/pyqs"
                         ? "bg-blue-500 rounded-md text-white"
                         : ""
@@ -71,7 +71,7 @@ const Hero = () => {
               <DropdownMenuItem>
                 <Link href="/syllabus">
                   <p
-                    className={`block px-4 py-2 w-full ${
+                    className={`block px-4 py-2 w-40 ${
                       pathname === "/syllabus"
                         ? "bg-blue-500 rounded-md text-white"
                         : ""
@@ -84,7 +84,7 @@ const Hero = () => {
               <DropdownMenuItem>
                 <Link href="/notes">
                   <p
-                    className={`block px-4 py-2 w-full ${
+                    className={`block px-4 py-2 w-40 ${
                       pathname === "/notes"
                         ? "bg-blue-500 rounded-md text-white"
                         : ""
@@ -97,7 +97,7 @@ const Hero = () => {
               <DropdownMenuItem>
                 <Link href="/assignments">
                   <p
-                    className={`block px-4 py-2 w-full ${
+                    className={`block px-4 py-2 w-40 ${
                       pathname === "/assignments"
                         ? "bg-blue-500 rounded-md text-white"
                         : ""
@@ -129,4 +129,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;``
