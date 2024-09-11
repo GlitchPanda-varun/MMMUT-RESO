@@ -34,7 +34,7 @@ export default function Pyqs() {
       }).toString();
 
       fetch(
-        `https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`
+        `https://server-mmmut-xyz.vercel.app/api/v1/resources/pyq?${queryParams}`
       )
         .then((response) => {
           setLoading(false);
@@ -71,11 +71,9 @@ export default function Pyqs() {
     <>
       <div className="p-4 pt-12">
         <h1 className="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-         
           <span className="underline underline-offset-3 decoration-8 decoration-grey-900 dark:decoration-blue-900">
             PYQs
           </span>
-          
         </h1>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-gray-900 to-gray-800 rounded-lg">
           <DropdownMenu>
@@ -245,13 +243,11 @@ export default function Pyqs() {
         </div>
 
         {loading ? (
-           <div className="flex justify-center items-center h-screen">
-           <RingLoader color="#ffffff" />
-         </div>
-         
+          <div className="flex justify-center items-center h-screen">
+            <RingLoader color="#ffffff" />
+          </div>
         ) : Pyqs ? (
           <div className="container mx-auto p-4 bg-black">
-            
             <div className="bg-white shadow-lg rounded-lg overflow-hidden">
               <iframe
                 src={Pyqs}

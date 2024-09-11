@@ -14,8 +14,8 @@ export default function NotesSection({
   const [selectedNote, setSelectedNote] = useState(null);
   const [selectedBranch, setSelectedBranch] = useState(initialBranch || "");
   const [selectedSession, setSelectedSession] = useState(initialSession || "");
-  const [branches] = useState(["CSE", "IT", "ECE"]);
-  const [sessions] = useState(["2021-2025", "2023-2027"]);
+  const [branches] = useState(["CSE", "IT", "ECE", "EE", "CE", "CHE"]);
+  const [sessions] = useState(["2021-2025", "2022-2026", "2023-2027"]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function NotesSection({
     if (userString) {
       const user = JSON.parse(userString);
       console.log("Fetching notes for user:", user);
-      setLoading(true); // Start loading
+      setLoading(true);
       try {
         const response = await fetch(
           `https://backend.mmmut.xyz/api/resources/get-resources/notes/${user._id}`,
@@ -72,10 +72,24 @@ export default function NotesSection({
   };
 
   const handleViewNote = (note) => {
-    setSelectedNote(note);
+    const driveLink = note.link;
+    const isGoogleDrive = driveLink.includes("drive.google.com");
+    let embedLink = "";
+
+    if (isGoogleDrive) {
+      const fileId = driveLink.match(/[-\w]{25,}/);
+      if (fileId) {
+        embedLink = `https://drive.google.com/file/d/${fileId[0]}/preview`;
+      }
+    }
+
+    if (embedLink) {
+      setSelectedNote({ ...note, embedLink });
+    } else {
+      setSelectedNote(note);
+    }
   };
 
-  
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-gray-900 text-white p-4 pt-12">
       <h1 className="text-3xl font-bold text-center mb-8">Notes</h1>
@@ -168,32 +182,24 @@ export default function NotesSection({
         </div>
 
         <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col">
-          <div className="flex-1 p-4 lg:p-6 relative">
-            {selectedNote ? (
-              <>
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-bold text-white">
-                    {selectedNote.unitName} - {selectedNote.notesType}
-                  </h2>
-                </div>
-                <p className="mb-4">
-                  Subject: {selectedNote.subject.subjectName} (
-                  {selectedNote.subject.subjectCode})
-                </p>
-                <p className="mb-4">Department: {selectedNote.department}</p>
-                <p className="mb-4">Year: {selectedNote.year}</p>
-                <div className="relative w-full h-[70vh]">
-                  <iframe
-                    src={selectedNote.link}
-                    className="absolute inset-0 w-full h-full border-0"
-                    title={selectedNote.unitName}
-                    allow="fullscreen"
-                  ></iframe>
-                </div>
-              </>
+          <div className="relative w-full h-[70vh] md:h-[80vh]">
+            {selectedNote?.embedLink ? (
+              <div className="relative w-full h-full">
+                {/* Responsive Iframe */}
+                <iframe
+                  src={selectedNote.embedLink}
+                  className="absolute inset-0 w-full h-full border-0"
+                  title={selectedNote.unitName}
+                  allow="fullscreen"
+                  sandbox="allow-scripts allow-same-origin"
+                  scrolling="yes"
+                ></iframe>
+                {/* You can remove or modify this overlay */}
+                <div className="absolute inset-0 w-full h-full pointer-events-none"></div>
+              </div>
             ) : (
               <p className="text-center text-gray-400">
-                Select a note to view details.
+                Cannot preview this file.
               </p>
             )}
           </div>
@@ -201,4 +207,4 @@ export default function NotesSection({
       </div>
     </div>
   );
-};
+}

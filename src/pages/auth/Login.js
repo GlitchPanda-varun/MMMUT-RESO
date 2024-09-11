@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet";
 import axios from "axios";
-import { ClipLoader, ClimbingBoxLoader,FadeLoader } from "react-spinners";
+import { ClipLoader, ClimbingBoxLoader, FadeLoader } from "react-spinners";
 import { useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -65,7 +65,7 @@ const Login = () => {
   return (
     <>
       <Helmet>
-        <title>MMMUT XYZ Login</title>
+        <title>MMMUT XYZ Loginss</title>
         <meta name="description" content="Authentication" />
       </Helmet>
       <Navbar></Navbar>
@@ -73,7 +73,7 @@ const Login = () => {
         <Card className="w-full max-w-sm mx-auto p-4">
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-75 z-10">
-            <FadeLoader color="black" size={50} />
+              <FadeLoader color="black" size={50} />
             </div>
           )}
           <CardHeader className="space-y-1">
