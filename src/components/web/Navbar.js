@@ -212,7 +212,7 @@ const Navbar = () => {
         >
           <div className="flex items-center gap-2">
             <img
-              src="/icons/Resources.svg"
+              src="/icons/resources.svg"
               alt="Resources Icon"
               className="w-5 h-5"
             />
