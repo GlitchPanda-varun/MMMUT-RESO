@@ -34,7 +34,7 @@ export default function Pyqs() {
       }).toString();
 
       fetch(
-        `https://server-mmmut-xyz.vercel.app/api/v1/resources/pyq?${queryParams}`
+        `https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`
       )
         .then((response) => {
           setLoading(false);
@@ -264,11 +264,19 @@ export default function Pyqs() {
             <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
             <p className="text-center text-red-600">{error}</p>
             <div className="flex justify-center mt-4">
-              <img
-                src="https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif"
-                alt="Error"
-                className="w-68 h-56 bg-transparent"
-              />
+              <h3 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-4xl dark:text-white">
+                This content maybe available on our App!!
+              </h3>
+            </div>
+            <div className="flex justify-center mt-6">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className=" bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+              >
+                Download Samagra App
+              </a>
             </div>
           </div>
         ) : null}

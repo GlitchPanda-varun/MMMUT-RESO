@@ -104,7 +104,9 @@ export default function NotesSection({
             onChange={(e) => setSelectedBranch(e.target.value)}
             className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
           >
-            <option value="">Select Branch</option>
+            <option value="" disabled>
+              Select Branch
+            </option>
             {branches.map((branch) => (
               <option key={branch} value={branch}>
                 {branch}
@@ -123,7 +125,9 @@ export default function NotesSection({
             onChange={(e) => setSelectedSession(e.target.value)}
             className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
           >
-            <option value="">Select Session</option>
+            <option value="" disabled>
+              Select Session
+            </option>
             {sessions.map((session) => (
               <option key={session} value={session}>
                 {session}
@@ -171,9 +175,23 @@ export default function NotesSection({
                       </div>
                     ))
                   ) : (
-                    <p className="text-center text-gray-400">
-                      No notes available.
-                    </p>
+                    <div className="container mx-auto p-4">
+                      <div className="flex justify-center mt-4">
+                        <h3 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-2xl dark:text-white">
+                          This content may be available on our App!!
+                        </h3>
+                      </div>
+                      <div className="flex justify-center mt-6">
+                        <a
+                          href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+                        >
+                          Download Samagra App
+                        </a>
+                      </div>
+                    </div>
                   )}
                 </div>
               </>

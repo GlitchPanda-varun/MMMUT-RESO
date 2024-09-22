@@ -84,6 +84,25 @@ const ImpLink = () => {
             </h4>
           </div>
         </div>
+        <div
+          className="bg-blue-500 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-red-500 transition-colors"
+          onClick={() => navigateToPage("/placement/stats")}
+        >
+          <div className="flex-center p-3 rounded-[10px] mb-4">
+            <Image
+              src="https://www.svgrepo.com/show/350565/list-order.svg"
+              alt="Counselling"
+              width={40}
+              height={40}
+            />
+          </div>
+          <div>
+            <h1 className="text-xl font-semibold">Placements Stat</h1>
+            <h4 class="text-4xl font-extrabold dark:text-white">
+              See college placements stats
+            </h4>
+          </div>
+        </div>
       </section>
     </>
   );
