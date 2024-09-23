@@ -71,11 +71,9 @@ export default function Pyqs() {
     <>
       <div className="p-4 pt-12">
         <h1 className="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-         
           <span className="underline underline-offset-3 decoration-8 decoration-grey-900 dark:decoration-blue-900">
             PYQs
           </span>
-          
         </h1>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-gray-900 to-gray-800 rounded-lg">
           <DropdownMenu>
@@ -245,13 +243,11 @@ export default function Pyqs() {
         </div>
 
         {loading ? (
-           <div className="flex justify-center items-center h-screen">
-           <RingLoader color="#ffffff" />
-         </div>
-         
+          <div className="flex justify-center items-center h-screen">
+            <RingLoader color="#ffffff" />
+          </div>
         ) : Pyqs ? (
           <div className="container mx-auto p-4 bg-black">
-            
             <div className="bg-white shadow-lg rounded-lg overflow-hidden">
               <iframe
                 src={Pyqs}
@@ -268,11 +264,19 @@ export default function Pyqs() {
             <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
             <p className="text-center text-red-600">{error}</p>
             <div className="flex justify-center mt-4">
-              <img
-                src="https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif"
-                alt="Error"
-                className="w-68 h-56 bg-transparent"
-              />
+              <h3 class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-4xl dark:text-white">
+                This content maybe available on our App!!
+              </h3>
+            </div>
+            <div className="flex justify-center mt-6">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className=" bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+              >
+                Download Samagra App
+              </a>
             </div>
           </div>
         ) : null}
