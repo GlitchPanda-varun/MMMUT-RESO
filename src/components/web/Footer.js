@@ -1,6 +1,14 @@
-import React from 'react';
+'use client'
+import React, { useState } from 'react';
+
+import Link from 'next/link';
+import Feedback from './Feedback';
+import Modal from './Modal';
+
 
 function Footer() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="flex items-end w-full bg-gray-900 bg-opacity-50 backdrop-blur-lg border border-white border-opacity-20">
       <footer className="w-full text-white body-font">
@@ -85,8 +93,18 @@ function Footer() {
                   <a className="text-gray-400 cursor-pointer hover:text-white">Careers</a>
                 </li>
                 <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">Blog</a>
+                <Link
+                href='/testimonials'
+                className="text-grays-400 cursor-pointer hover:text-white"
+                >
+                Feedback
+                </Link>
                 </li>
+                <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+                <Feedback onClose={() => setIsModalOpen(false)} />
+                </Modal>
+
+
               </nav>
             </div>
             <div className="w-full px-4 lg:w-1/4 md:w-1/2">
@@ -139,6 +157,8 @@ function Footer() {
           </div>
         </div>
       </footer>
+     
+
     </div>
   );
 }

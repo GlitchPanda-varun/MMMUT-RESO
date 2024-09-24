@@ -18,7 +18,7 @@ export const sideBarLinks = [
   },
   {
     label: "Interview Preparation",
-    route: "https://jabrod.vercel.app/",
+    route: "/comingsoon",
     imgURL:
       "https://i.postimg.cc/xd9wdVhX/business-employee-employer-svgrepo-com.png",
   },
