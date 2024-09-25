@@ -18,11 +18,11 @@ const noticesData = [
 ];
 
 const Notices = () => {
-  const [currentNotice, setCurrentNotice] = useState(null); // Stores the selected notice
-  const [currentPage, setCurrentPage] = useState(1); // Stores the current page
-  const noticesPerPage = 6; // Number of notices per page
+  const [currentNotice, setCurrentNotice] = useState(null); 
+  const [currentPage, setCurrentPage] = useState(1); 
+  const noticesPerPage = 6; 
 
-  // Pagination height adjustment
+  
   const [viewportHeight, setViewportHeight] = useState(window.innerHeight);
 
   useEffect(() => {
@@ -34,17 +34,16 @@ const Notices = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Calculate the current notices to display based on the current page
+ 
   const indexOfLastNotice = currentPage * noticesPerPage;
   const indexOfFirstNotice = indexOfLastNotice - noticesPerPage;
   const currentNotices = noticesData.slice(indexOfFirstNotice, indexOfLastNotice);
 
-  // Calculate total pages
   const totalPages = Math.ceil(noticesData.length / noticesPerPage);
 
-  // Handle page change
+  
   const handlePageChange = (page) => {
-    if (page < 1 || page > totalPages) return; // Prevent invalid page numbers
+    if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
   };
 
@@ -53,7 +52,6 @@ const Notices = () => {
       <h1 className="text-3xl font-bold text-center mb-8">Notices</h1>
 
       <div className="flex flex-col lg:flex-row flex-1 gap-4">
-        {/* Left side: Static 6 Notices List */}
         <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
           <div className="p-4 flex-1 overflow-auto">
             {currentNotices.length > 0 ? (
@@ -61,7 +59,7 @@ const Notices = () => {
                 <div
                   key={notice.id}
                   className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200"
-                  style={{ minHeight: "150px", maxHeight: "180px" }} // Setting consistent height
+                  style={{ minHeight: "150px", maxHeight: "180px" }} 
                   onClick={() => setCurrentNotice(notice)}
                 >
                   <h2 className="text-lg font-bold mb-2 text-white">
@@ -76,6 +74,8 @@ const Notices = () => {
               <p className="text-gray-400">No notices available.</p>
             )}
           </div>
+
+
           {/* Pagination Controls */}
           <div className="flex justify-center mt-4">
             <button
@@ -108,15 +108,15 @@ const Notices = () => {
                     {currentNotice.title} - Details
                   </h2>
                 </div>
-                {/* Scrollable content for notice details */}
+                
                 <div
                   className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 overflow-y-auto"
-                  style={{ maxHeight: viewportHeight - 200 }} // Set max height for the notice content container
+                  style={{ maxHeight: viewportHeight - 200 }} 
                 >
                   <p className="text-gray-300 leading-relaxed">
                     {currentNotice.content}
                   </p>
-                  {/* Placeholder content for demonstration */}
+                  
                   <p className="text-gray-300 leading-relaxed mt-4">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                     Sed non risus. Suspendisse lectus tortor, dignissim sit
