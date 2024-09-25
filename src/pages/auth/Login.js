@@ -134,6 +134,15 @@ const Login = () => {
                 Login
               </Button>
             </form>
+            <p className="flex py-2 justify-center">
+              Register{" "}
+              <a
+                className="px-2 text-blue-400"
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+              >
+                Here
+              </a>
+            </p>
           </CardContent>
         </Card>
       </div>
