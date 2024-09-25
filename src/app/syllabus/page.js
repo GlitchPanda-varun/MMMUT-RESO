@@ -155,7 +155,7 @@ export default function SyllabusSection() {
               <>
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-xl font-bold text-white">
-                    {selectedSyllabus.department} - Syllabus
+                    {selectedSyllabus.department} - Syllabus {selectedSession}
                   </h2>
                 </div>
                 <div className="relative w-full h-[70vh]">

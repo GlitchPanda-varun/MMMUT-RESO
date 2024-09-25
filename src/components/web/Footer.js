@@ -1,11 +1,19 @@
-import React from 'react';
+'use client'
+import React, { useState } from 'react';
+
+import Link from 'next/link';
+import Feedback from './Feedback';
+import Modal from './Modal';
+
 
 function Footer() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <div className="flex items-end w-full bg-gray-900 bg-opacity-50 backdrop-blur-lg border border-white border-opacity-20">
       <footer className="w-full text-white body-font">
-        <div className="container flex flex-col flex-wrap px-5 py-24 mx-auto md:items-center lg:items-start md:flex-row md:flex-no-wrap">
-          <div className="flex-shrink-0 w-64 mx-auto text-center md:mx-0 md:text-left">
+        <div className="container flex flex-col flex-wrap items-center justify-center px-5 py-24 mx-auto md:flex-row md:flex-no-wrap">
+          <div className="flex-shrink-0 w-64 text-center md:text-left md:ml-auto">
             <a className="flex items-center justify-center font-medium text-white title-font md:justify-start">
               <img
                 src="https://i.postimg.cc/RCQ13sHY/MMMUT-LOGO-IFK-WHICH-ONE-copy-total-white-removebg-p.png"
@@ -85,8 +93,18 @@ function Footer() {
                   <a className="text-gray-400 cursor-pointer hover:text-white">Careers</a>
                 </li>
                 <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">Blog</a>
+                <Link
+                href='/testimonials'
+                className="text-grays-400 cursor-pointer hover:text-white"
+                >
+                Feedback
+                </Link>
                 </li>
+                <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+                <Feedback onClose={() => setIsModalOpen(false)} />
+                </Modal>
+
+
               </nav>
             </div>
             <div className="w-full px-4 lg:w-1/4 md:w-1/2">
@@ -139,6 +157,8 @@ function Footer() {
           </div>
         </div>
       </footer>
+     
+
     </div>
   );
 }
