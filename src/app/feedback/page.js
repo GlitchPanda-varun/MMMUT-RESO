@@ -23,7 +23,7 @@ const Page = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      fetch("http://localhost:5911/api/v1/feedback", {
+      fetch("https://backend.mmmut.xyz/api/v1/feedback", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
