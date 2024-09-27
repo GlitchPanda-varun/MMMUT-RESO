@@ -42,7 +42,7 @@ const Profile = () => {
   return (
     <>
       <Helmet>
-        <title>{user.name} Profile</title>
+        <title>Your Profile</title>
         <meta name="description" content="User Profile Page" />
       </Helmet>
       <Navbar></Navbar>

@@ -4,6 +4,14 @@ import React, { useState, useEffect } from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
 import ImpLink from "./ImpLink";
+import Head from "next/head"; // Import Head for SEO
+
+export const getServerSideProps = async () => {
+  // You can fetch any server-side data here if needed
+  return {
+    props: {}, // No data to pass for now
+  };
+};
 
 const Info = () => {
   const [time, setTime] = useState("");
@@ -37,6 +45,26 @@ const Info = () => {
 
   return (
     <>
+      <Head>
+        <title>MMMUT RESO - Academic Companion</title>
+        <meta
+          name="description"
+          content="MMMUT RESO - Find all your study materials in one place. Keep track of your time and resources effortlessly."
+        />
+        <meta
+          name="keywords"
+          content="MMMUT, Resources, Study Material, Academic Companion"
+        />
+        <meta name="author" content="MMMUT" />
+        <meta property="og:title" content="MMMUT RESO - Academic Companion" />
+        <meta
+          property="og:description"
+          content="Find all your study materials in one place. Keep track of your time and resources effortlessly."
+        />
+        <meta property="og:image" content="/path-to-image.jpg" />
+        <meta property="og:type" content="website" />
+      </Head>
+
       <section className="flex flex-col gap-5 pt-16 text-white">
         <div className="h-[303px] w-full rounded-[20px] bg-hero bg-cover">
           <div className="flex h-full flex-col justify-between max-md:px-5 max-md:py-8 lg:p-11">

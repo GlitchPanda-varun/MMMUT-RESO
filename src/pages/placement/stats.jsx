@@ -123,7 +123,7 @@ const Stats = ({ data }) => {
 
 // SSR starts here
 export const getServerSideProps = async (context) => {
-  const selectedSession = "2021-22"; // You can get this dynamically if needed
+  const selectedSession = "2021-22";
   const { data } = await axios.get(
     `https://mmmut-reso-placement-server.vercel.app/api/placement?session=${selectedSession}`
   );

@@ -9,8 +9,10 @@ import {
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import { RingLoader } from "react-spinners";
+import { useRouter } from "next/navigation";
 
 export default function Pyqs() {
+  const router = useRouter();
   const [course, setCourse] = useState("");
   const [session, setSession] = useState("");
   const [department, setDepartment] = useState("");
@@ -19,6 +21,13 @@ export default function Pyqs() {
   const [Pyqs, setPyqs] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (!isLoggedIn || isLoggedIn === "false") {
+      router.push("/auth/Login");
+    }
+  }, [router]);
 
   useEffect(() => {
     setError(null);
@@ -67,15 +76,23 @@ export default function Pyqs() {
     setter(value);
   };
 
+  const departmentOptions = {
+    Btech: ["CSE", "IT", "ECE", "CHE", "CE", "ME"],
+    MTech: ["CSE", "ECE", "ME"],
+  };
+
+  const semesterOptions = {
+    Btech: ["1", "2", "3", "4", "5", "6", "7", "8"],
+    MTech: ["1", "2", "3", "4"],
+  };
+
   return (
     <>
       <div className="p-4 pt-12">
         <h1 className="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-         
           <span className="underline underline-offset-3 decoration-8 decoration-grey-900 dark:decoration-blue-900">
             PYQs
           </span>
-          
         </h1>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-gray-900 to-gray-800 rounded-lg">
           <DropdownMenu>
@@ -116,6 +133,24 @@ export default function Pyqs() {
             </DropdownMenuContent>
           </DropdownMenu>
 
+          {course !== "BBA" && course !== "MBA" && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button>{department || "Select your branch"}</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {departmentOptions[course]?.map((dept) => (
+                  <DropdownMenuItem
+                    key={dept}
+                    onClick={() => handleSelection(setDepartment)(dept)}
+                  >
+                    {dept}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button>{session || "Select your session"}</Button>
@@ -134,91 +169,23 @@ export default function Pyqs() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{department || "Select your branch"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("CSE")}
-              >
-                CSE
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("IT")}
-              >
-                IT
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("ECE")}
-              >
-                ECE
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("CHE")}
-              >
-                Chemical Engineering
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("CE")}
-              >
-                Civil Engineering
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setDepartment)("ME")}
-              >
-                ME
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{semester || "Select semester"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("1")}
-              >
-                Semester 1
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("2")}
-              >
-                Semester 2
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("3")}
-              >
-                Semester 3
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("4")}
-              >
-                Semester 4
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("5")}
-              >
-                Semester 5
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("6")}
-              >
-                Semester 6
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("7")}
-              >
-                Semester 7
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSemester)("8")}
-              >
-                Semester 8
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {course !== "BBA" && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button>{semester || "Select semester"}</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {semesterOptions[course]?.map((sem) => (
+                  <DropdownMenuItem
+                    key={sem}
+                    onClick={() => handleSelection(setSemester)(sem)}
+                  >
+                    Semester {sem}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -245,13 +212,11 @@ export default function Pyqs() {
         </div>
 
         {loading ? (
-           <div className="flex justify-center items-center h-screen">
-           <RingLoader color="#ffffff" />
-         </div>
-         
+          <div className="flex justify-center items-center h-screen">
+            <RingLoader color="#ffffff" />
+          </div>
         ) : Pyqs ? (
           <div className="container mx-auto p-4 bg-black">
-            
             <div className="bg-white shadow-lg rounded-lg overflow-hidden">
               <iframe
                 src={Pyqs}
@@ -268,14 +233,28 @@ export default function Pyqs() {
             <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
             <p className="text-center text-red-600">{error}</p>
             <div className="flex justify-center mt-4">
-              <img
-                src="https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif"
-                alt="Error"
-                className="w-68 h-56 bg-transparent"
-              />
+              <h3 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-4xl dark:text-white">
+                This content maybe available on our App!!
+              </h3>
+            </div>
+            <div className="flex justify-center mt-6">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className=" bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+              >
+                Download Samagra App
+              </a>
             </div>
           </div>
-        ) : null}
+        ) : (
+          <div className="container mx-auto p-4">
+            <h1 className="text-2xl font-bold text-center mb-4">
+              Select options to view PYQs
+            </h1>
+          </div>
+        )}
       </div>
     </>
   );

@@ -1,176 +1,54 @@
-'use client'
-import React, { useState, useEffect } from 'react';
+"use client"; // Include if you're using this component in a Next.js Client Component
+import React from "react";
+import SamagraDownload from "@/components/web/DownloadButton";
 
-export default function AssignmentSection() {
-  const assignments = [
-    {
-      id: 1,
-      branch: 'CSE',
-      title: 'Assignment 1',
-      description: 'Description for Assignment 1.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Submitted',
-      details: 'Detailed information about Assignment 1.',
-      googleDriveLink: 'https://drive.google.com/file/d/1kvnAwL9dUCkseQA3sc3Gwn51HvOyX8QX/preview',
-    },
-    {
-      id: 2,
-      branch: 'CSE',
-      title: 'Assignment 2',
-      description: 'Description for Assignment 2.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Not Submitted',
-      details: 'Detailed information about Assignment 2.',
-      googleDriveLink: 'https://drive.google.com/file/d/2B3C4D5E6F7G8H9/preview',
-    },
-    {
-      id: 1,
-      branch: 'CSE',
-      title: 'Assignment 1',
-      description: 'Description for Assignment 1.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Submitted',
-      details: 'Detailed information about Assignment 1.',
-      googleDriveLink: 'https://drive.google.com/file/d/1kvnAwL9dUCkseQA3sc3Gwn51HvOyX8QX/preview',
-    },
-    {
-      id: 2,
-      branch: 'CSE',
-      title: 'Assignment 2',
-      description: 'Description for Assignment 2.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Not Submitted',
-      details: 'Detailed information about Assignment 2.',
-      googleDriveLink: 'https://drive.google.com/file/d/2B3C4D5E6F7G8H9/preview',
-    },
-    {
-      id: 1,
-      branch: 'CSE',
-      title: 'Assignment 1',
-      description: 'Description for Assignment 1.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Submitted',
-      details: 'Detailed information about Assignment 1.',
-      googleDriveLink: 'https://drive.google.com/file/d/1kvnAwL9dUCkseQA3sc3Gwn51HvOyX8QX/preview',
-    },
-    {
-      id: 2,
-      branch: 'CSE',
-      title: 'Assignment 2',
-      description: 'Description for Assignment 2.',
-      deadline: 'Tue Jun 16 2024',
-      status: 'Not Submitted',
-      details: 'Detailed information about Assignment 2.',
-      googleDriveLink: 'https://drive.google.com/file/d/2B3C4D5E6F7G8H9/preview',
-    },
-    
-  ];
-
-  const branches = [...new Set(assignments.map((a) => a.branch))]; 
-
-  const [selectedBranch, setSelectedBranch] = useState('');
-  const [filteredAssignments, setFilteredAssignments] = useState(assignments);
-  const [selectedAssignment, setSelectedAssignment] = useState(null);
-
-  useEffect(() => {
-    setFilteredAssignments(
-      assignments.filter(
-        (assignment) => !selectedBranch || assignment.branch === selectedBranch
-      )
-    );
-  }, [selectedBranch]);
-
-  const handleBranchChange = (e) => {
-    setSelectedBranch(e.target.value);
-  };
-
-  const handleViewAssignment = (assignment) => {
-    setSelectedAssignment(assignment);
-  };
-
+const DownloadSection = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-900 text-white p-4 pt-12">
-      <h1 className="text-3xl font-bold text-center mb-8">Assignments</h1>
-
-      <div className="flex flex-col lg:flex-row flex-1 gap-4">
-    
-        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
-          <div className="p-4 flex-1 overflow-auto">
-            <div className="mb-5 flex justify-between gap-1 items-center">
-              <h2 className="text-[14px] md:text-lg font-bold">All Assignments</h2>
-              <select
-                value={selectedBranch}
-                onChange={handleBranchChange}
-                className="p-2 border border-gray-700 bg-gray-900 text-white rounded-md"
-              >
-                <option value="">Select Branch</option>
-                {branches.map((branch) => (
-                  <option key={branch} value={branch}>
-                    {branch}
-                  </option>
-                ))}
-              </select>
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="w-full max-w-7xl h-96 p-8 text-center bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 flex flex-col justify-center">
+        <h5 className="mb-4 text-4xl font-bold text-gray-900 dark:text-white">
+          Work fast from anywhere
+        </h5>
+        <p className="mb-6 text-lg text-gray-500 sm:text-xl dark:text-gray-400">
+          For assignments, download our app Samagra!
+          <h2 className="text-2xl font-bold mb-6 text-center text-white">
+            Download Samagra App
+          </h2>
+        </p>
+        <div className="items-center justify-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4 rtl:space-x-reverse">
+          <a
+            href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto bg-gray-800 hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-gray-300 text-white rounded-lg inline-flex items-center justify-center px-6 py-3 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700"
+          >
+            <SamagraDownload className="py-2" />
+          </a>
+          <svg
+            className="me-3 w-10 h-10"
+            aria-hidden="true"
+            focusable="false"
+            data-prefix="fab"
+            data-icon="google-play"
+            role="img"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+          >
+            <path
+              fill="currentColor"
+              d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"
+            ></path>
+          </svg>
+          <div className="text-left rtl:text-right">
+            <div className="mb-1 text-sm">Get it on</div>
+            <div className="-mt-1 font-sans text-base font-semibold">
+              Samagra App
             </div>
-
-            <div className="flex flex-col gap-4">
-              {filteredAssignments.length > 0 ? (
-                filteredAssignments.map((assignment) => (
-                  <div
-                    key={assignment.id}
-                    className="bg-gray-900 p-2 rounded-md border border-gray-700 hover:bg-gray-800"
-                    onClick={() => handleViewAssignment(assignment)}
-                  >
-                    <h2 className="text-[12px] md:text-lg font-bold mb-2 text-white">
-                      {assignment.title}
-                    </h2>
-                    <p className="text-sm mb-1 text-white">{assignment.description}</p>
-                    <div className="flex justify-between items-center text-sm">
-                      <span className="text-white">{`Deadline: ${assignment.deadline}`}</span>
-                      <span className={`font-bold text-nowrap p-1 ${assignment.status === 'Submitted' ? 'text-green-500' : 'text-red-500'}`}>
-                        {assignment.status}
-                      </span>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p className="text-center text-gray-400">
-                  No assignments found for the selected branch.
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col">
-          <div className="flex-1 p-4">
-            {selectedAssignment ? (
-              <>
-                <div className="flex flex-col p-2 md:flex-row justify-between text-[14px] md:text-lg gap-2 items-center">
-                  <h2 className="text-xl font-bold text-white">
-                    {selectedAssignment.title}
-                  </h2>
-                  <button className="text-[12px] p-2 md:text-lg min-w-32 bg-red-600 text-white rounded hover:bg-red-500">
-                    View Attachments
-                  </button>
-                </div>
-                <p className="mb-4">{selectedAssignment.details}</p>
-                <div className="relative w-full h-[70vh]">
-                  <iframe
-                    src={selectedAssignment.googleDriveLink}
-                    className="absolute inset-0 w-full h-full border-0"
-                    title={selectedAssignment.title}
-                    allow="fullscreen"
-                  ></iframe>
-                </div>
-              </>
-            ) : (
-              <p className="text-center text-gray-400">
-                Select an assignment to view details.
-              </p>
-            )}
           </div>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default DownloadSection;
