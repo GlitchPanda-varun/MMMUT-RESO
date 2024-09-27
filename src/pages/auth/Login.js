@@ -48,9 +48,13 @@ const Login = () => {
         localStorage.setItem("token", user.token);
         localStorage.setItem("isLoggedIn", true);
         localStorage.setItem("userName", user.name);
+        localStorage.setItem("userId", user._id);
         toast.success(message);
-        router.push("/");
+        setTimeout(() => {
+          router.push("/");
+        }, 100);
         setLoading(false);
+        console.log(token);
       } else {
         toast.error(message);
         setLoading(false);
