@@ -69,7 +69,7 @@ const Login = () => {
   return (
     <>
       <Helmet>
-        <title>MMMUT XYZ Loginss</title>
+        <title>MMMUT Reso Login</title>
         <meta name="description" content="Authentication" />
       </Helmet>
       <Navbar></Navbar>

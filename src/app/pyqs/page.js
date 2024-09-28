@@ -25,7 +25,7 @@ export default function Pyqs() {
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (!isLoggedIn || isLoggedIn === "false") {
-      router.push("/auth/Login");
+      router.replace("/auth/Login");
     }
   }, [router]);
 
@@ -283,7 +283,7 @@ export default function Pyqs() {
         ) : (
           <div className="container mx-auto p-4">
             <h1 className="text-2xl font-bold text-center mb-4">
-              Select filters to view previous year question papers.
+              Select filters to view PYQs.
             </h1>
           </div>
         )}

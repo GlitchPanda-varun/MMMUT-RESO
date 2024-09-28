@@ -159,7 +159,7 @@ function Footer() {
               <nav className="mb-10 list-none">
                 <li className="mt-3">
                   <Link
-                    href="/testimonials"
+                    href="/feedback"
                     className="text-gray-400 cursor-pointer hover:text-white"
                   >
                     Feedback
@@ -183,7 +183,7 @@ function Footer() {
         <div className="bg-gray-900 bg-opacity-50 backdrop-blur-lg border-t border-white border-opacity-20">
           <div className="container px-5 py-4 mx-auto">
             <p className="text-sm text-white capitalize xl:text-center">
-              Â© 2024 All rights reserved
+              © 2024 All rights reserved
             </p>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function NotesSection({
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     if (!isLoggedIn || isLoggedIn === "false") {
-      router.push("/auth/Login");
+      router.replace("/auth/Login");
     }
   }, [router]);
 
