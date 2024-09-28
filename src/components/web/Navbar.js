@@ -206,7 +206,9 @@ const Navbar = () => {
         style={{ height: "64px", zIndex: 100 }}
       >
         <Link href="/" className="flex flex-col items-center">
-          <img src="/icons/home.svg" alt="Home Icon" className="w-6 h-6" />
+          <img src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fhome.svg?alt=media&token=901d3c9b-3928-464d-b300-2908cd6ac51c" 
+          alt="Home Icon" 
+          className="w-6 h-6" />
           <span className="text-xs">Home</span>
         </Link>
 
@@ -215,7 +217,7 @@ const Navbar = () => {
           className="flex flex-col items-center"
         >
           <img
-            src="/icons/samagra.svg"
+            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fsamagra.svg?alt=media&token=bf9ab6c2-dce4-49e2-b301-3c9d025d42c5"
             alt="Samagra Icon"
             className="w-6 h-6"
           />
@@ -228,7 +230,7 @@ const Navbar = () => {
             className="flex flex-col items-center"
           >
             <img
-              src="/icons/resources.svg"
+              src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fresources.svg?alt=media&token=976946a4-a3b0-4936-9394-334179cf5053"
               alt="Resources Icon"
               className="w-6 h-6"
             />
@@ -262,7 +264,7 @@ const Navbar = () => {
         </div>
         <Link href="/notices" className="flex flex-col items-center">
           <img
-            src="/icons/notices.svg"
+            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fnotices.svg?alt=media&token=838236c8-fac9-4f50-afbf-d83c570cf19f"
             alt="Notices Icon"
             className="w-6 h-6"
           />
@@ -271,7 +273,7 @@ const Navbar = () => {
 
         <Link href="/jobs" className="flex flex-col items-center">
           <img
-            src="/icons/jobs.svg"
+            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376"
             alt="Placements Icon"
             className="w-6 h-6"
           />
