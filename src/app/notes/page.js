@@ -67,7 +67,7 @@ export default function NotesSection({
         setLoading(false);
       }
     } else {
-      console.error("User data not found in localStorage.");
+      console.error("User data not found.");
     }
   };
 

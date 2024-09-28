@@ -23,7 +23,7 @@ const Page = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      fetch("https://backend.mmmut.xyz/api/v1/feedback", {
+      fetch("https://server-erh7.onrender.com/api/v1/feedback/response", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
