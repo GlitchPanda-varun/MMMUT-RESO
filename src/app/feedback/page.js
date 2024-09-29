@@ -2,6 +2,11 @@
 import Footer from "@/components/web/Footer";
 import React, { useState } from "react";
 import { RingLoader } from "react-spinners";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { storage } from "../../firebase/firebaseConfig"; // Adjust this path if needed
+import axios from "axios";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Page = () => {
   const [loading, setLoading] = useState(false);
@@ -12,7 +17,7 @@ const Page = () => {
     branch: "",
     session: "",
     course: "",
-    image: null, // New state for image
+    image: null,
   });
   const [message, setMessage] = useState("");
 
@@ -22,92 +27,64 @@ const Page = () => {
   };
 
   const handleImageChange = (e) => {
-    setFormData({ ...formData, image: e.target.files[0] }); // Update image state
+    const file = e.target.files[0];
+    if (file && file.size > 2 * 1024 * 1024) {
+      setMessage("File size should not exceed 2MB.");
+      return;
+    }
+    if (file && !file.type.startsWith("image/")) {
+      setMessage("Please upload a valid image file.");
+      return;
+    }
+    setMessage("");
+    setFormData({ ...formData, image: file });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage(""); // Clear previous messages
-
-    // Create FormData object for file upload
-    const formDataToSend = new FormData();
-    for (const key in formData) {
-      formDataToSend.append(key, formData[key]);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!formData.image) {
+      setMessage("Please upload an image.");
+      return;
     }
 
-    try {
-      const response = await fetch(
-        "http://localhost:5911/api/v1/feedback/response",
-        {
-          method: "POST",
-          body: formDataToSend, // Use FormData
-        }
-      );
+    setLoading(true);
+    const storageRef = ref(storage, `feedback/${formData.image.name}`);
 
-      const data = await response.json();
-      if (response.ok) {
-        setMessage("Feedback submitted successfully.");
-        setFormData({
-          name: "",
-          email: "",
-          feedback: "",
-          branch: "",
-          session: "",
-          course: "",
-          image: null, // Reset image
-        });
-      } else {
-        // Provide more information on the error
-        setMessage(
-          data.message || "Error submitting feedback. Please try again."
-        );
-      }
+    try {
+      // Upload the file
+      await uploadBytes(storageRef, formData.image);
+      const imageUrl = await getDownloadURL(storageRef);
+
+      const feedbackData = {
+        ...formData,
+        image: imageUrl,
+      };
+
+      const response = await axios.post(
+        "http://localhost:5911/api/v1/feedback/response",
+        feedbackData
+      );
+      console.log("Response from server:", response.data);
+
+      setFormData({
+        name: "",
+        email: "",
+        feedback: "",
+        branch: "",
+        session: "",
+        course: "",
+        image: null,
+      });
+
+      setMessage("Feedback submitted successfully");
+      toast.success("Feedback submitted successfully");
     } catch (error) {
-      setMessage("Network error. Please check your connection.");
-      console.error("Submit error:", error); // Log the error for debugging
+      console.error("Error submitting feedback:", error.message);
+      setMessage("Error submitting feedback: " + error.message);
     } finally {
       setLoading(false);
     }
   };
-
-  const getSessionOptions = () => {
-    switch (formData.course) {
-      case "B.Tech":
-      case "B.Pharma":
-        return [
-          "2020-2024",
-          "2021-2025",
-          "2022-2026",
-          "2023-2027",
-          "2024-2028",
-        ];
-      case "BBA":
-      case "BCA":
-        return [
-          "2020-2023",
-          "2021-2024",
-          "2022-2025",
-          "2023-2026",
-          "2024-2027",
-        ];
-      case "MCA":
-      case "M.Tech":
-      case "MBA":
-        return [
-          "2020-2022",
-          "2021-2023",
-          "2022-2024",
-          "2023-2025",
-          "2024-2026",
-        ];
-      default:
-        return [];
-    }
-  };
-
-  const showBranch =
-    formData.course === "B.Tech" || formData.course === "M.Tech";
 
   return (
     <>
@@ -117,139 +94,55 @@ const Page = () => {
             Feedback Form
           </h1>
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="mb-4">
-              <label
-                className="block text-gray-300 text-sm font-medium mb-2"
-                htmlFor="name"
-              >
-                Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Enter your name"
-                required
-              />
-            </div>
-            <div className="mb-4">
-              <label
-                className="block text-gray-300 text-sm font-medium mb-2"
-                htmlFor="email"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Enter your email"
-                required
-              />
-            </div>
-            <div className="mb-4">
-              <label
-                className="block text-gray-300 text-sm font-medium mb-2"
-                htmlFor="course"
-              >
-                Course
-              </label>
-              <select
-                name="course"
-                value={formData.course}
-                onChange={handleChange}
-                className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required
-              >
-                <option value="" disabled>
-                  Select your course
-                </option>
-                <option value="B.Tech">B.Tech</option>
-                <option value="B.Pharma">B.Pharma</option>
-                <option value="BBA">BBA</option>
-                <option value="BCA">BCA</option>
-                <option value="MCA">MCA</option>
-                <option value="M.Tech">M.Tech</option>
-                <option value="MBA">MBA</option>
-                <option value="PhD">PhD</option>
-              </select>
-            </div>
-            {formData.course !== "PhD" && formData.course && (
-              <div className="mb-4">
+            {message && (
+              <div className="mb-4 text-yellow-500 text-sm">{message}</div>
+            )}
+            {[
+              { label: "Name", name: "name", type: "text", required: true },
+              { label: "Email", name: "email", type: "email", required: true },
+              {
+                label: "Feedback",
+                name: "feedback",
+                type: "textarea",
+                required: true,
+              },
+              { label: "Branch", name: "branch", type: "text" },
+              {
+                label: "Session",
+                name: "session",
+                type: "text",
+                required: true,
+              },
+              { label: "Course", name: "course", type: "text", required: true },
+            ].map(({ label, name, type, required }) => (
+              <div className="mb-6" key={name}>
                 <label
                   className="block text-gray-300 text-sm font-medium mb-2"
-                  htmlFor="session"
+                  htmlFor={name}
                 >
-                  Session
+                  {label}
                 </label>
-                <select
-                  name="session"
-                  value={formData.session}
-                  onChange={handleChange}
-                  className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                >
-                  <option value="" disabled>
-                    Select your session
-                  </option>
-                  {getSessionOptions().map((session) => (
-                    <option key={session} value={session}>
-                      {session}
-                    </option>
-                  ))}
-                </select>
+                {type === "textarea" ? (
+                  <textarea
+                    name={name}
+                    value={formData[name]}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    rows="4"
+                    required={required}
+                  />
+                ) : (
+                  <input
+                    type={type}
+                    name={name}
+                    value={formData[name]}
+                    onChange={handleChange}
+                    className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required={required}
+                  />
+                )}
               </div>
-            )}
-            {showBranch && (
-              <div className="mb-4">
-                <label
-                  className="block text-gray-300 text-sm font-medium mb-2"
-                  htmlFor="branch"
-                >
-                  Branch
-                </label>
-                <select
-                  name="branch"
-                  value={formData.branch}
-                  onChange={handleChange}
-                  className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  required
-                >
-                  <option value="" disabled>
-                    Select your branch
-                  </option>
-                  <option value="CSE">Computer Science Engineering</option>
-                  <option value="IT">Information Technology</option>
-                  <option value="ECE">
-                    Electronics and Communication Engineering
-                  </option>
-                  <option value="ME">Mechanical Engineering</option>
-                  <option value="EE">Electrical Engineering</option>
-                  <option value="CE">Civil Engineering</option>
-                </select>
-              </div>
-            )}
-            <div className="mb-6">
-              <label
-                className="block text-gray-300 text-sm font-medium mb-2"
-                htmlFor="feedback"
-              >
-                Feedback
-              </label>
-              <textarea
-                name="feedback"
-                value={formData.feedback}
-                onChange={handleChange}
-                className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Enter your feedback"
-                rows="4"
-                required
-              />
-            </div>
+            ))}
             <div className="mb-6">
               <label
                 className="block text-gray-300 text-sm font-medium mb-2"
@@ -260,24 +153,21 @@ const Page = () => {
               <input
                 type="file"
                 name="image"
-                accept="image/*" // Accept only image files
-                onChange={handleImageChange} // Handle file change
+                accept="image/*"
+                onChange={handleImageChange}
                 className="w-full p-3 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
               />
             </div>
-            <div className="flex justify-center">
-              {loading ? (
-                <RingLoader color="#3B82F6" size={30} />
-              ) : (
-                <button
-                  type="submit"
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded transition duration-200"
-                >
-                  Submit
-                </button>
-              )}
-            </div>
-            {message && <p className="text-red-500 mt-4">{message}</p>}
+            <button
+              type="submit"
+              className={`w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                loading ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+              disabled={loading}
+            >
+              {loading ? <RingLoader size={24} color="#ffffff" /> : "Submit"}
+            </button>
           </form>
         </div>
       </div>
