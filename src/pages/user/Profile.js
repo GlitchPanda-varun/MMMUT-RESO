@@ -26,7 +26,7 @@ const Profile = () => {
       if (userData) {
         setUser(JSON.parse(userData));
       } else {
-        router.push("/auth/Login");
+        router.replace("/auth/Login");
       }
     };
 

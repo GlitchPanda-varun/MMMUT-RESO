@@ -18,6 +18,9 @@ const nextConfig = {
       "app.lottiefiles.com",
     ],
   },
+  experimental: {
+    scrollRestoration: true,
+  },
 };
 
 export default nextConfig;

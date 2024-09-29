@@ -1,6 +1,4 @@
-
-"use client"; // Use this if you're in a Next.js Client Component
-
+"use client";
 import React from "react";
 
 const Cutoff = () => {
@@ -16,10 +14,6 @@ const Cutoff = () => {
         <h2 className="text-2xl font-bold mb-6 text-center text-white">
           Stay tuned for more updates
         </h2>
-        
-           
-            
-         
       </div>
     </div>
   );
