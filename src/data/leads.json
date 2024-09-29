@@ -1,0 +1,39 @@
+[
+    {
+      "name": "John Doe",
+      "position": "President",
+      "description": "Leading the club with vision and purpose.",
+      "image": "path/to/image.jpg"
+    },
+    {
+      "name": "Jane Smith",
+      "position": "Vice President",
+      "description": "Assisting in the club's operations.",
+      "image": "path/to/image2.jpg"
+    },
+    {
+        "name": "John Doe",
+        "position": "President",
+        "description": "Leading the club with vision and purpose.",
+        "image": "path/to/image.jpg"
+      },
+      {
+        "name": "Jane Smith",
+        "position": "Vice President",
+        "description": "Assisting in the club's operations.",
+        "image": "path/to/image2.jpg"
+      },
+      {
+        "name": "John Doe",
+        "position": "President",
+        "description": "Leading the club with vision and purpose.",
+        "image": "path/to/image.jpg"
+      },
+      {
+        "name": "Jane Smith",
+        "position": "Vice President",
+        "description": "Assisting in the club's operations.",
+        "image": "path/to/image2.jpg"
+      }
+  ]
+  

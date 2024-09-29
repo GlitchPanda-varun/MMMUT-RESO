@@ -78,17 +78,17 @@ const Notices = () => {
   return (
     <>
       <div className="flex flex-col min-h-screen py-6 bg-gradient-to-b from-black to-[#3434a8] text-white p-4 pt-12">
-        <h1 className="text-3xl font-bold text-center mb-8">Notices</h1>
+        <h1 className="text-4xl font-bold text-center mb-8 animate-fadeIn">Notices</h1>
 
         <div className="flex flex-col lg:flex-row flex-1 gap-4">
           {/* Left Side: Notice List */}
-          <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
-            <div className="p-4 flex-1 overflow-auto">
+          <div className="flex-1 border border-gray-800 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden shadow-xl">
+            <div className="p-4 flex-1 overflow-auto transition-opacity duration-300 ease-in-out">
               {currentNotices.length > 0 ? (
                 currentNotices.map((notice) => (
                   <div
                     key={notice._id}
-                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200"
+                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200 ease-in-out transform hover:scale-105"
                     style={{ minHeight: "150px", maxHeight: "180px" }}
                     onClick={() => setCurrentNotice(notice)}
                   >
@@ -114,17 +114,17 @@ const Notices = () => {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 disabled:opacity-50"
+                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
               >
                 Previous
               </button>
-              <span className="text-white">
+              <span className="text-white transition-all duration-200 ease-in-out">
                 Page {currentPage} of {totalPages}
               </span>
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 disabled:opacity-50"
+                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
               >
                 Next
               </button>
@@ -132,18 +132,18 @@ const Notices = () => {
           </div>
 
           {/* Right Side: Notice Details and iframe */}
-          <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col">
+          <div className="flex-1 border border-gray-800 rounded-lg bg-gray-900 flex flex-col shadow-xl">
             <div className="flex-1 p-6 lg:p-8 relative">
               {currentNotice ? (
                 <>
                   <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-xl font-bold text-white">
+                    <h2 className="text-xl font-bold text-white animate-slideInRight">
                       {currentNotice.title} - Details
                     </h2>
                   </div>
 
                   <div
-                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 overflow-y-auto"
+                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 overflow-y-auto transition-opacity duration-300 ease-in-out"
                     style={{ maxHeight: viewportHeight - 200 }}
                   >
                     <p className="text-gray-300 leading-relaxed">
@@ -163,7 +163,7 @@ const Notices = () => {
                   </div>
                 </>
               ) : (
-                <p className="text-center text-gray-400">
+                <p className="text-center text-gray-400 transition-opacity duration-300 ease-in-out">
                   Select a notice to view its details.
                 </p>
               )}
@@ -171,6 +171,36 @@ const Notices = () => {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          0% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideInRight {
+          0% {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          100% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 1s ease-in-out;
+        }
+
+        .animate-slideInRight {
+          animation: slideInRight 0.8s ease-in-out;
+        }
+      `}</style>
     </>
   );
 };
