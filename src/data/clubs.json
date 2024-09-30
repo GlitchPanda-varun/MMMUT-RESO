@@ -1,0 +1,164 @@
+{
+  "Clubs & Societies": [
+    {
+      "name": "The Editorial Board",
+      "description": "About: The MMMUT Editorial Board is the official college board and focuses on improving the student's life based on various programs. Besides, it also publishes its own magazine, Malvika, and takes part in the planning and promotion of events and an active, inventive atmosphere in the college.\n\nMalvika Magazine: The board also issues Malvika which is a blend of articles, tales, and interviews highlighting the achievement and interest of the MMMUT members.\n\nTiresia: The MMMUT community’s most recent events, accomplishments, and stories are included in the monthly newsletter.\n\nEvent Planning: The board is organizing a number of activities in and around the campuses like lectures and debates.\n\nNotable Interviews: What may be surprising for many people, the board interviews such famous personalities as, for example, Anna Hazare to hear their unique opinions and visions.\n\nCommunity Engagement: The Editorial Board also enhances the interactions among people on the campuses by organizing various activities.",
+      "email": "literaryedb@mmmut.ac.in",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Feditorial.jpg?alt=media&token=ca05d018-f679-4a59-b8b8-45c2d7f8ef24",
+        "social_links": {
+        "facebook": "https://m.facebook.com/edboard.mmmut/",
+        "Instagram": "https://www.instagram.com/the_editorial_board/"
+      }
+    },
+    {
+      "name": "Training & Placement Cell",
+      "description": "About: The Training & Placement Cell of MMMUT is responsible for training and assisting  students, especially seniors, in achieving their career objectives. The cell plays a central role in determining student's future through placement sessions",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2FT%26P.jpg?alt=media&token=9728f9ad-8f22-454f-bd0b-2a5d0b30871a",
+      "social_links": {
+        "facebook": "https://www.facebook.com/seb.mmmut",
+        "instagram": "https://www.instagram.com/thesocialengineersboard/",
+        "linkedin": "https://www.linkedin.com/company/the-social-engineers-board-mmmut/"
+      }
+    },
+    
+    {
+      "name": "Computer Engineering Society",
+      "description": "About: CES at MMMUT was set up back in 1993 and over the years it has become an active society that helps students polish their skills and personality.\n\nSkill Enhancement: At CES, there are classes in C and C++ and Data Structures/Competitive Programming sessions.\n\nCoding Events: For instance, there is Introduction to Programming Test Series and Game of Codes event to improve coding in the society.\n\nAnnual Tech Event - Ennexus: An innovation wheel hosting events such as The Mystery Machine, Chakravyuh, and Capture the Flag.\n\nCommitment to Excellence: CES aims to promote advancement and superior performance in computer engineering.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fces.jpg?alt=media&token=032db2eb-f846-48da-aaff-f58e196b9d95",
+      "social_links": {
+        "facebook": "https://www.facebook.com/cesmmmut",
+        "instagram": "https://www.instagram.com/cesmmmut/",
+        "linkedin": "https://www.linkedin.com/company/cesmmmut/posts/?feedView=all",
+        "website": "https://cesmmmut.netlify.app/"
+      }
+    },
+    {
+      "name": "IEEE-SB MMMUT",
+      "description": "About: The student body of MMMUT working under the Institute of electrical and Electronics Engineers is known as the IEEE-SB MMMUT. We are a nonprofit organization that is run and managed by students with a noble aim of advancing technical development and accomplishment for the benefit of society, as well as helping members find interest, learn new traits, and connect with individuals.\n\nCommunity and Growth: We provide students a friendly environment that they may use to increase their prospects, social circle, and technical skills.\n\nInnovation and Impact: There are many reasons for which I take credit for this chapter, more so because of our chapter’s ability to make people all over the world change their way of life for the better.\n\nDevelopment of abilities: The students of IEEE-SB MMMUT have many opportunities to improve and demonstrate their research and skills on the highest level.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fieee.jpg?alt=media&token=85aa1d21-6826-41aa-bf9d-cb8f8eaa5d40",
+      "social_links": {
+        "facebook": "https://www.facebook.com/IEEEMMMUT",
+        "instagram": "https://www.instagram.com/ieee_sb_mmmut/",
+        "linkedin": "https://www.linkedin.com/company/ieee-sb-mmmut/posts/?feedView=all"
+      }
+    },
+    {
+      "name": "Google Developers Group",
+      "description": "About: GDG MMMUT is a group of enthusiastic and active students from the Google Developer Group in the Madan Mohan Malaviya University of Technology. Its purpose is to empower its members to learn and develop technological skills. I founded this student club at MMMUT, a technical University in India, and it is for the students who are willing to make their careers as developers, tech enthusiasts, innovators.\n\nKey Highlights of GDG MMMUT:\n\nTech Enthusiast Community: GDG MMMUT is among the few universities with active students interested in technology affairs. It is an effective platform for those who are interested to discover the new trends in IT sphere and develop new projects together.\n\nLearning and Skill Enhancement: The club hosts weekly workshops, seminars and ‘Coding Dojo’ type of sessions where members learn web development, mobile app development, machine learning, artificial intelligence etc hands on in a blinkered setting.\n\nIndustry Connect: GDG MMMUT members are capable of interacting with fellow industry professionals to gain contacts and exposure to the real business world challenges as well the solutions.\n\nHackathons and Competitions: It has hackathons and coding competitions designed to foster creative thinking and problem-solving skills in the club. These events create an opportunity for members to present talent to a global audience in a competition.\n\nGoogle Developer Resources: Being a recognized Google Developer Student Club, GDG MMMUT has access to learning materials, credit on cloud, and a possibility to work on Google-related projects.\n\nOpen Source Contributions: In particular, members are urged to make pull requests to various open-source projects and improve existing codebases and the lives of fellow developers.\n\nCommunity Outreach: In addition to stressing the use of technology for social benefit, GDG MMMUT places a strong emphasis on outreach and community service initiatives in addition to technical training.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fgdg.jpg?alt=media&token=b1a48b14-816e-40f9-91ee-d2a892523c4a",
+      "social_links": {
+        "facebook": "https://www.facebook.com/gdscmmmut",
+        "instagram": "https://www.instagram.com/gdgmmmut/",
+        "linkedin": "https://www.linkedin.com/company/dscmmmut/posts/?feedView=all"
+      }
+    },
+    {
+      "name": "UIC",
+      "description": "Our Vision: By providing a strong push to establish an environment of knowledge application and being stakeholders in an innovative India, we hope to establish MMMUT as a name to be reckoned with in the academic community.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fuic.jpg?alt=media&token=cb170e4f-68c3-4a09-8046-6dd3e3d84d71",
+      "social_links": {
+        "facebook": "https://www.facebook.com/uicmmmut",
+        "instagram": "https://www.instagram.com/uicmmmut/",
+        "linkedin": "https://www.linkedin.com/company/uicmmmut/mycompany/"
+      }
+    },
+    {
+      "name": "SAE Collegiate Club",
+      "description": "At SAE Collegiate Club MMMUT Chapter, we have four thriving subdivisions, each specializing in unique aspects of engineering excellence:\n\nBAJA: The BAJA team of our college is perceived as a team which designs and fabricates off-road vehicles for participation in national as well as international SAE BAJA competitions. These are tough and innovative companies: they live by the challenge of engineering.\n\nSUPRA: The SUPRA division mainly deals with the creation, construction and competition of formula-style cars in the SAE SUPRA competitions. We are committed to growing the breed of engineers and the love for motorsport.\n\nAeromodelling: There are aeromodelling kit lovers in our club who assemble and construct aeroplane models. We engage in such challenges as SAE Aerothon where we redefine design and development of aerospace engineering and aviation.\n\nDisco: Our Disco (Digital Sub Council) team does not have any hurdles which they turn around using new solutions. We accept any engineering type and give our members a chance to find something new and to conquer technical problems.\n\nOur biggest annual event is a technical festival namely ‘TECHSRIJAN’. The festival is one of the biggest technical festivals in the eastern part of Uttar Pradesh drawing participation from students across the region. It’s a technology feast, an innovation mall, the place where we can demonstrate our ability to engineer the future.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fsae.jpg?alt=media&token=351d8089-ea00-4560-bfe4-2e22e5591ce4",
+      "social_links": {
+        "facebook": "https://www.facebook.com/sae.mmmut",
+        "instagram": "https://www.instagram.com/sae_collegiate_club_mmmut/",
+        "linkedin": "https://www.linkedin.com/in/sae-collegiate-club-mmmut-chapter-66239a207/"
+      }
+    },
+    {
+      "name": "E-Cell",
+      "description": "About: The Entrepreneurship Cell at MMMUT is a student-organized body whose aim is to foster entrepreneurial skills and skills amongst students. In this regard, we invite guest lectures, experts to workshops and conduct boot camps, business plan competitions to help our members with skills required for entrepreneurship.\n\nEntrepreneurship Development: Our approach at E-Cell is to focus on entrepreneurship development, business planning and financing, which are vital for students to understand the dynamics of starting and running a business.\n\nNetworking Opportunities: We also provide opportunities to meet entrepreneurs and industry professionals to understand how the business landscape operates.\n\nWorkshops and Boot Camps: The cell organizes workshops on different aspects of entrepreneurship and business development such as marketing, finance, and strategy to build students’ knowledge and skills.\n\nOur Vision: To develop a vibrant community of entrepreneurs and innovators capable of creating lasting impact.",
+      "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fecell.jpg?alt=media&token=0ed5efd9-4367-493c-8699-3ce099399be9",
+      "social_links": {
+        "facebook": "https://www.facebook.com/ecellmmmut/",
+        "instagram": "https://www.instagram.com/ecell_mmmut/"
+      }
+    },
+      {
+        "name": "Robotics Club",
+        "description": "About: The Robotics Club at MMMUT is an organization through which students can gain practical experience in integration engineering. Once they join the club, members engage in practical and theoretical projects in robotics. Over the years, we have reached many students through workshops, contests, and tutorials to encourage their interest in robotics.\n\nHands-On Experience: The club allows students to apply their conceptual knowledge practically by offering projects they work on within the club.\n\nWorkshops and Contests: We hold various competitions and seminars to nurture perceptions and developments related to robotics.\n\nContinued Engagement: Our focus on active participation helps students gain a deeper interest and a set of skills in robotics.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Frobotics.jpg?alt=media&token=745e956b-8f56-4156-a371-43ff9e2a87da",
+        "social_links": {
+          "facebook": "https://www.facebook.com/roboticsclub.mmmut",
+          "instagram": "https://www.instagram.com/robotics_club_mmmut/",
+          "linkedin": "https://www.linkedin.com/company/robotics-club-mmmut-gorakhpur/posts/?feedView=all"
+        }
+      },
+      {
+        "name": "Cultural Synod",
+        "description": "About: The Cultural Synod at MMMUT functions under the Cultural Subcouncil and aims to enhance the arts and culture within the college. This synod includes several clubs and is responsible for large-scale cultural actions.\n\nClubs: These clubs include the Fine Arts Club, Dance Club, Music Club, Drama Club, and Technical Club, all of which play an essential role in shaping the culture of MMMUT.\n\nMajor Events: The synod also conducts the annual cultural fest Abhyudaya and Heats events, which enable students to express and showcase their talents, raising the cultural standards of the institution.\n\nResponsibilities: From a managerial perspective, the Cultural Synod plays a central role in coordinating and organizing cultural activities that showcase arts and technical skills to keep the college vibrant and culturally active.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fcultural.jpg?alt=media&token=62a939e2-edde-4c8b-aa82-4692c61cf45e",
+        "social_links": {
+        "facebook": "https://www.facebook.com/profile.php?id=100064194872881",
+        "instagram": "https://www.instagram.com/cultural_synod_mmmut/"
+        }
+      },
+      {
+        "name": "Day Scholar’s Club",
+        "description": "About: The Day Scholars Club, founded in 1984, is one of the active societies of MMMUT where members can truly feel a sense of belonging as Day Scholars. It is characterized as an entertaining, joyful, and lively place where members focus on having fun and learning from senior members.\n\nCommunity and Support: The club serves as a platform for day scholars to interact with their peers and seniors in similar situations, providing a sense of comfort.\n\nEvents and Activities: The club offers a wide variety of events and activities to make the experience engaging and enjoyable for all members throughout the year.\n\nMagazine - Divyakirti: The club releases its own monthly magazine, Divyakirti, documenting the talents and success stories of members and providing updates and news.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fdayscholars.jpg?alt=media&token=9c3642e2-3708-4c2b-b2d0-8dcd81fe8a87",
+        "social_links": {
+          "facebook": "https://www.facebook.com/groups/dayscholarsclub",
+          "instagram": "https://www.instagram.com/day_scholars_club/",
+          "linkedin": "https://www.linkedin.com/in/day-scholars-club-ba55bb2b0/"
+        }
+      },
+      {
+        "name": "NSS",
+        "description": "About: The National Service Scheme (NSS) at MMMUT aims to involve students in social activities across society. NSS was formed with cultural and societal advancement in mind, providing students a chance to participate in civic projects.\n\nCommunity Service: NSS participates in various programs, including cleaning activities, health awareness campaigns, and educational activities to address social issues and help those in need.\n\nSkill Development: The scheme enables students to acquire practical life skills through volunteer work in various vocational areas.\n\nLeadership Opportunities: NSS helps students gain leadership experience and work in teams, developing their organizational and management skills.\n\nAwareness Programs: The program hosts workshops that educate students on key social issues and promote responsible citizenship.\n\nAnnual Events: NSS organizes various programs and campaigns annually to raise awareness and foster a spirit of commitment to community welfare.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fnss.jpg?alt=media&token=6f0114ab-3369-4ba8-8a52-780e514d481a",
+        "social_links": {
+          "facebook": "https://www.facebook.com/nssmmmut",
+          "instagram": "https://www.instagram.com/nss_mmmut/",
+          "linkedin": "https://www.linkedin.com/company/nss-mmmut-gkp/posts/?feedView=all"
+        }
+      },
+      {
+        "name": "NCC",
+        "description": "About: Students at MMMUT often participate in the National Cadet Corps (NCC) program, which develops their discipline, leadership, and patriotic abilities. The program is designed to mold students into responsible and strong individuals through engaging activities.\n\nActivities: We provide drill practice, adventure camps, shooting, and trekking to promote effective teamwork, physical fitness, and a strong sense of duty.\n\nLeadership and Citizenship: Our goal is to transform students into better leaders and citizens, encouraging them to perform their expected social roles within society and the nation.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fncc.jpg?alt=media&token=1d909f2a-ff28-4f3b-8497-fac4fab05fa0",
+        "social_links": {
+          "facebook": null,
+          "instagram": null,
+          "website": null
+        }
+      },
+      {
+        "name": "Drone & IoT Club",
+        "description": "About: The Drone & IoT Club is where innovation takes flight at MMMUT! Our club aims to familiarize students with emerging trends in drone technology and IoT systems and their implementation.\n\nInnovation in Action: We focus on the practical aspects of creating and manufacturing drones and the possibilities of implementing IoT devices for smart solutions.\n\nWorkshops & Training: Members benefit from organized training sessions, workshops, and hands-on lessons in coding, electronics, and flight.\n\nCompetitions & Challenges: The club participates in various events where members present their projects, showcasing them at regional and national competitions.\n\nCollaborative Projects: Members actively collaborate on projects that focus on the integration and application of drones and IoT technology.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fdroneiot.jpg?alt=media&token=bdb6976e-20c1-4e31-ac0b-332b526dcb38",
+        "social_links": {
+          "linkedin": "https://www.linkedin.com/company/drone-iot-club-mmmut/posts/?feedView=all",
+          "instagram": "https://www.instagram.com/drone_iot_club.mmmut/"
+        }
+      },
+      {
+        "name": "Social Engineer’s Board",
+        "description": "About: The Social Engineers Board of MMMUT is an academic society responsible for training and assisting new students, especially freshmen, in achieving their academic and career objectives. The board plays a central role in determining students' futures through various activities and events.\n\nDhrishyaa: The annual Inter-Board Techno-Cultural Fest ‘Technofest’ focuses on educating the future, with ‘Dhrishyaa’ specifically aimed at freshmen. This event offers information, experience, and assistance to guide students in making the right choices for their futures.\n\nMentorship Programs: The board organizes mentorship programs where experienced students and graduates help newcomers.\n\nWorkshops & Seminars: The board holds educational sessions on matters related to students’ careers, skills, and character, ensuring students' success in their future endeavors.\n\nCommunity Support: The Social Engineers Board creates a supportive environment where students can obtain information, share experiences, and foster relationships necessary for future job markets.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fsocialengineers.jpg?alt=media&token=d7053549-c3f7-4b31-a8aa-45290218505c",
+        "social_links": {
+          "facebook": "https://www.facebook.com/seb.mmmut",
+          "instagram": "https://www.instagram.com/thesocialengineersboard/",
+          "linkedin": "https://www.linkedin.com/company/the-social-engineers-board-mmmut/"
+        }
+      },
+      {
+        "name": "Coders & Developers Club",
+        "description": "About: The Coders and Developers Club established at MMMUT aims at creating awareness for code excellence in technology. Our mission is to facilitate overall skill development of our students in technological aspects and enable them to update with the dynamic technology sector.\n\nAwareness and Learning: We arrange awareness programs regarding the coding and technical domains particularly with fresher students and support them actively for participating in the contests and coding practices.\n\nCollaboration: We involve faculty advisors and alumni while incorporating new skills that are relevant within the existing industries to ensure that our community is well-placed technologically.\n\nActive Engagement: Our members are always involved in one activity or the other and this keeps the college coding active and alive.\n\nVision: It is our mission to create and develop a community of passion, where each member could fulfill the technical potential inside him.",
+        "image": "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fclubs%2Fcdc.jpg?alt=media&token=2f9f483a-89e6-491a-b256-8c22808a0e86",
+        "social_links": {
+          "linkedin": "https://www.linkedin.com/company/codechef-mmmut-chapter/",
+          "website": "https://cdc-website-tau.vercel.app/",
+          "instagram": "https://www.instagram.com/cdc.mmmut/"
+        }
+      }
+  
+  ]
+}

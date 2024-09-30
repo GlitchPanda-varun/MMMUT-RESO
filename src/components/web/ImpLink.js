@@ -25,7 +25,7 @@ const ImpLink = () => {
       {/* card section starts */}
       <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
         <div
-          className="bg-green-300 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-orange-800 transition-colors"
+          className="bg-green-300 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-orange-800 transition-colors border-[0px] border-blue-50"
           onClick={() =>
             navigateToPage("http://172.16.1.250:8081/jasperserver/login.html")
           }

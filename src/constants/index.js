@@ -2,15 +2,15 @@
 export const clientReviews = [
   {
     id: 1,
-    img: "./images/feedback1.jpg",
-    name: "Tejas Vishwakarma",
-    position: "B.Tech, I.T. 2023-2027",
+    img: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fimages%2Fnitin.jpg?alt=media&token=71bd6816-4886-4c04-b168-c5997c4172c1",
+    name: "Nitin Gupta",
+    position: "B.Tech, ECE(IoT) 2023-2027",
     review:
       "As a first-year IT student at MMMUT, RESO has been invaluable to my studies. It provides easy access to previous year question papers and note all of which have streamlined my study process. The user-friendly design makes finding resources easier and detailed materials have greatly improved my understanding.",
   },
   {
     id: 2,
-    img: "/images/feedback2.jpg",
+    img: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Fimages%2FIMG-20240927-WA0029.jpg?alt=media&token=b4c120d9-c336-4aaf-a073-6fc903581265",
     name: "Satish Pandey",
     position: "MCA, 2023-2025",
     review:
@@ -18,17 +18,17 @@ export const clientReviews = [
   },
   {
     id: 3,
-    img: "/images/feedback4.jpg",
-    name: "Nitin Gupta",
-    position: "B.Tech, I.O.T. 2023-2027",
+    img: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Ffeedback3.jpg?alt=media&token=195dd208-5fc8-475c-bf5b-38a1b4763ccb",
+    name: "Abhay Pratap Singh",
+    position: "B.Tech, C.S.E 2023-2027",
     review:
-      "This website is a huge help during exams, offering free access to notes and past question papers. It brings all the study materials together, saving time. The content is excellent, and the user-friendly design makes it a top choice for students.",
+      "I love this website for its accessibility and affordability of notes and previous year questions, especially during exams. It saves time by providing all study materials in one place. With great content quality and a user-friendly design, it's a go-to resource for most students.",
   },
   {
     id: 4,
-    img: "./images/feedback3.jpg",
-    name: "Abhay Pratap Singh",
-    position: "B.Tech, C.S.E 2023-2027",
+    img: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fprofile.svg?alt=media&token=cbbcb4c9-fd88-4d94-af04-ec65fa1a6262",
+    name: "Ayush Gupta",
+    position: "B.Tech, I.T. 2023-2027",
     review:
       "I love this website for its accessibility and affordability of notes and previous year questions, especially during exams. It saves time by providing all study materials in one place. With great content quality and a user-friendly design, it's a go-to resource for most students.",
   },
