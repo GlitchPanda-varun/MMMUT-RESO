@@ -33,10 +33,17 @@ const Notices = () => {
   useEffect(() => {
     const fetchNotices = async () => {
       const token = localStorage.getItem("token");
+      const user = JSON.parse(localStorage.getItem("user"));
+      const userId = user?._id;
+      if (!userId) {
+        console.error("No user ID found in local storage.");
+        return;
+      }
+      console.log(userId);
       try {
         setLoading(true); // Start loading
         const response = await axios.get(
-          "https://backend.mmmut.xyz/api/notice/getnotices/1/10/66112eeeafff075343b42197",
+          `https://backend.mmmut.xyz/api/notice/getnotices/${currentPage}/10/${userId}`,
           {
             headers: {
               token: `Bearer ${token}`,
