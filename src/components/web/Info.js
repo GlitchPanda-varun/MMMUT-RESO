@@ -5,8 +5,31 @@ import ResourcesList from "./ResourcesList";
 import ImpLink from "./ImpLink";
 import Head from "next/head"; // Import Head for SEO
 
+// Updated array of quotes
+const quotesData = [
+  {
+    quote: "In the middle of every difficulty lies opportunity.",
+    author: "Albert Einstein",
+  },
+  {
+    quote: "Success is not final; failure is not fatal: courage counts.",
+    author: "Winston Churchill",
+  },
+  {
+    quote: "What lies behind us and what lies before us are tiny matters.",
+    author: "Ralph Waldo Emerson",
+  },
+  {
+    quote: "The only way to do great work is to love what you do.",
+    author: "Steve Jobs",
+  },
+  {
+    quote: "Life is what happens when you're busy making other plans.",
+    author: "John Lennon",
+  },
+];
+
 export const getServerSideProps = async () => {
-  // You can fetch any server-side data here if needed
   return {
     props: {}, // No data to pass for now
   };
@@ -18,23 +41,13 @@ const Info = () => {
   const [quote, setQuote] = useState("");
   const [author, setAuthor] = useState("");
 
-  const fetchQuote = async () => {
-    try {
-      let quoteData;
-      let quoteLength = 57; // Desired quote length
+  // Function to get a random quote
+  const getRandomQuote = () => {
+    const randomIndex = Math.floor(Math.random() * quotesData.length);
+    const selectedQuote = quotesData[randomIndex];
 
-      do {
-        const response = await fetch("https://api.quotable.io/random");
-        quoteData = await response.json();
-      } while (quoteData.content.length !== quoteLength);
-
-      setQuote(quoteData.content);
-      setAuthor(quoteData.author);
-    } catch (error) {
-      console.error("Error fetching quote:", error);
-      setQuote("Failed to load quote.");
-      setAuthor("");
-    }
+    setQuote(selectedQuote.quote);
+    setAuthor(selectedQuote.author);
   };
 
   useEffect(() => {
@@ -60,7 +73,7 @@ const Info = () => {
     updateTime();
     const intervalId = setInterval(updateTime, 1000);
 
-    fetchQuote(); // Fetch the quote only once when the component mounts
+    getRandomQuote(); // Fetch the quote only once when the component mounts
 
     return () => clearInterval(intervalId);
   }, []);
