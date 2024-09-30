@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import { RingLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 export default function Pyqs() {
   const router = useRouter();
@@ -30,7 +31,9 @@ export default function Pyqs() {
   }, [router]);
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
     setError(null);
+
     if (
       course &&
       session &&
@@ -38,7 +41,6 @@ export default function Pyqs() {
       type &&
       (course === "MCA" || course === "BPharma" || department)
     ) {
-      // Ensure API request is made even if MCA or BPharma has no department
       setLoading(true);
       const queryParams = new URLSearchParams({
         course,
@@ -48,31 +50,39 @@ export default function Pyqs() {
         type,
       }).toString();
 
-      fetch(
-        `https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`
-      )
+      axios
+        .get(
+          `https://server-erh7.onrender.com/api/v1/resources/pyq?${queryParams}`,
+          {
+            headers: {
+              authorization: `Bearer ${token}`,
+            },
+          }
+        )
         .then((response) => {
           setLoading(false);
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
-        .then((data) => {
-          if (data && data.length > 0 && data[0].link) {
-            setPyqs(data[0].link);
-            setError(null);
+
+          // Check for status code directly, assuming 200 is the success code
+          if (response.status === 200) {
+            const data = response.data;
+
+            if (data && data.length > 0 && data[0].link) {
+              setPyqs(data[0].link);
+              setError(null);
+            } else {
+              setPyqs(null);
+              setError("Data not available");
+              toast.error("Previous year question papers not found");
+            }
           } else {
-            setPyqs(null);
-            setError("Data not available");
-            toast.error("Previous year question papers not found");
+            throw new Error(`Unexpected status code: ${response.status}`);
           }
         })
         .catch((error) => {
           setLoading(false);
           console.error("Error fetching data:", error);
           setPyqs(null);
-          setError("Google is not available");
+          setError("Error fetching data");
           toast.error("Error fetching data");
         });
     }

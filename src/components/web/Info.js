@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState, useEffect } from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
@@ -16,6 +15,27 @@ export const getServerSideProps = async () => {
 const Info = () => {
   const [time, setTime] = useState("");
   const [date, setDate] = useState("");
+  const [quote, setQuote] = useState("");
+  const [author, setAuthor] = useState("");
+
+  const fetchQuote = async () => {
+    try {
+      let quoteData;
+      let quoteLength = 57; // Desired quote length
+
+      do {
+        const response = await fetch("http://api.quotable.io/random");
+        quoteData = await response.json();
+      } while (quoteData.content.length !== quoteLength);
+
+      setQuote(quoteData.content);
+      setAuthor(quoteData.author);
+    } catch (error) {
+      console.error("Error fetching quote:", error);
+      setQuote("Failed to load quote.");
+      setAuthor("");
+    }
+  };
 
   useEffect(() => {
     const updateTime = () => {
@@ -39,6 +59,8 @@ const Info = () => {
 
     updateTime();
     const intervalId = setInterval(updateTime, 1000);
+
+    fetchQuote(); // Fetch the quote only once when the component mounts
 
     return () => clearInterval(intervalId);
   }, []);
@@ -82,11 +104,24 @@ const Info = () => {
             <p className="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
               Find all your study materials in one place.
             </p>
-            <div className="flex flex-col py-1 gap-25">
-              <h1 className="text-4xl font-extrabold lg:text-7xl">{time}</h1>
-              <p className="text-lg font-medium text-sky-1 lg:text-2xl">
-                {date}
-              </p>
+            <div className="flex flex-col py-1 gap-4 lg:flex-row lg:items-start lg:gap-8">
+              {/* Time and Date */}
+              <div>
+                <h1 className="text-4xl font-extrabold lg:text-7xl">{time}</h1>
+                <p className="text-lg font-medium text-sky-1 lg:text-2xl">
+                  {date}
+                </p>
+              </div>
+
+              {/* Quote Section */}
+              <div className="lg:text-right m-5 max-lg:mt-4">
+                <p className="text-lg italic lg:text-xl">{quote}</p>
+                {author && (
+                  <p className="mt-2 text-sm font-semibold text-gray-500 dark:text-gray-400">
+                    — {author}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>
