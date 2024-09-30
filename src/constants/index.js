@@ -6,7 +6,7 @@ export const clientReviews = [
     name: "Nitin Gupta",
     position: "B.Tech, ECE(IoT) 2023-2027",
     review:
-      "As a first-year IT student at MMMUT, RESO has been invaluable to my studies. It provides easy access to previous year question papers and note all of which have streamlined my study process. The user-friendly design makes finding resources easier and detailed materials have greatly improved my understanding.",
+      "As a first-year IOT student at MMMUT, RESO has been invaluable to my studies. It provides easy access to previous year question papers and note all of which have streamlined my study process. The user-friendly design makes finding resources easier and detailed materials have greatly improved my understanding.",
   },
   {
     id: 2,
