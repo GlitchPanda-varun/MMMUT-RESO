@@ -2,13 +2,13 @@ import Cnavbar from '@/components/web/clubscomponents/Cnavbar';
 import React from 'react';
 import clubsData from '@/data/clubs.json'; 
 
+
 const Page = () => {
   const club = clubsData["Clubs & Societies"].find(c => c.name === "Coders & Developers Club");
 
   return (
-    <div className="bg-gray-900 text-white min-h-screen">
-      <Cnavbar />
-      
+    <div className="bg-gray-900 text-white min-h-screen py-12">
+      <Cnavbar></Cnavbar>
       <div className="pt-24 px-4"> 
         <h1 className="py-10 text-4xl font-bold text-center">{club.name}</h1>
         
@@ -35,6 +35,7 @@ const Page = () => {
           </div>
         </div>
       </div>
+      
     </div>
   );
 };

@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import clubsData from '../../data/clubs.json'; 
 import { useRouter } from 'next/navigation'; 
+
 const MeetOurClubs = () => {
   const router = useRouter(); 
   const [clubs, setClubs] = useState([]);
@@ -25,19 +26,41 @@ const MeetOurClubs = () => {
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
   const handleCardClick = (club) => {
-    router.push(`/clubs/${club.id}`); 
+    // Map the club names to their routes
+    const clubRoutes = {
+      "Coders & Developers Club": "/clubs/cdc",
+      "Computer Engineering Society": "/clubs/ces", 
+      "Training & Placement Cell": "/clubs/t&p",
+      "Cultural Synod Club": "/clubs/cultural",
+      "Day-Scholars Club": "/clubs/day-scholars",
+      "Google Developers Group": "/clubs/gdg",
+      "Drone & IoT Club": "/clubs/drone-iot",
+      "The Editorial Board": "/clubs/editorial",
+      "Robotics Club": "/clubs/robotics",
+      "University & Innovation Cell": "/clubs/uic",
+      "IEEE-SB": "/clubs/ieee",
+      "National Service Scheme": "/clubs/nss",
+      "National Cadet Corps": "/clubs/ncc",
+      "Social Engineer’s Board": "/clubs/social-engineers",
+      "SAE Collegiate Club": "/clubs/sae",
+      "E-Cell Club": "/clubs/e-cell",
+      
+      
+      
+    };
+
+    const route = clubRoutes[club.name] || `/clubs/${club.id}`;
+    router.push(route); 
   };
 
   return (
     <div className="bg-gray flex items-center justify-center min-h-screen p-8 relative">
       <div className="container mx-auto px-4">
-
         <h1 className="text-4xl font-bold mb-6 text-center">Meet Our Clubs</h1>
-
         <div className="flex flex-wrap justify-center space-x-4 space-y-4">
           {currentClubs.map((club) => (
             <div key={club.id} className="flex flex-col items-center cursor-pointer mb-4" onClick={() => handleCardClick(club)}>
-              <div className="relative w-64 h-64 rounded-full bg-gradient-to-r from-blue-400 to-blue-500 flex items-center justify-center overflow-hidden shadow-lg">
+              <div className="relative w-64 h-64 rounded-full bg-gradient-to-r from-white-400 to-white-500 flex items-center justify-center overflow-hidden shadow-lg scaling">
                 <img 
                   src={club.image} 
                   alt={`${club.name} logo`} 
@@ -48,7 +71,6 @@ const MeetOurClubs = () => {
             </div>
           ))}
         </div>
-
         
         <div className="flex justify-between items-center mt-8">
           <button 
