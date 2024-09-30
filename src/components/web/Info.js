@@ -24,7 +24,7 @@ const Info = () => {
       let quoteLength = 57; // Desired quote length
 
       do {
-        const response = await fetch("http://api.quotable.io/random");
+        const response = await fetch("https://api.quotable.io/random");
         quoteData = await response.json();
       } while (quoteData.content.length !== quoteLength);
 
