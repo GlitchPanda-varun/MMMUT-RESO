@@ -138,7 +138,11 @@ function Footer() {
               </h2>
               <nav className="mb-10 list-none">
                 <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">
+                  <a
+                    target="blank"
+                    href="https://bit.ly/3ZGod40"
+                    className="text-gray-400 cursor-pointer hover:text-white"
+                  >
                     Terms &amp; Privacy
                   </a>
                 </li>

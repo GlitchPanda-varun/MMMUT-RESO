@@ -85,7 +85,7 @@ const ImpLink = () => {
           </div>
         </div>
         <div
-          className="bg-blue-500 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-red-500 transition-colors"
+          className="bg-blue-500 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-green-600 transition-colors"
           onClick={() => navigateToPage("/placement")}
         >
           <div className="flex-center p-3 rounded-[10px] mb-4">

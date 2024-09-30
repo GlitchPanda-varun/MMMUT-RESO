@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import JobCard from "@/jobsComponent/JobCard";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { RingLoader } from "react-spinners"; // Import RingLoader
 import Navbar from "@/components/web/Navbar";
 
 export default function JobOpportunities() {
+  const [loading, setLoading] = useState(true); // Add loading state
   const fetchDataAndStore = async () => {
     try {
       const response = await fetch(
@@ -26,6 +28,8 @@ export default function JobOpportunities() {
     } catch (error) {
       console.error("Error fetching or processing data:", error);
       return [];
+    } finally {
+      setLoading(false); // Set loading to false after data fetch
     }
   };
 
@@ -35,16 +39,12 @@ export default function JobOpportunities() {
   const [allJobs, setAllJobs] = useState([]);
 
   useEffect(() => {
-    try {
-      const storedData = localStorage.getItem("jobsData");
-      if (storedData) {
-        const parsedData = JSON.parse(storedData);
-        setAllJobs(parsedData);
-      } else {
-        fetchDataAndStore().then((data) => setAllJobs(data));
-      }
-    } catch (error) {
-      console.error("Error parsing JSON data from local storage:", error);
+    const storedData = localStorage.getItem("jobsData");
+    if (storedData) {
+      const parsedData = JSON.parse(storedData);
+      setAllJobs(parsedData);
+      setLoading(false); // Set loading to false if data is found in local storage
+    } else {
       fetchDataAndStore().then((data) => setAllJobs(data));
     }
   }, []);
@@ -162,9 +162,19 @@ export default function JobOpportunities() {
             </select>
           </div>
           <div className="w-full mt-4 gap-4 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1">
-            {sortedData.map((job, index) => (
-              <JobCard key={index} data={job} />
-            ))}
+            {loading ? (
+              <div className="flex justify-center items-center h-full">
+                <RingLoader
+                  className="justify-center flex-1 flex items-center"
+                  color="#ffffff"
+                  loading={loading}
+                  size={50}
+                />{" "}
+                {/* Loader Display */}
+              </div>
+            ) : (
+              sortedData.map((job, index) => <JobCard key={index} data={job} />)
+            )}
           </div>
         </div>
       </div>

@@ -16,6 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "../ui/button";
 import LoginB from "./LoginB";
 
@@ -27,16 +28,17 @@ const Navbar = () => {
   const [isUserDropdownOpen, setUserDropdownOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const [user, setUser] = useState(null);
 
   const resourcesRef = useRef(null);
   const userDropdownRef = useRef(null);
 
   useEffect(() => {
     const loggedInStatus = localStorage.getItem("isLoggedIn") === "true";
-    const user = localStorage.getItem("userName");
+    const user = localStorage.getItem("user");
     setIsLoggedIn(loggedInStatus);
     if (loggedInStatus && user) {
-      setUserName(user);
+      setUser(user);
     }
 
     const handleClickOutside = (event) => {
@@ -82,6 +84,17 @@ const Navbar = () => {
       return;
     }
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const userData = localStorage.getItem("user");
+      if (userData) {
+        setUser(JSON.parse(userData));
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const handleResourceClick = () => {
     setMobileResourcesOpen(false);
@@ -136,7 +149,12 @@ const Navbar = () => {
             {isLoggedIn ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="font-bold text-white">{userName}</button>
+                  <Avatar className=" w-14 h-14 rounded-full border-[1px]">
+                    <AvatarImage />
+                    <AvatarFallback>
+                      <img src={user.avatar} alt={user.name} />
+                    </AvatarFallback>
+                  </Avatar>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="bg-black rounded-md shadow-lg mt-2">
                   <DropdownMenuLabel>Quick Access</DropdownMenuLabel>
@@ -160,39 +178,36 @@ const Navbar = () => {
         </div>
 
         {/* Mobile View Login/Username */}
-        <div className="lg:hidden flex items-center">
+        <div className="lg:hidden flex items-center cursor-pointer">
           {isLoggedIn ? (
-            <div className="relative" ref={userDropdownRef}>
-              <button
-                className="font-bold text-white focus:outline-none"
-                onClick={toggleUserDropdown}
-              >
-                {userName}
-              </button>
-              {isUserDropdownOpen && (
-                <div
-                  className="absolute right-0 mt-2 w-48 bg-black rounded-md shadow-lg z-50"
-                  style={{
-                    padding: "10px",
-                    marginTop: "5px",
-                    border: "1px solid #444",
-                    boxShadow: "0 4px 8px rgba(0, 0, 0, 0.2)",
-                  }}
-                >
-                  <Link href="/user/Profile">
-                    <p className="block px-4 py-2 text-gray-200 hover:bg-gray-600">
-                      Profile
-                    </p>
-                  </Link>
-                  <button
-                    onClick={handleLogout}
-                    className="block w-full text-left px-4 py-2 mt-2 bg-gray-800 text-white hover:bg-gray-600 rounded-md"
-                    style={{ transition: "background-color 0.2s ease-in-out" }}
+            <div className="relative cursor-pointer" ref={userDropdownRef}>
+              <DropdownMenu className="cursor-pointer">
+                <DropdownMenuTrigger asChild>
+                  <Avatar
+                    className="w-12 h-12 rounded-full border-[1px] cursor-pointer"
+                    onClick={toggleUserDropdown}
                   >
-                    Logout
-                  </button>
-                </div>
-              )}
+                    <AvatarImage src={user?.avatar} alt={user?.name} />
+                    <AvatarFallback>
+                      <img src={user?.avatar} alt={user?.name} />
+                    </AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="bg-black rounded-md shadow-lg mt-2">
+                  <DropdownMenuLabel>Quick Access</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>
+                    <Link href="/user/Profile">
+                      <p className="block px-4 py-2">Profile</p>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Button onClick={handleLogout}>
+                      <p className="block px-4 py-6">Logout</p>
+                    </Button>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           ) : (
             <LoginB />
@@ -200,7 +215,6 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Bottom Menu (hidden on tablets) */}
       <div
         className="fixed bottom-0 left-0 w-full bg-gray-900 text-white flex justify-between items-center p-4 shadow-md md:hidden"
         style={{ height: "64px", zIndex: 100 }}
@@ -235,7 +249,7 @@ const Navbar = () => {
             <span className="text-xs">Resources</span>
           </button>
           {isMobileResourcesOpen && (
-            <div className="absolute left-0 -top-28 w-48 bg-gray-700 rounded-md shadow-lg z-50">
+            <div className="absolute mb-2 left-0 -top-32 w-48 bg-gray-700 rounded-md shadow-lg z-50">
               <Link
                 href="/syllabus"
                 className="block px-4 py-2 text-gray-200 hover:bg-gray-600"

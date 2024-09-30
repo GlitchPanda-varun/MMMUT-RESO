@@ -64,7 +64,6 @@ const Page = () => {
         "http://localhost:5911/api/v1/feedback/response",
         feedbackData
       );
-      console.log("Response from server:", response.data);
 
       setFormData({
         name: "",

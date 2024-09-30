@@ -32,12 +32,4 @@ export const clientReviews = [
     review:
       "I love this website for its accessibility and affordability of notes and previous year questions, especially during exams. It saves time by providing all study materials in one place. With great content quality and a user-friendly design, it's a go-to resource for most students.",
   },
-  {
-    id: 5,
-    img: "./images/feedback3.jpg",
-    name: "Abhay Pratap Singh",
-    position: "B.Tech, C.S.E 2023-2027",
-    review:
-      "I love this website for its accessibility and affordability of notes and previous year questions, especially during exams. It saves time by providing all study materials in one place. With great content quality and a user-friendly design, it's a go-to resource for most students.",
-  },
 ];
