@@ -17,7 +17,7 @@ export const sideBarLinks = [
       "https://i.postimg.cc/d1tysDJL/growth-graph-increase-svgrepo-com.png",
   },
   {
-    label: "Interview Preparation",
+    label: "Societies & Clubs",
     route: "/comingsoon",
     imgURL:
       "https://i.postimg.cc/xd9wdVhX/business-employee-employer-svgrepo-com.png",
