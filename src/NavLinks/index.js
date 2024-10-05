@@ -18,7 +18,7 @@ export const sideBarLinks = [
   },
   {
     label: "Societies & Clubs",
-    route: "/comingsoon",
+    route: "/clubs",
     imgURL:
       "https://i.postimg.cc/xd9wdVhX/business-employee-employer-svgrepo-com.png",
   },
