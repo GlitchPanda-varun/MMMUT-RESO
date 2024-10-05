@@ -2,6 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/web/Navbar";
 import Hero from "@/components/web/Hero";
+import Script from "next/script"; // Import next/script for Google Analytics
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -14,6 +15,23 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <body className={inter.className}>
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-X0YZLBE8LR"
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-X0YZLBE8LR');
+            `,
+          }}
+        />
+
         <Navbar />
         <div className="flex">
           <Hero />
