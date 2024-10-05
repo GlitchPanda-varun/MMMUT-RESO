@@ -81,7 +81,7 @@ const ResourcesList = () => {
           className="bg-blue-800 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-blue-900 transition-colors"
           onClick={() =>
             navigateToPage(
-              "https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+              "/clubs"
             )
           }
         >
@@ -93,12 +93,12 @@ const ResourcesList = () => {
             />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-white">Samagra App</h1>
+            <h1 className="text-xl font-semibold text-white">Clubs</h1>
             <h4 class="text-4xl font-extrabold dark:text-white">
-              Install Now!!
+              Explore Out!!
             </h4>
             <p className="font-extralight pt-2 rounded-md">
-              Register yourself here to use full services
+              Grow with Clubs & Societies
             </p>
           </div>
         </div>

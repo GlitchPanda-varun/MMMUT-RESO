@@ -86,104 +86,134 @@ const Notices = () => {
   const currentNotices = notices.slice(indexOfFirstNotice, indexOfLastNotice);
 
   return (
-    <div className="flex flex-col min-h-screen py-6 bg-gradient-to-b from-black to-[#3434a8] text-white p-4 pt-12">
-      <h1 className="text-3xl font-bold text-center mb-8">Notices</h1>
+    <>
+      <div className="flex flex-col min-h-screen py-6 bg-gradient-to-b from-black to-[#3434a8] text-white p-4 pt-12">
+        <h1 className="text-4xl font-bold text-center mb-8 animate-fadeIn">
+          Notices
+        </h1>
 
-      <div className="flex flex-col lg:flex-row flex-1 gap-4">
-        {/* Left Side: Notice List */}
-        <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
-          <div className="p-4 flex-1 overflow-auto">
-            {loading ? ( // Show loader while loading
-              <div className="flex justify-center items-center h-full">
-                <RingLoader color="#36d7b7" loading={loading} size={60} />
-              </div>
-            ) : currentNotices.length > 0 ? (
-              currentNotices.map((notice) => (
-                <div
-                  key={notice._id}
-                  className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200"
-                  style={{ minHeight: "150px", maxHeight: "180px" }}
-                  onClick={() => setCurrentNotice(notice)}
-                >
-                  <h2 className="text-lg font-bold mb-2 text-white">
-                    {notice.title}
-                  </h2>
-                  <p className="text-sm text-gray-300 line-clamp-2">
-                    {notice.subject}
-                  </p>
-                  <p className="text-sm text-gray-300 line-clamp-2">
-                    {formatDate(notice.createdAt)}{" "}
-                    {formatTime(notice.createdAt)}
-                  </p>
-                </div>
-              ))
-            ) : (
-              <p className="text-gray-400">No notices available.</p>
-            )}
+        <div className="flex flex-col lg:flex-row flex-1 gap-4">
+          {/* Left Side: Notice List */}
+          <div className="flex-1 border border-gray-800 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden shadow-xl">
+            <div className="p-4 flex-1 overflow-auto transition-opacity duration-300 ease-in-out">
+              {currentNotices.length > 0 ? (
+                currentNotices.map((notice) => (
+                  <div
+                    key={notice._id}
+                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200 ease-in-out transform hover:scale-105"
+                    style={{ minHeight: "150px", maxHeight: "180px" }}
+                    onClick={() => setCurrentNotice(notice)}
+                  >
+                    <h2 className="text-lg font-bold mb-2 text-white">
+                      {notice.title}
+                    </h2>
+                    <p className="text-sm text-gray-300 line-clamp-2">
+                      {notice.subject}
+                    </p>
+                    <p className="text-sm text-gray-300 line-clamp-2">
+                      {formatDate(notice.createdAt)}{" "}
+                      {formatTime(notice.createdAt)}
+                    </p>
+                  </div>
+                ))
+              ) : (
+                <p className="text-gray-400">No notices available.</p>
+              )}
+            </div>
+
+            {/* Pagination Controls */}
+            <div className="flex justify-center mt-4">
+              <button
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span className="text-white transition-all duration-200 ease-in-out">
+                Page {currentPage} of {totalPages}
+              </span>
+              <button
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
           </div>
 
-          {/* Pagination Controls */}
-          <div className="flex justify-center mt-4">
-            <button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 disabled:opacity-50"
-            >
-              Previous
-            </button>
-            <span className="text-white">
-              Page {currentPage} of {totalPages}
-            </span>
-            <button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 disabled:opacity-50"
-            >
-              Next
-            </button>
-          </div>
-        </div>
+          {/* Right Side: Notice Details and iframe */}
+          <div className="flex-1 border border-gray-800 rounded-lg bg-gray-900 flex flex-col shadow-xl">
+            <div className="flex-1 p-6 lg:p-8 relative">
+              {currentNotice ? (
+                <>
+                  <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-xl font-bold text-white animate-slideInRight">
+                      {currentNotice.title} - Details
+                    </h2>
+                  </div>
 
-        {/* Right Side: Notice Details and iframe */}
-        <div className="flex-1 border border-gray-900 rounded-lg bg-gray-900 flex flex-col">
-          <div className="flex-1 p-6 lg:p-8 relative">
-            {currentNotice ? (
-              <>
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-bold text-white">
-                    {currentNotice.title} - Details
-                  </h2>
-                </div>
+                  <div
+                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 overflow-y-auto transition-opacity duration-300 ease-in-out"
+                    style={{ maxHeight: viewportHeight - 200 }}
+                  >
+                    <p className="text-gray-300 leading-relaxed">
+                      {currentNotice.subject}
+                    </p>
+                    <p className="text-gray-300 leading-relaxed mt-4">
+                      Posted by: {currentNotice.postedBy.name}
+                    </p>
 
-                <div
-                  className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 overflow-y-auto"
-                  style={{ maxHeight: viewportHeight - 200 }}
-                >
-                  <p className="text-gray-300 leading-relaxed">
-                    {currentNotice.subject}
-                  </p>
-                  <p className="text-gray-300 leading-relaxed mt-4">
-                    Posted by: {currentNotice.postedBy.name}
-                  </p>
-
-                  {/* Displaying notice using iframe */}
-                  <iframe
-                    src={currentNotice.fileUrl}
-                    className="mt-4 w-full h-[400px] lg:h-[600px] border border-gray-500"
-                    title={currentNotice.title}
-                    frameBorder="0"
-                  />
-                </div>
-              </>
-            ) : (
-              <p className="text-center text-gray-400">
-                Select a notice to view its details.
-              </p>
-            )}
+                    {/* Displaying notice using iframe */}
+                    <iframe
+                      src={currentNotice.fileUrl}
+                      className="mt-4 w-full h-[400px] lg:h-[600px] border border-gray-500"
+                      title={currentNotice.title}
+                      frameBorder="0"
+                    />
+                  </div>
+                </>
+              ) : (
+                <p className="text-center text-gray-400 transition-opacity duration-300 ease-in-out">
+                  Select a notice to view its details.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          0% {
+            opacity: 0;
+          }
+          100% {
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideInRight {
+          0% {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          100% {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 1s ease-in-out;
+        }
+
+        .animate-slideInRight {
+          animation: slideInRight 0.8s ease-in-out;
+        }
+      `}</style>
+    </>
   );
 };
 
