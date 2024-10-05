@@ -6,7 +6,7 @@ import { Play, ExternalLink } from "lucide-react";
 export default function SamagraDownload() {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Replace this URL with your actual Google Play Store app URL
+
   const playStoreUrl =
     "https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share";
 

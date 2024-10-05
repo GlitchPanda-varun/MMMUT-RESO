@@ -3,9 +3,9 @@ import React, { useState, useEffect } from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
 import ImpLink from "./ImpLink";
-import Head from "next/head"; // Import Head for SEO
+import Head from "next/head"; 
 
-// Updated array of quotes
+
 const quotesData = [
   {
     quote: "In the middle of every difficulty lies opportunity.",

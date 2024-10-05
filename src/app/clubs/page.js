@@ -3,6 +3,9 @@ import React, { useEffect, useState } from 'react';
 import clubsData from '../../data/clubs.json'; 
 import { useRouter } from 'next/navigation'; 
 
+import Cnavbar from '@/components/web/clubscomponents/Cnavbar';
+
+
 const MeetOurClubs = () => {
   const router = useRouter(); 
   const [clubs, setClubs] = useState([]);
@@ -55,6 +58,9 @@ const MeetOurClubs = () => {
 
   return (
     <div className="bg-gray flex items-center justify-center min-h-screen p-8 relative">
+
+      <Cnavbar image="club.image" name="club.name" />
+
       <div className="container mx-auto px-4">
         <h1 className="text-4xl font-bold mb-6 text-center">Meet Our Clubs</h1>
         <div className="flex flex-wrap justify-center space-x-4 space-y-4">
@@ -64,7 +70,11 @@ const MeetOurClubs = () => {
                 <img 
                   src={club.image} 
                   alt={`${club.name} logo`} 
+
+                  className="absolute inset-0 w-full h-full object-cover brightness-350 contrast-350 saturate-350" 
+
                   className="absolute inset-0 w-full h-full object-cover opacity-30" 
+
                 />
               </div>
               <h2 className="mt-2 text-lg font-semibold text-center">{club.name}</h2>
