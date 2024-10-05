@@ -18,7 +18,7 @@ export const sideBarLinks = [
   },
   {
     label: "Societies & Clubs",
-    route: "/comingsoon",
+    route: "/clubs",
     imgURL:
       "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Finterview-prep.png?alt=media&token=1f2bc5dc-5ecc-4da6-a603-62a999cd176a",
   },

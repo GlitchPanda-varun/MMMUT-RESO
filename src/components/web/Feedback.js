@@ -14,7 +14,7 @@ export default function Feedback({ onClose }) {
     console.log("Feedback submitted:", feedback);
     toast.success("Feedback submitted successfully!");
     setFeedback("");
-    onClose(); // Close the modal after submission
+    onClose(); 
   };
 
   return (
