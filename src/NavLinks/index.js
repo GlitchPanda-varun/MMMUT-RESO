@@ -17,7 +17,7 @@ export const sideBarLinks = [
       "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fcutoff.svg?alt=media&token=87378963-2099-4305-9632-26d00c1af0b4",
   },
   {
-    label: "Interview Preparation",
+    label: "Societies & Clubs",
     route: "/comingsoon",
     imgURL:
       "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Finterview-prep.png?alt=media&token=1f2bc5dc-5ecc-4da6-a603-62a999cd176a",
