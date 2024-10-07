@@ -16,12 +16,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className="dark">
       <body className={inter.className}>
         <Script
-          strategy="afterInteractive"
+          id="google-analytics"
           src="https://www.googletagmanager.com/gtag/js?id=G-X0YZLBE8LR"
         />
         <Script
           id="google-analytics"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];

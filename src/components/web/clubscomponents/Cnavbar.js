@@ -1,36 +1,35 @@
+// Cnavbar.js
 "use client";
-import React from 'react';
-
-
-const Cnavbar = ({ image, name }) => {
-  return (
-    <div className="bg-gray-800 py-4 bg-opacity-80 backdrop-blur-lg fixed top-0 w-full z-10 shadow-lg">
-      <nav className="container mx-auto flex justify-between items-center p-4">
-        <div className="flex items-center space-x-2">
-
-
+import Link from "next/link";
+import React from "react";
 
 const Cnavbar = ({ image, name }) => {
   return (
-    <div className="bg-gray-800 py-8 bg-opacity-80 backdrop-blur-lg fixed top-0 w-full z-10 shadow-lg">
-      <nav className="container mx-auto flex justify-between items-center p-4">
-        <div className="flex items-center space-x-2 py-2">
+    <header className="text-gray-900 bg-green-900 body-font mt-12 rounded-md">
+      <div className="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+        {/* Club Logo */}
+        {image && (
+          <div className="mr-5 flex-shrink-0">
+            <img
+              src={image}
+              alt={`${name} logo`}
+              className="h-12 w-12 object-cover rounded-full"
+            />
+          </div>
+        )}
 
-          <img src={image} alt={`${name}`} className="h-10 w-10" />
-          <span className="text-white font-bold text-lg">{name}</span>
-        </div>
-        <ul className="flex space-x-6">
-          <li>
-            <a href="/" className="text-white hover:text-blue-300 transition duration-300 text-lg">Home</a>
-          </li>
-          <li>
-            <a href="/events" className="text-white hover:text-blue-300 transition duration-300 text-lg">Events</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
+        {/* Navbar Links */}
+        <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center">
+          <Link href="/" className="mr-5 hover:text-white">
+            Home
+          </Link>
+          <Link href="/" className="mr-5 hover:text-white">
+            Events
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 };
-
 
 export default Cnavbar;
