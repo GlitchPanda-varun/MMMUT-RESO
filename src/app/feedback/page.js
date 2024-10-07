@@ -3,7 +3,7 @@ import Footer from "@/components/web/Footer";
 import React, { useState } from "react";
 import { RingLoader } from "react-spinners";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { storage } from "../../firebase/firebaseConfig"; // Adjust this path if needed
+import { storage } from "../../firebase/firebaseConfig";
 import axios from "axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
