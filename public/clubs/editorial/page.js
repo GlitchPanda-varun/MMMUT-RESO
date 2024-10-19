@@ -3,7 +3,7 @@ import React from "react";
 
 const Page = () => {
   const club = {
-    name: "The Editorial Board",
+    name: "editorial",
     description:
       "About: The MMMUT Editorial Board is the official college board and focuses on improving the student's life based on various programs. Besides, it also publishes its own magazine, Malvika, and takes part in the planning and promotion of events and an active, inventive atmosphere in the college.\n\nMalvika Magazine: The board also issues Malvika which is a blend of articles, tales, and interviews highlighting the achievement and interest of the MMMUT members.\n\nTiresia: The MMMUT community’s most recent events, accomplishments, and stories are included in the monthly newsletter.\n\nEvent Planning: The board is organizing a number of activities in and around the campuses like lectures and debates.\n\nNotable Interviews: What may be surprising for many people, the board interviews such famous personalities as, for example, Anna Hazare to hear their unique opinions and visions.\n\nCommunity Engagement: The Editorial Board also enhances the interactions among people on the campuses by organizing various activities.",
     email: "literaryedb@mmmut.ac.in",
@@ -18,12 +18,13 @@ const Page = () => {
   return (
     <>
       <Cnavbar image={club.image} name={club.name} />
+
       <div className="bg-gray-900 text-white min-h-screen">
         <div className=" px-4">
           <h1 className=" text-4xl font-bold text-center"></h1>
           <h1 class="py-3 mb-4 text-4xl font-extrabold justify-center text-center flex leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
             <span class="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">
-              {club.name}
+              The Editorial Board
             </span>
           </h1>
           <p className="mb-6 text-lg whitespace-pre-wrap">{club.description}</p>
