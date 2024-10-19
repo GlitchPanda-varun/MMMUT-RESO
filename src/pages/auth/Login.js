@@ -49,6 +49,7 @@ const Login = () => {
         localStorage.setItem("isLoggedIn", true);
         localStorage.setItem("userName", user.name);
         localStorage.setItem("userId", user._id);
+        localStorage.setItem("isClubAdmin", user.isResoSocietyAdmin);
         toast.success(message);
         setTimeout(() => {
           router.push("/");

@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "@/components/web/Navbar";
 import "../../app/globals.css";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
-import axios from "axios";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { RingLoader } from "react-spinners";
+import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RingLoader } from "react-spinners";
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -66,8 +59,41 @@ const Profile = () => {
                 Roll Number: {user.urollno}
               </p>
               <p className="text-muted-foreground">Semester: {user.semester}</p>
+
+              {/* Badge Section */}
+              <div className="flex space-x-4 justify-center mt-4">
+                {/* Team Badge */}
+                {user.team && (
+                  <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Team Member
+                  </span>
+                )}
+
+                {/* Position Badge */}
+                {user.teamPosition === 1 && (
+                  <span className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Team Leader
+                  </span>
+                )}
+
+                {/* Reso Society Admin Badge */}
+                {user.isResoSocietyAdmin === "true" && (
+                  <span className="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Reso Society Admin
+                  </span>
+                )}
+
+                {/* Reso Super Admin Badge */}
+                {user.isResoSuperAdmin === "true" && (
+                  <span className="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Reso Super Admin
+                  </span>
+                )}
+              </div>
             </div>
           </div>
+
+          {/* Contact and Course Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
             <Card>
               <CardHeader>
@@ -98,29 +124,6 @@ const Profile = () => {
                     )}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span prefetch={false}>Email Verification: </span>
-                  {user.isEmailVerified ? (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 512 512"
-                      className="w-5 h-5"
-                      fill="green"
-                    >
-                      <path d="M256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm0 480A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM363.3 203.3c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L224 297.4l-52.7-52.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l64 64c6.2 6.2 16.4 6.2 22.6 0l128-128z" />
-                    </svg>
-                  ) : (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 512 512"
-                      className="w-5 h-5"
-                      fill="red"
-                    >
-                      <path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
-                    </svg>
-                  )}
-                </div>
-
                 <div className="flex items-center gap-2">
                   <span>Department: {user.department}</span>
                 </div>
