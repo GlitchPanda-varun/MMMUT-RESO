@@ -4,6 +4,10 @@ import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import ClubLayout from "@/components/web/clubscomponents/clubsLayout";
 import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
+import ReactMarkdown from "react-markdown";
+import gfm from "remark-gfm"; // For GitHub Flavored Markdown
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { solarizedlight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 const ClubDetails = () => {
   const [id, setId] = useState(null);
@@ -11,9 +15,8 @@ const ClubDetails = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Manually extract the 'id' from the URL
-    const currentUrl = window.location.pathname; // Get the full path (e.g., '/clubs/[id]')
-    const clubId = currentUrl.split("/")[2]; // Extract the 'id' from the URL path
+    const currentUrl = window.location.pathname;
+    const clubId = currentUrl.split("/")[2];
     setId(clubId);
 
     if (clubId) {
@@ -35,7 +38,6 @@ const ClubDetails = () => {
     }
   }, []);
 
-  // Function to format date to Indian format DD/MM/YYYY
   const formatDateToIndian = (dateString) => {
     const date = new Date(dateString);
     if (!isNaN(date)) {
@@ -79,27 +81,44 @@ const ClubDetails = () => {
         <meta name="description" content={`Details of ${club.clubName}`} />
       </Head>
 
-      {/* Navbar with Club's Logo */}
       <Cnavbar image={club.clubLogoUrl} clubId={id} />
 
       <div className="container mx-auto mt-8 px-4">
         <div className="text-white flex flex-col items-center">
-          {/* Club Logo */}
           <img
             src={club.clubLogoUrl || "/default-logo.png"}
             alt={`${club.clubName} Logo`}
             className="w-40 h-40 object-cover rounded-full shadow-lg"
           />
-
-          {/* Club Name */}
           <h1 className="text-5xl font-bold mt-4">{club.clubName}</h1>
 
-          {/* Club Description */}
-          <p className="text-lg text-gray-400 mt-2 max-w-2xl text-center">
-            {club.clubDescription}
-          </p>
+          <div className="markdown-body text-lg text-gray-400 mt-4 max-w-2xl ">
+            <ReactMarkdown
+              remarkPlugins={[gfm]}
+              components={{
+                code({ node, inline, className, children, ...props }) {
+                  const match = /language-(\w+)/.exec(className || "");
+                  return !inline && match ? (
+                    <SyntaxHighlighter
+                      style={solarizedlight}
+                      language={match[1]}
+                      PreTag="div"
+                      {...props}
+                    >
+                      {String(children).replace(/\n$/, "")}
+                    </SyntaxHighlighter>
+                  ) : (
+                    <code className={className} {...props}>
+                      {children}
+                    </code>
+                  );
+                },
+              }}
+            >
+              {club.clubDescription}
+            </ReactMarkdown>
+          </div>
 
-          {/* Club Info */}
           <div className="mt-6 text-lg">
             <p>
               <strong>Club Head: </strong>
@@ -107,13 +126,19 @@ const ClubDetails = () => {
             </p>
             <p className="mt-2">
               <strong>Contact Email: </strong>
-              <a href={`mailto:${club.clubEmail}`} className="text-indigo-400">
+              <a
+                href={`mailto:${club.clubEmail}`}
+                className="text-indigo-400 hover:underline"
+              >
                 {club.clubEmail}
               </a>
             </p>
             <p className="mt-2">
               <strong>Contact Number: </strong>
-              <a href={`tel:${club.clubContact}`} className="text-indigo-400">
+              <a
+                href={`tel:${club.clubContact}`}
+                className="text-indigo-400 hover:underline"
+              >
                 {club.clubContact}
               </a>
             </p>
@@ -123,7 +148,6 @@ const ClubDetails = () => {
             </p>
           </div>
 
-          {/* Club Creation and Update Time */}
           <div className="mt-6 text-sm text-gray-500">
             <p>Created on: {formatDateToIndian(club.createdAt)}</p>
             <p>Last updated: {formatDateToIndian(club.updatedAt)}</p>

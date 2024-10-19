@@ -3,9 +3,12 @@ import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import { RingLoader } from "react-spinners";
 
 const ClubForm = () => {
   const router = useRouter();
+  const [loading, setLoading] = useState(false); // Loading state for the spinner
   const [formData, setFormData] = useState({
     clubName: "",
     clubDescription: "",
@@ -34,8 +37,8 @@ const ClubForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true); // Set loading to true during form submission
 
-    // Use FormData for file uploads
     const form = new FormData();
     for (const key in formData) {
       form.append(key, formData[key]);
@@ -62,7 +65,7 @@ const ClubForm = () => {
           clubEmail: "",
           clubContact: "",
           clubLocation: "",
-          clubType: "Other", // Reset to default value
+          clubType: "Other",
           clubLogo: null,
         });
       } else {
@@ -70,6 +73,8 @@ const ClubForm = () => {
       }
     } catch (error) {
       toast.error(`Error: ${error.message}`);
+    } finally {
+      setLoading(false); // Set loading to false after submission
     }
   };
 
@@ -116,7 +121,7 @@ const ClubForm = () => {
                 htmlFor="clubDescription"
                 className="block mb-2 text-sm font-medium text-gray-300"
               >
-                Club Description
+                Club Description (supports Markdown)
               </label>
               <textarea
                 name="clubDescription"
@@ -192,7 +197,7 @@ const ClubForm = () => {
               </label>
               <select
                 id="clubType"
-                name="clubType" // Add name attribute here
+                name="clubType"
                 value={formData.clubType}
                 onChange={handleChange}
                 className="mt-1 block w-full rounded-md border-gray-900 text-black shadow-sm focus:border-blue-500 focus:ring-blue-500"
@@ -226,24 +231,29 @@ const ClubForm = () => {
                 id="clubLogo"
                 type="file"
                 name="clubLogo"
-                accept="image/*"
                 onChange={handleChange}
-                required
+                accept="image/*"
               />
-              <div className="mt-1 text-sm text-gray-500 dark:text-gray-300">
-                A logo is useful to confirm your club's identity.
-              </div>
             </div>
 
-            <div>
-              <button
-                type="submit"
-                className="hover:shadow-form rounded-md bg-blue-600 py-3 px-8 text-base font-semibold text-white shadow-md hover:bg-blue-700"
-              >
-                Add Club
-              </button>
-            </div>
+            <button
+              type="submit"
+              className="text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-3 text-center"
+              disabled={loading}
+            >
+              {loading ? <RingLoader color="#ffffff" size={24} /> : "Submit"}
+            </button>
           </form>
+        </div>
+      </div>
+
+      {/* Preview for Markdown club description */}
+      <div className="container mx-auto px-4 py-8">
+        <h3 className="text-2xl font-bold text-white mb-4">
+          Club Description Preview
+        </h3>
+        <div className="bg-gray-900 text-white p-6 rounded-lg shadow-lg">
+          <ReactMarkdown>{formData.clubDescription}</ReactMarkdown>
         </div>
       </div>
     </>
