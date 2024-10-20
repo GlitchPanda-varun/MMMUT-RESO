@@ -56,7 +56,7 @@ const UploadForm = () => {
 
         try {
           const response = await axios.post(
-            "http://localhost:5911/api/v1/events/add-event",
+            "https://server-mmmut-xyz.onrender.com/api/v1/events/add-event",
             payload,
             {
               headers: {

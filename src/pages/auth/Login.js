@@ -61,8 +61,7 @@ const Login = () => {
         setLoading(false);
       }
     } catch (error) {
-      toast.error(error.message);
-
+      console.error("Error logging in:", error);
       setLoading(false);
     }
   };

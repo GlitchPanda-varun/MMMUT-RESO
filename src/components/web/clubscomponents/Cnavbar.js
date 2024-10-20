@@ -24,7 +24,7 @@ const Cnavbar = () => {
 
       try {
         const response = await fetch(
-          `http://localhost:5911/api/v1/clubs/${id}`
+          `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${id}`
         );
         const data = await response.json();
         setClub(data);
