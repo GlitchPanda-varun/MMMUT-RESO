@@ -3,8 +3,10 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
 import { RingLoader } from "react-spinners";
+import { useRouter } from "next/navigation";
 
 const EventUploadForm = () => {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     clubId: "",
     eventName: "",
@@ -17,27 +19,59 @@ const EventUploadForm = () => {
   });
 
   const [clubs, setClubs] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [pastEvents, setPastEvents] = useState([]);
   const [loading, setLoading] = useState(false); // Loading state
 
-  // Fetch clubs when component mounts
+  useEffect(() => {
+    const adminStatus = localStorage.getItem("isClubAdmin") === "true";
+    if (!adminStatus) {
+      router.push("/auth/Login");
+    }
+  });
+
+  // Fetch clubs and events when the component mounts
   useEffect(() => {
     const fetchClubs = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5911/api/v1/clubs/get-clubs"
+          "https://server-mmmut-xyz.onrender.com/api/v1/clubs/get-clubs"
         );
         const clubData = response.data.map((club) => ({
           id: club._id,
           name: club.clubName,
         }));
         setClubs(clubData);
-        console.log("Clubs fetched:", clubData);
       } catch (error) {
         console.error("Error fetching clubs:", error);
       }
     };
 
+    const fetchEvents = async () => {
+      try {
+        const response = await axios.get(
+          "https://server-mmmut-xyz.onrender.com/api/v1/events/get-events"
+        );
+        const allEvents = response.data;
+        const currentDate = new Date();
+
+        // Filter past events
+        const past = allEvents.filter(
+          (event) => new Date(event.registrationDeadline) < currentDate
+        );
+        setPastEvents(past);
+
+        const upcoming = allEvents.filter(
+          (event) => new Date(event.registrationDeadline) >= currentDate
+        );
+        setEvents(upcoming);
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      }
+    };
+
     fetchClubs();
+    fetchEvents();
   }, []);
 
   const handleChange = (e) => {
@@ -52,13 +86,25 @@ const EventUploadForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const today = new Date();
+    const eventDate = new Date(formData.eventDate);
+    const registrationDeadline = new Date(formData.registrationDeadline);
+
     // Validate date fields
-    if (
-      new Date(formData.registrationDeadline) >= new Date(formData.eventDate)
-    ) {
-      alert("Registration deadline must be before the event date.");
-      return;
-    }
+    // if (registrationDeadline <= eventDate) {
+    //   alert("Registration deadline must be before the event date.");
+    //   return;
+    // }
+
+    // if (registrationDeadline < today) {
+    //   alert("Registration deadline cannot be in the past.");
+    //   return;
+    // }
+
+    // if ((eventDate - registrationDeadline) / (1000 * 60 * 60 * 24) < 1) {
+    //   alert("Registration deadline must be at least 1 day before the event.");
+    //   return;
+    // }
 
     const token = "YOUR_JWT_TOKEN"; // Replace with actual token
     const data = new FormData();
@@ -71,7 +117,7 @@ const EventUploadForm = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5911/api/v1/events/add-event",
+        "https://server-mmmut-xyz.onrender.com/api/v1/events/add-event",
         data,
         {
           headers: {

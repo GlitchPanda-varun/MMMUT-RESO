@@ -14,7 +14,7 @@ const MeetOurClubs = () => {
     const fetchClubs = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5911/api/v1/clubs/get-clubs"
+          "https://server-mmmut-xyz.onrender.com/api/v1/clubs/get-clubs"
         );
         const data = await response.json();
         const isAdmin = localStorage.getItem("isClubAdmin") === "true";

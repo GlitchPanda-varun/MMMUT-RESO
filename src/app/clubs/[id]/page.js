@@ -1,11 +1,11 @@
-"use client"; // Ensure client-side rendering
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import ClubLayout from "@/components/web/clubscomponents/clubsLayout";
 import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
 import ReactMarkdown from "react-markdown";
-import gfm from "remark-gfm"; // For GitHub Flavored Markdown
+import gfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { solarizedlight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
@@ -23,7 +23,7 @@ const ClubDetails = () => {
       const fetchClubDetails = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5911/api/v1/clubs/${clubId}`
+            `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${clubId}`
           );
           const data = await response.json();
           setClub(data);
@@ -52,24 +52,19 @@ const ClubDetails = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto mt-10 px-4">
-        <div role="status" className="max-w-sm animate-pulse">
-          <div className="h-2.5 bg-gray-200 rounded-full dark:bg-gray-700 w-48 mb-4"></div>
-          <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 max-w-[360px] mb-2.5"></div>
-          <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 mb-2.5"></div>
-          <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 max-w-[330px] mb-2.5"></div>
-          <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 max-w-[300px] mb-2.5"></div>
-          <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 max-w-[360px]"></div>
-          <span className="sr-only">Loading...</span>
-        </div>
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-300"></div>
       </div>
     );
   }
 
   if (!club) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-red-500 text-2xl">Error: Club not found</div>
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="bg-red-500 text-white p-5 rounded-lg">
+          <h2 className="text-3xl font-bold">Club not found</h2>
+          <p>Please check the URL or try again later.</p>
+        </div>
       </div>
     );
   }
@@ -77,22 +72,22 @@ const ClubDetails = () => {
   return (
     <>
       <Head>
-        <title>{club.clubName} Details</title>
+        <title>{club.clubName} - Club Details</title>
         <meta name="description" content={`Details of ${club.clubName}`} />
       </Head>
 
       <Cnavbar image={club.clubLogoUrl} clubId={id} />
 
       <div className="container mx-auto mt-8 px-4">
-        <div className="text-white flex flex-col items-center">
+        <div className="flex flex-col items-center bg-gray-900 text-gray-200 p-8 rounded-lg shadow-lg">
           <img
             src={club.clubLogoUrl || "/default-logo.png"}
             alt={`${club.clubName} Logo`}
-            className="w-40 h-40 object-cover rounded-full shadow-lg"
+            className="w-32 h-32 object-cover rounded-full shadow-lg"
           />
-          <h1 className="text-5xl font-bold mt-4">{club.clubName}</h1>
+          <h1 className="text-4xl font-bold mt-4">{club.clubName}</h1>
 
-          <div className="markdown-body text-lg text-gray-400 mt-4 max-w-2xl ">
+          <div className="markdown-body text-base text-gray-300 mt-4 max-w-3xl leading-relaxed">
             <ReactMarkdown
               remarkPlugins={[gfm]}
               components={{
@@ -119,7 +114,7 @@ const ClubDetails = () => {
             </ReactMarkdown>
           </div>
 
-          <div className="mt-6 text-lg">
+          <div className="mt-6 text-lg text-gray-300">
             <p>
               <strong>Club Head: </strong>
               {club.clubHead}
