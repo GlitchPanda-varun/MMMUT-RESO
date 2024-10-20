@@ -30,6 +30,6 @@ export const clientReviews = [
     name: "Ayush Gupta",
     position: "B.Tech, I.T. 2023-2027",
     review:
-      "I love this website for its accessibility and affordability of notes and previous year questions, especially during exams. It saves time by providing all study materials in one place. With great content quality and a user-friendly design, it's a go-to resource for most students.",
+      "I appreciate this website for its accessibility and affordability when it comes to notes and past exam questions, especially during exam periods. It saves time by offering all the necessary study materials in one convenient location. With its excellent content quality and user-friendly design, it has become a go-to resource for many students.",
   },
 ];
