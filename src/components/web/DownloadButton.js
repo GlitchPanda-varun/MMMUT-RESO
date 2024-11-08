@@ -27,7 +27,8 @@ export default function SamagraDownload() {
 
   return (
     <Button
-      className="cursor-pointer relative overflow-hidden flex items-center justify-center space-x-2 px-6 py-3  bg-gradient-to-r from-[#8a52a8] to-[#1e1724] text-primary-foreground hover:bg-gradient-to-r hover:from-[#3498db] hover:to-[#2980b9]/90 group hover:cursor-pointer"
+      className="cursor-pointer relative overflow-hidden flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#8a52a8] to-[#1e1724] text-primary-foreground hover:bg-gradient-to-r hover:from-[#3498db] hover:to-[#2980b9]/90 group hover:cursor-pointer hover:translate-x-1"
+      style={{ transition: "transform 0.4s ease-in-out" }}
       onClick={() => window.open(playStoreUrl, "_blank")}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
