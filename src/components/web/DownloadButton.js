@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Play, ExternalLink } from "lucide-react";
@@ -27,7 +27,7 @@ export default function SamagraDownload() {
 
   return (
     <Button
-      className="relative overflow-hidden flex items-center justify-center space-x-2 px-6 py-3  bg-gradient-to-r from-[#8a52a8] to-[#1e1724] text-primary-foreground hover:bg-gradient-to-r hover:from-[#3498db] hover:to-[#2980b9]/90 group hover:cursor-pointer"
+      className="cursor-pointer relative overflow-hidden flex items-center justify-center space-x-2 px-6 py-3  bg-gradient-to-r from-[#8a52a8] to-[#1e1724] text-primary-foreground hover:bg-gradient-to-r hover:from-[#3498db] hover:to-[#2980b9]/90 group hover:cursor-pointer"
       onClick={() => window.open(playStoreUrl, "_blank")}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -58,11 +58,19 @@ export default function SamagraDownload() {
         {/* <ExternalLink className="w-4 h-4 relative z-10" />
          */}
         {/* <div className="relative rounded-full border-[1px] border-[#8d7272] bg-white h-[40px] w-[40px] mb-4 shadow-lg"> */}
-        <Lottie
-          link="https://lottie.host/fca2e2e9-3fb9-4cff-a0a3-1ec9130b741a/spsIS0Edrz.json"
-          wid={"50px"}
-          hig={"50px"}
-        />
+        {isHovered && (
+          <Lottie
+            link="https://lottie.host/fca2e2e9-3fb9-4cff-a0a3-1ec9130b741a/spsIS0Edrz.json"
+            wid={"50px"}
+            hig={"50px"}
+          />
+        )}
+        {useEffect(() => {
+          const interval = setInterval(() => {
+            setIsHovered((prev) => !prev);
+          }, 60000);
+          return () => clearInterval(interval);
+        }, [])}
         {/* </div> */}
       </motion.div>
     </Button>

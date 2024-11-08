@@ -231,7 +231,7 @@ const Navbar = () => {
 
         <Link
           href="https://play.google.com/store/apps/details?id=com.indigle.samagra"
-          className="flex flex-col items-center"
+          className="flex flex-col items-center cursor-pointer"
         >
           <img
             src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fsamagra.svg?alt=media&token=bf9ab6c2-dce4-49e2-b301-3c9d025d42c5"
