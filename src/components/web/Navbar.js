@@ -19,6 +19,7 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "../ui/button";
 import LoginB from "./LoginB";
+import Lottie from "./clubscomponents/LottiePlayer";
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -220,9 +221,11 @@ const Navbar = () => {
         style={{ height: "64px", zIndex: 100 }}
       >
         <Link href="/" className="flex flex-col items-center">
-          <img src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fhome.svg?alt=media&token=901d3c9b-3928-464d-b300-2908cd6ac51c" 
-          alt="Home Icon" 
-          className="w-6 h-6" />
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fhome.svg?alt=media&token=901d3c9b-3928-464d-b300-2908cd6ac51c"
+            alt="Home Icon"
+            className="w-6 h-6"
+          />
           <span className="text-xs">Home</span>
         </Link>
 

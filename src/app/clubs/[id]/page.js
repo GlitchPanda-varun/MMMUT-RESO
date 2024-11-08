@@ -23,7 +23,7 @@ const ClubDetails = () => {
       const fetchClubDetails = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5911/api/v1/clubs/${clubId}`
+            `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${clubId}`
           );
           const data = await response.json();
           setClub(data);

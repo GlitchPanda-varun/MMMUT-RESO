@@ -3,8 +3,7 @@ import React, { useState, useEffect } from "react";
 import MeetingTypelist from "./ResourcesList";
 import ResourcesList from "./ResourcesList";
 import ImpLink from "./ImpLink";
-import Head from "next/head"; 
-
+import Head from "next/head";
 
 const quotesData = [
   {
@@ -104,12 +103,12 @@ const Info = () => {
         <div className="h-[303px] w-full rounded-[20px] bg-hero bg-cover">
           <div className="flex h-full flex-col justify-between max-md:px-5 max-md:py-8 lg:p-11">
             <h1 className="mb-4 text-xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-4xl">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r gap-2 to-emerald-600 from-sky-400">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#3f517a] to-[#6b8ac5] ">
                 MMMUT RESO
               </span>
               <span className="px-2">
                 Your{" "}
-                <span className="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">
+                <span className="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600 bg-clip-text text-transparent bg-gradient-to-r from-[#60528a] to-[#6b8ac5]">
                   Academic Companion
                 </span>
               </span>
@@ -117,11 +116,13 @@ const Info = () => {
             <p className="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
               Find all your study materials in one place.
             </p>
-            <div className="flex flex-col py-1 gap-4 lg:flex-row lg:items-start lg:gap-8">
+            <div className="flex justify-between flex-col py-1 gap-4 lg:flex-row lg:items-start lg:gap-8">
               {/* Time and Date */}
               <div>
-                <h1 className="text-4xl font-extrabold lg:text-7xl">{time}</h1>
-                <p className="text-lg font-medium text-sky-1 lg:text-2xl">
+                <h1 className="text-4xl font-extrabold lg:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-[#41907b] to-[#6b8ac5]">
+                  {time}
+                </h1>
+                <p className="text-lg font-medium text-sky-1 lg:text-2xl bg-clip-text text-transparent bg-gradient-to-r from-[#41907b] to-[#6b8ac5]">
                   {date}
                 </p>
               </div>

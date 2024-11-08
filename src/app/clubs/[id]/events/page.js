@@ -16,7 +16,7 @@ const EventDetails = () => {
     const fetchClubDetails = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5911/api/v1/clubs/${clubId}` // Fetch club details using the club ID
+          `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${clubId}` // Fetch club details using the club ID
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
