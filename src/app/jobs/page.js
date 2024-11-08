@@ -73,7 +73,7 @@ export default function JobOpportunities() {
     <>
       <div className="sticky top-0 w-full h-full pt-12 py-4 bg-black text-white">
         <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
-          <h1 className="text-3xl font-bold leading-9 tracking-tight py-6 pt-6 text-center text-white sm:text-4xl sm:leading-10 main-content pt-16">
+          <h1 className="text-3xl font-bold leading-9 tracking-tight py-6 pt-6 text-center text-white sm:text-4xl sm:leading-10 main-content">
             All Jobs
           </h1>
           <div className="text-white rounded bg-[#1f2c41] w-full">

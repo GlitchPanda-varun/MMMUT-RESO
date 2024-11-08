@@ -8,6 +8,10 @@ import ReactMarkdown from "react-markdown";
 import gfm from "remark-gfm";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { solarizedlight } from "react-syntax-highlighter/dist/esm/styles/prism";
+import { InstagramLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
+import { IoLogoFacebook } from "react-icons/io5";
+import { LinkedinIcon } from "lucide-react";
+import Footer from "@/components/web/Footer";
 
 const ClubDetails = () => {
   const [id, setId] = useState(null);
@@ -69,6 +73,12 @@ const ClubDetails = () => {
     );
   }
 
+  const socialLinks = {
+    facebook: "club.clubFacebook",
+    instagram: "club.clubInstagram",
+    linkedin: "club.clubLinkedin",
+  };
+
   return (
     <>
       <Head>
@@ -79,15 +89,15 @@ const ClubDetails = () => {
       <Cnavbar image={club.clubLogoUrl} clubId={id} />
 
       <div className="container mx-auto mt-8 px-4">
-        <div className="flex flex-col items-center bg-gray-900 text-gray-200 p-8 rounded-lg shadow-lg">
+        <div className="text-white flex flex-col items-center">
           <img
             src={club.clubLogoUrl || "/default-logo.png"}
             alt={`${club.clubName} Logo`}
-            className="w-32 h-32 object-cover rounded-full shadow-lg"
+            className="w-40 h-40 object-cover rounded-full shadow-lg"
           />
-          <h1 className="text-4xl font-bold mt-4">{club.clubName}</h1>
+          <h1 className="text-5xl font-bold mt-4">{club.clubName}</h1>
 
-          <div className="markdown-body text-base text-gray-300 mt-4 max-w-3xl leading-relaxed">
+          <div className="markdown-body text-lg text-gray-400 mt-4 max-w-2xl ">
             <ReactMarkdown
               remarkPlugins={[gfm]}
               components={{
@@ -114,7 +124,7 @@ const ClubDetails = () => {
             </ReactMarkdown>
           </div>
 
-          <div className="mt-6 text-lg text-gray-300">
+          <div className="mt-6 text-lg">
             <p>
               <strong>Club Head: </strong>
               {club.clubHead}
@@ -143,12 +153,13 @@ const ClubDetails = () => {
             </p>
           </div>
 
-          <div className="mt-6 text-sm text-gray-500">
+          {/* <div className="mt-6 text-sm text-gray-500">
             <p>Created on: {formatDateToIndian(club.createdAt)}</p>
             <p>Last updated: {formatDateToIndian(club.updatedAt)}</p>
-          </div>
+          </div> */}
         </div>
       </div>
+      <Footer />
     </>
   );
 };
