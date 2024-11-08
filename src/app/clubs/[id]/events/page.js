@@ -17,7 +17,7 @@ const EventDetails = () => {
     const fetchClubDetails = async () => {
       try {
         const response = await fetch(
-          `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${clubId}` // Fetch club details using the club ID
+          `https://server-mmmut-xyz.onrender.com/api/v1/clubs/${clubId}`
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -75,9 +75,8 @@ const EventDetails = () => {
             <>
               <h1 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
                 <span className="text-blue-600 dark:text-blue-500 m-3 py-3 mt-3">
-                  {club.clubName}{" "}
+                  Upcoming Events{" "}
                 </span>
-                Upcoming Events
               </h1>
 
               {upcomingEvents.length === 0 ? (
@@ -161,10 +160,7 @@ const EventDetails = () => {
               {/* Past Events Section */}
               <h1 className="mt-8 mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
                 <span className="text-red-600 dark:text-red-500 m-3 py-3 mt-3">
-                  Past Events of{" "}
-                  <span className="text-blue-600 dark:text-blue-500 m-3 py-3 mt-3">
-                    {club.clubName}{" "}
-                  </span>
+                  Past Events{" "}
                 </span>
               </h1>
 
