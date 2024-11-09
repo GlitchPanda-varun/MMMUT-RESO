@@ -38,11 +38,7 @@ const MeetOurClubs = () => {
 
   const handleCardClick = (club) => {
     // Define routes based on clubName or any other identifier
-    const clubRoutes = {
-      "Coders & Developers Club": "/clubs/cdc",
-      "Computer Engineering Society": "/clubs/ces",
-      // Add more club routes here
-    };
+    const clubRoutes = {};
 
     const route = clubRoutes[club.clubName] || `/clubs/${club._id}`;
     router.push(route);
