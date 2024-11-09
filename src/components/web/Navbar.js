@@ -296,6 +296,14 @@ const Navbar = () => {
           />
           <span className="text-xs">Jobs</span>
         </Link>
+        <Link href="/teams" className="flex flex-col items-center">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376"
+            alt="Teams Icon"
+            className="w-6 h-6"
+          />
+          <span className="text-xs">Teams</span>
+        </Link>
       </div>
       <ToastContainer />
     </>
