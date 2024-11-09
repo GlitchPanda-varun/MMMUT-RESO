@@ -8,9 +8,7 @@ import { RingLoader } from "react-spinners";
 import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
-// Import missing icons
-import { LinkedinIcon, InstagramLogoIcon } from "your-icon-library"; // Replace "your-icon-library" with the actual icon library
+import { LinkedInLogoIcon, InstagramLogoIcon } from "@radix-ui/react-icons";
 import { IoLogoFacebook } from "react-icons/io5"; // Adjust if using a different prefix
 
 const Profile = () => {
