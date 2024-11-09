@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
 import Footer from "@/components/web/Footer";
 import Lottie from "@/components/web/clubscomponents/LottiePlayer";
-import { Edit2 } from "lucide-react";
+import { Edit2, LinkedinIcon } from "lucide-react";
 import TNavbar from "@/components/web/teamcomponent/TNavbar";
+import { InstagramLogoIcon } from "@radix-ui/react-icons";
+import { IoLogoFacebook } from "react-icons/io5";
 
 const Teams = () => {
   const router = useRouter();

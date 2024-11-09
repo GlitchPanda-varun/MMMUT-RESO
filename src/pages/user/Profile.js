@@ -3,11 +3,15 @@ import Navbar from "@/components/web/Navbar";
 import "../../app/globals.css";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"; // Ensure this import path is correct
 import { RingLoader } from "react-spinners";
 import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
+// Import missing icons
+import { LinkedinIcon, InstagramLogoIcon } from "your-icon-library"; // Replace "your-icon-library" with the actual icon library
+import { IoLogoFacebook } from "react-icons/io5"; // Adjust if using a different prefix
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -27,9 +31,7 @@ const Profile = () => {
   }, []);
 
   if (!user) {
-    return (
-      <RingLoader className="flex justify-center w-{40} h-{40}"></RingLoader>
-    );
+    return <RingLoader className="flex justify-center w-{40} h-{40}" />;
   }
 
   return (
@@ -38,7 +40,7 @@ const Profile = () => {
         <title>Your Profile</title>
         <meta name="description" content="User Profile Page" />
       </Helmet>
-      <Navbar></Navbar>
+      <Navbar />
       <div className="w-full max-w-3xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center space-y-6">
           <div className="flex flex-col items-center space-y-4 ">
@@ -46,7 +48,7 @@ const Profile = () => {
               MADAN MOHAN MALVIYA UNIVERSITY OF TECHNOLOGY
             </p>
             <Avatar className="mt-4 w-24 h-24 rounded-full border-[1px]">
-              <AvatarImage />
+              <AvatarImage src={user.avatar} alt={user.name} />
               <AvatarFallback>
                 <img src={user.avatar} alt={user.name} />
               </AvatarFallback>
@@ -62,28 +64,21 @@ const Profile = () => {
 
               {/* Badge Section */}
               <div className="flex space-x-4 justify-center mt-4">
-                {/* Team Badge */}
                 {user.team && (
                   <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
                     Team Member
                   </span>
                 )}
-
-                {/* Position Badge */}
                 {user.teamPosition === 1 && (
                   <span className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
                     Team Leader
                   </span>
                 )}
-
-                {/* Reso Society Admin Badge */}
                 {user.isResoSocietyAdmin === "true" && (
                   <span className="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
                     Reso Society Admin
                   </span>
                 )}
-
-                {/* Reso Super Admin Badge */}
                 {user.isResoSuperAdmin === "true" && (
                   <span className="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
                     Reso Super Admin
