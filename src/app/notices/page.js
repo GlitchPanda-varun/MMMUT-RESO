@@ -87,23 +87,24 @@ const Notices = () => {
 
   return (
     <>
-      <div className="flex flex-col min-h-screen py-6 bg-gradient-to-b from-black to-[#3434a8] text-white p-4 pt-12">
-        <h1 className="text-4xl font-bold text-center mb-8 animate-fadeIn">
+      <div className="flex flex-col min-h-screen py-6  text-white p-4 pt-12">
+        <h1 className="text-4xl font-bold text-center mb-8 mt-2 animate-fadeIn">
           Notices
         </h1>
 
         <div className="flex flex-col lg:flex-row flex-1 gap-4">
           {/* Left Side: Notice List */}
-          <div className="flex-1 border border-gray-800 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden shadow-xl">
-            <div className="p-4 flex-1 overflow-auto transition-opacity duration-300 ease-in-out">
+          <div className="flex-1 border border-gray-800 rounded-lg bg-clip-padding backdrop-filter backdrop-blur-sm bg-opacity-10 flex flex-col max-h-[88vh] overflow-hidden shadow-xl">
+            <div className="p-4 flex-1 overflow-auto transition-opacity duration-300 ease-in-out ">
               {currentNotices.length > 0 ? (
                 currentNotices.map((notice) => (
                   <div
                     key={notice._id}
-                    className="bg-gray-800 border border-gray-700 shadow-lg rounded-lg p-6 mb-6 cursor-pointer hover:bg-gray-700 transition-all duration-200 ease-in-out transform hover:scale-105"
+                    className=" border-gray-700 shadow-lg p-6 mb-6 cursor-pointer bg-transparent border-[1px] text-white rounded-2xl transition duration-300 ease-in-out transform hover:scale-y-105 hover:bg-[#121f35]"
                     style={{ minHeight: "150px", maxHeight: "180px" }}
                     onClick={() => setCurrentNotice(notice)}
                   >
+                    <div class="absolute right-0 top-1 h-20 w-20 rounded-2xl bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--primary))] opacity-60 blur-3xl"></div>
                     <h2 className="text-lg font-bold mb-2 text-white">
                       {notice.title}
                     </h2>
@@ -122,15 +123,24 @@ const Notices = () => {
             </div>
 
             {/* Pagination Controls */}
+
             <div className="flex justify-center mt-4">
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
                 className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
               >
-                Previous
+                {/* Arrow Left Icon */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 320 512"
+                  className="w-4 h-4"
+                  fill="white"
+                >
+                  <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z" />
+                </svg>
               </button>
-              <span className="text-white transition-all duration-200 ease-in-out">
+              <span className="text-white transition-all duration-200 ease-in-out items-center flex justify-center">
                 Page {currentPage} of {totalPages}
               </span>
               <button
@@ -138,7 +148,15 @@ const Notices = () => {
                 disabled={currentPage === totalPages}
                 className="mx-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-700 transition-all duration-200 ease-in-out disabled:opacity-50"
               >
-                Next
+                {/* Arrow Right Icon */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 320 512"
+                  className="w-4 h-4"
+                  fill="white"
+                >
+                  <path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z" />
+                </svg>
               </button>
             </div>
           </div>
