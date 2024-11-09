@@ -9,6 +9,8 @@ import TNavbar from "@/components/web/teamcomponent/TNavbar";
 import { InstagramLogoIcon } from "@radix-ui/react-icons";
 import { IoLogoFacebook } from "react-icons/io5";
 
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+
 const Teams = () => {
   const router = useRouter();
   const [data, setTeams] = useState([]);
