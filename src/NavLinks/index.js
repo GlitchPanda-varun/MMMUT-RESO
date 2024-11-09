@@ -2,12 +2,14 @@ export const sideBarLinks = [
   {
     label: "Jobs",
     route: "/jobs",
-    imgURL: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376",
+    imgURL:
+      "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376",
   },
   {
     label: "Notices",
     route: "/notices",
-    imgURL: "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fnotices.svg?alt=media&token=838236c8-fac9-4f50-afbf-d83c570cf19f",
+    imgURL:
+      "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fnotices.svg?alt=media&token=838236c8-fac9-4f50-afbf-d83c570cf19f",
   },
 
   {
@@ -21,5 +23,10 @@ export const sideBarLinks = [
     route: "/clubs",
     imgURL:
       "https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Finterview-prep.png?alt=media&token=1f2bc5dc-5ecc-4da6-a603-62a999cd176a",
+  },
+  {
+    label: "Team",
+    route: "/teams",
+    imgURL: "",
   },
 ];

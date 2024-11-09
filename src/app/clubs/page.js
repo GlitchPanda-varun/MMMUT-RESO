@@ -132,9 +132,10 @@ const MeetOurClubs = () => {
                   className="flex flex-col items-center cursor-pointer mb-4 bg-transparent p-6 rounded-lg border-[1px] border-[hsl(var(--secondary))] shadow-lg hover:bg-[hsl(var(--secondary))] transition-transform transform hover:scale-105"
                   onClick={() => handleCardClick(club)}
                 >
+                  <div class="absolute right-0 top-0 h-20 w-20 rounded-2xl bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--primary))] opacity-60   blur-3xl"></div>
                   {isClubAdmin && (
                     <div
-                      className="absolute top-3 right-3 rounded-full bg-[] p-2 scale-105 cursor-pointer border-[1px] border-[hsl(var(--secondary))] hover:border-[hsl(var(--primary))] transition duration-300 ease-in-out transform hover:scale-105 hover:bg-[hsl(var(--primary))] "
+                      className="absolute top-3 right-3 rounded-full bg-[] p-2 scale-105 cursor-pointer border-[1px] border-[hsl(var(--secondary))] hover:border-[hsl(var(--primary))] transition duration-300 ease-in-out transform hover:scale-105  "
                       title="Edit Club"
                     >
                       <div class="absolute right-0 top-0 h-24 w-24 rounded-2xl bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--primary))] opacity-60   blur-3xl"></div>
@@ -148,7 +149,7 @@ const MeetOurClubs = () => {
                       </svg>
                     </div>
                   )}
-                  <div className="relative w-64 h-64 rounded-full bg-gradient-to-r from-white-400 to-white-500 flex items-center justify-center overflow-hidden shadow-lg scaling">
+                  <div className="relative w-64 h-64 rounded-full bg-gradient-to-r from-white-400 to-white-500 flex items-center justify-center overflow-hidden shadow-lg scaling hover:bg-[#121f35] hover:text-white hover:shadow-2xl hover:border-[#121f35]">
                     {club.clubLogoUrl ? (
                       <img
                         src={club.clubLogoUrl}
