@@ -87,7 +87,7 @@ const Login = () => {
           <CardContent>
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="Rollno">University Roll No</Label>
+                <Label htmlFor="Rollno">University Roll No {"*"}</Label>
                 <Input
                   id="urollno"
                   type="integer"
@@ -120,13 +120,18 @@ const Login = () => {
                 Login
               </Button>
             </form>
-            <p className="flex py-2 justify-center">
-              Register{" "}
+            <p className="flex py-2 justify-between items-center text-sm">
               <a
-                className="px-2 text-blue-400"
+                className="text-blue-500 hover:underline"
                 href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
               >
-                Here
+                Contact Us
+              </a>
+              <a
+                className="text-blue-500 hover:underline"
+                href="https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ"
+              >
+                Forgot Password?
               </a>
             </p>
           </CardContent>

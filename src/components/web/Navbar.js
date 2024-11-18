@@ -36,6 +36,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const loggedInStatus = localStorage.getItem("isLoggedIn") === "true";
+    const adminStatus = localStorage.getItem("isClubAdmin") === "true";
     const user = localStorage.getItem("user");
     setIsLoggedIn(loggedInStatus);
     if (loggedInStatus && user) {
@@ -165,6 +166,7 @@ const Navbar = () => {
                       <p className="block px-4 py-2">Profile</p>
                     </Link>
                   </DropdownMenuItem>
+
                   <DropdownMenuItem>
                     <Button onClick={handleLogout}>
                       <p className="block px-4 py-6">Logout</p>

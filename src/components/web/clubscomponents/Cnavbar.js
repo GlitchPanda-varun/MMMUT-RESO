@@ -90,9 +90,14 @@ const Cnavbar = () => {
 
             {/* Add Event Link (Visible for Club Admins) */}
             {isClubAdmin && (
-              <li className="md:px-4 md:py-2 hover:text-indigo-400">
-                <Link href="/clubs/admin">Add Event</Link>
-              </li>
+              <>
+                <li className="md:px-4 md:py-2 hover:text-indigo-400">
+                  <Link href="/clubs/admin">Add Event</Link>
+                </li>
+                <li className="md:px-4 md:py-2 hover:text-indigo-400">
+                  <Link href="/clubs/cadmin">Club Dashboard</Link>
+                </li>
+              </>
             )}
           </ul>
         </div>
