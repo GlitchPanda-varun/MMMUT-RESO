@@ -123,13 +123,13 @@ const Login = () => {
             <p className="flex py-2 justify-between items-center text-sm">
               <a
                 className="text-blue-500 hover:underline"
-                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                href="https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ"
               >
                 Contact Us
               </a>
               <a
                 className="text-blue-500 hover:underline"
-                href="https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ"
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
               >
                 Forgot Password?
               </a>
