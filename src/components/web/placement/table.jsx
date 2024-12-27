@@ -63,9 +63,9 @@ const PlacementTable = ({ data }) => {
   ];
 
   return (
-    <table className="min-w-full border-collapse border border-gray-300">
+    <table className="min-w-full border-collapse border border-gray-300 ">
       <thead>
-        <tr className="bg-gray-100">
+        <tr className="bg-gray-100 text-black font-bold">
           <th className="border border-gray-300 px-4 py-2">Branch</th>
           <th className="border border-gray-300 px-4 py-2">Boys Placed</th>
           <th className="border border-gray-300 px-4 py-2">Girls Placed</th>

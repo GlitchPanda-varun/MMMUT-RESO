@@ -131,7 +131,7 @@ const PlacementChart = ({ data }) => {
         <select
           value={chartType}
           onChange={handleChartTypeChange}
-          className="p-2 border border-gray-300 rounded-md"
+          className="p-2 border border-gray-300 rounded-md text-black font-bold"
         >
           <option value="overall">Overall Data</option>
           <option value="detailed">Detailed Data</option>
