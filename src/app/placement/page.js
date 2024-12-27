@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import PlacementBarChart from "../../components/web/placement/chart";
-import PlacementTable from "../..//components/web/placement/table";
-import CompanyCard from "../..//components/web/placement/cardcomponent";
+import PlacementBarChart from "@/components/web/placement/chart";
+import PlacementTable from "@/components/web/placement/table";
+import CompanyCard from "@/components/web/placement/cardcomponent";
 
 // Import dummy data
 const dummyData = {
