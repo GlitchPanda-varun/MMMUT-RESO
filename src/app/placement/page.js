@@ -384,48 +384,62 @@ const PlacementPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <main className="min-h-screen bg-gray-900" role="main">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header Section */}
-        <div className="text-center mb-10">
+        <header className="text-center mb-10">
           <h1 className="text-4xl font-bold text-white mb-2">
-            Placement Dashboard
+            MMMUT Placement Dashboard
           </h1>
           <p className="text-lg text-gray-400">
-            MMMUT Placement Statistics {selectedSession}
+            Madan Mohan Malaviya University of Technology Placement Statistics{" "}
+            {selectedSession}
           </p>
-        </div>
+        </header>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <section
+          aria-label="Placement Statistics"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
+        >
           {stats.map((stat, index) => (
-            <div
+            <article
               key={index}
               className={`${stat.color} rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-black/20 border ${stat.borderColor} backdrop-blur-sm`}
             >
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-gray-300 font-medium">{stat.label}</h3>
-                <span className="text-2xl">{stat.icon}</span>
+                <span className="text-2xl" role="img" aria-label={stat.label}>
+                  {stat.icon}
+                </span>
               </div>
               <p className={`text-3xl font-bold ${stat.textColor}`}>
                 {stat.value}
               </p>
-            </div>
+            </article>
           ))}
-        </div>
+        </section>
 
         {/* Filters Section */}
-        <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 mb-8 border border-gray-700">
+        <section
+          aria-label="Data Filters"
+          className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 mb-8 border border-gray-700"
+        >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Filter components */}
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-300">
+              <label
+                htmlFor="session"
+                className="text-sm font-medium text-gray-300"
+              >
                 Academic Session
               </label>
               <select
+                id="session"
                 value={selectedSession}
                 onChange={(e) => setSelectedSession(e.target.value)}
                 className="w-full rounded-lg bg-gray-700 border-gray-600 text-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                aria-label="Select academic session"
               >
                 {sessions.map((session) => (
                   <option key={session} value={session}>
@@ -466,41 +480,57 @@ const PlacementPage = () => {
               </select>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Analytics Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700">
+        <section
+          aria-label="Placement Analytics"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8"
+        >
+          <article className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700">
             <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-              <span className="mr-2">📊</span>
+              <span className="mr-2" role="img" aria-label="Statistics">
+                📊
+              </span>
               Branch-wise Analysis
             </h2>
             <PlacementTable data={placementData} />
-          </div>
+          </article>
 
-          <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700">
+          <article className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700">
             <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-              <span className="mr-2">📈</span>
+              <span className="mr-2" role="img" aria-label="Graph">
+                📈
+              </span>
               Placement Distribution
             </h2>
             <PlacementBarChart data={placementData} />
-          </div>
-        </div>
+          </article>
+        </section>
 
         {/* Companies Section */}
-        <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700">
+        <section
+          aria-label="Recruiting Companies"
+          className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-xl shadow-black/20 p-6 border border-gray-700"
+        >
           <h2 className="text-xl font-semibold text-white mb-6 flex items-center">
-            <span className="mr-2">🏢</span>
+            <span className="mr-2" role="img" aria-label="Building">
+              🏢
+            </span>
             Recruiting Companies
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {sortedCompanyData.map((company, index) => (
-              <CompanyCard key={index} company={company} />
+              <CompanyCard
+                key={index}
+                company={company}
+                aria-label={`${company.company_name} placement details`}
+              />
             ))}
           </div>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
 
