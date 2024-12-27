@@ -3,6 +3,8 @@ import React, { useState, Suspense } from "react";
 import { Tab } from "@headlessui/react";
 import { ErrorBoundary } from "react-error-boundary";
 import { motion } from "framer-motion";
+import Head from "next/head";
+import { metadata } from "./metadata";
 
 const LoadingSpinner = () => (
   <div className="flex items-center justify-center min-h-[400px]">
@@ -163,11 +165,11 @@ const AdmissionPage = () => {
         title: "MMMUT Counselling Steps",
         content: (
           <div className="space-y-4">
-            <div className="bg-blue-50 dark:bg-gray-800 p-4 rounded-lg">
-              <h3 className="font-semibold text-lg mb-4">
+            <div className="bg-blue-100 dark:bg-gray-700 p-6 rounded-lg shadow-md">
+              <h3 className="font-semibold text-xl mb-4 text-blue-800 dark:text-blue-200">
                 Counselling Process Steps:
               </h3>
-              <ol className="list-decimal pl-5 space-y-3">
+              <ol className="list-decimal pl-5 space-y-2 text-gray-800 dark:text-gray-300">
                 <li>Registration and Fee Payment</li>
                 <li>Document Verification</li>
                 <li>Choice Filling and Locking</li>
@@ -176,9 +178,11 @@ const AdmissionPage = () => {
                 <li>Reporting at Institute</li>
               </ol>
             </div>
-            <div className="mt-4">
-              <h4 className="font-semibold mb-2">Required Documents:</h4>
-              <ul className="list-disc pl-5 space-y-2">
+            <div className="mt-6">
+              <h4 className="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">
+                Required Documents:
+              </h4>
+              <ul className="list-disc pl-5 space-y-1 text-gray-800 dark:text-gray-300">
                 <li>JEE Main Score Card</li>
                 <li>Class 10th and 12th Mark sheets</li>
                 <li>Category Certificate (if applicable)</li>
@@ -199,199 +203,280 @@ const AdmissionPage = () => {
   const fadeIn = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -20 },
+    transition: { duration: 0.6, ease: "easeOut" },
+  };
+
+  const staggerContainer = {
+    animate: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const cardHover = {
+    rest: { scale: 1 },
+    hover: {
+      scale: 1.02,
+      transition: {
+        duration: 0.2,
+        ease: "easeInOut",
+      },
+    },
   };
 
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-        <motion.div
-          initial="initial"
-          animate="animate"
-          variants={fadeIn}
-          className="bg-blue-600 dark:bg-blue-900"
-        >
-          <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="text-4xl font-extrabold text-white sm:text-5xl md:text-6xl tracking-tight">
-                MMMUT Admission 2024
-              </h1>
-              <p className="mt-3 max-w-md mx-auto text-base text-blue-100 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-                Complete guide for admission to Madan Mohan Malaviya University
-                of Technology, Gorakhpur
-              </p>
-            </div>
-          </div>
-        </motion.div>
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
 
-        <Suspense fallback={<LoadingSpinner />}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div className="bg-white dark:bg-gray-800 shadow-xl rounded-2xl overflow-hidden">
-              <Tab.Group>
-                <div className="border-b border-gray-200 dark:border-gray-700">
-                  <Tab.List
-                    className="flex flex-wrap md:flex-nowrap space-x-2 md:space-x-8 p-4"
-                    role="tablist"
-                  >
-                    {Object.keys(categories).map((category) => (
-                      <Tab
-                        key={category}
-                        className={({ selected }) =>
-                          classNames(
-                            "py-2.5 px-4 text-sm font-medium leading-5 rounded-lg transition-all duration-200",
-                            "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500",
-                            "disabled:opacity-50 disabled:cursor-not-allowed",
-                            selected
-                              ? "bg-blue-600 text-white shadow-md"
-                              : "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-                          )
-                        }
-                        aria-label={`${category} tab`}
-                      >
-                        {category}
-                      </Tab>
-                    ))}
-                  </Tab.List>
-                </div>
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={metadata.openGraph.title} />
+        <meta
+          property="og:description"
+          content={metadata.openGraph.description}
+        />
+        <meta property="og:image" content={metadata.openGraph.images[0].url} />
 
-                <Tab.Panels className="p-6">
-                  {Object.values(categories).map((posts, idx) => (
-                    <Tab.Panel
-                      key={idx}
-                      className={classNames(
-                        "rounded-xl transition-all transform duration-500 ease-in-out focus:outline-none",
-                        "ring-white ring-opacity-60 ring-offset-2 focus:ring-2"
-                      )}
-                      role="tabpanel"
-                    >
-                      {posts.map((post) => (
-                        <motion.div
-                          key={post.title}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.5 }}
-                          className="space-y-6"
-                        >
-                          <div className="border-l-4 border-blue-500 pl-4">
-                            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                              {post.title}
-                            </h2>
-                          </div>
-                          <div className="prose prose-blue max-w-none dark:prose-invert">
-                            {post.content}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </Tab.Panel>
-                  ))}
-                </Tab.Panels>
-              </Tab.Group>
-            </div>
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metadata.openGraph.title} />
+        <meta
+          name="twitter:description"
+          content={metadata.openGraph.description}
+        />
+        <meta name="twitter:image" content={metadata.openGraph.images[0].url} />
+      </Head>
 
-            {/* Quick Info Cards with improved accessibility */}
+      <main role="main" aria-label="MMMUT Admission Information">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+          {/* Hero Section with semantic HTML */}
+          <header
+            role="banner"
+            className="bg-gradient-to-r from-blue-600 to-blue-800 dark:from-blue-900 dark:to-blue-950"
+          >
             <motion.div
-              variants={fadeIn}
-              className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
             >
-              <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-lg">
-                <div className="p-6">
-                  <div className="flex items-center">
-                    <div className="flex-shrink-0">
-                      <svg
-                        className="h-6 w-6 text-blue-500"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                        />
-                      </svg>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                        Important Dates
-                      </h3>
-                      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        Application Start: June 2024
-                        <br />
-                        Last Date: July 2024
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-lg">
-                <div className="p-6">
-                  <div className="flex items-center">
-                    <div className="flex-shrink-0">
-                      <svg
-                        className="h-6 w-6 text-blue-500"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                        />
-                      </svg>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                        Contact Info
-                      </h3>
-                      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        Admission Office: +91-XXXXXXXXXX
-                        <br />
-                        Email: admissions@mmmut.ac.in
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-lg">
-                <div className="p-6">
-                  <div className="flex items-center">
-                    <div className="flex-shrink-0">
-                      <svg
-                        className="h-6 w-6 text-blue-500"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                    </div>
-                    <div className="ml-4">
-                      <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-                        Help Desk
-                      </h3>
-                      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        Available Mon-Fri
-                        <br />
-                        10:00 AM - 5:00 PM
-                      </p>
-                    </div>
-                  </div>
+              <div className="max-w-7xl mx-auto py-20 px-4 sm:px-6 lg:px-8">
+                <div className="text-center space-y-6">
+                  <h1 className="text-5xl font-extrabold text-white sm:text-6xl md:text-7xl tracking-tight">
+                    MMMUT Admission 2024
+                  </h1>
+                  <p className="mt-3 max-w-md mx-auto text-lg text-blue-100 sm:text-xl md:mt-5 md:text-2xl md:max-w-3xl">
+                    Complete guide for admission to Madan Mohan Malaviya
+                    University of Technology, Gorakhpur
+                  </p>
                 </div>
               </div>
             </motion.div>
-          </div>
-        </Suspense>
-      </div>
+          </header>
+
+          <Suspense fallback={<LoadingSpinner />}>
+            <section
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+              aria-label="Admission Information"
+            >
+              <motion.div
+                variants={fadeIn}
+                initial="initial"
+                animate="animate"
+                className="bg-white dark:bg-gray-800 shadow-2xl rounded-2xl overflow-hidden backdrop-blur-lg bg-opacity-90 dark:bg-opacity-90"
+              >
+                <Tab.Group>
+                  <div className="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <Tab.List
+                      className="flex flex-wrap md:flex-nowrap gap-2 p-4 max-w-5xl mx-auto"
+                      role="tablist"
+                    >
+                      {Object.keys(categories).map((category) => (
+                        <Tab
+                          key={category}
+                          className={({ selected }) =>
+                            classNames(
+                              "w-full md:w-auto px-6 py-3 text-sm font-medium rounded-lg transition-all duration-200",
+                              "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500",
+                              "transform hover:scale-105 active:scale-95",
+                              selected
+                                ? "bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg"
+                                : "bg-white dark:bg-gray-800 text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700"
+                            )
+                          }
+                          aria-label={`${category} tab`}
+                        >
+                          {category}
+                        </Tab>
+                      ))}
+                    </Tab.List>
+                  </div>
+
+                  <Tab.Panels className="p-6">
+                    {Object.values(categories).map((posts, idx) => (
+                      <Tab.Panel
+                        key={idx}
+                        className={classNames(
+                          "rounded-xl focus:outline-none",
+                          "ring-white/60 ring-offset-2 ring-offset-blue-400"
+                        )}
+                        role="tabpanel"
+                      >
+                        <motion.div
+                          variants={staggerContainer}
+                          initial="initial"
+                          animate="animate"
+                          className="space-y-8"
+                        >
+                          {posts.map((post) => (
+                            <motion.div
+                              key={post.title}
+                              variants={fadeIn}
+                              className="space-y-6 hover:shadow-lg rounded-xl transition-shadow duration-300 p-4"
+                            >
+                              <div className="border-l-4 border-blue-500 pl-4">
+                                <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 dark:from-blue-400 dark:to-blue-600 bg-clip-text text-transparent">
+                                  {post.title}
+                                </h2>
+                              </div>
+                              <div className="prose prose-blue max-w-none dark:prose-invert">
+                                {post.content}
+                              </div>
+                            </motion.div>
+                          ))}
+                        </motion.div>
+                      </Tab.Panel>
+                    ))}
+                  </Tab.Panels>
+                </Tab.Group>
+              </motion.div>
+            </section>
+
+            {/* Quick Info Cards with semantic HTML */}
+            <section
+              aria-label="Important Information"
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
+            >
+              <motion.div
+                variants={staggerContainer}
+                initial="initial"
+                animate="animate"
+                className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {[
+                  {
+                    title: "Important Dates",
+                    icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
+                    content: (
+                      <>
+                        Application Start: June 2024
+                        <br />
+                        Last Date: July 2024
+                      </>
+                    ),
+                  },
+                  {
+                    title: "Contact Info",
+                    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+                    content: (
+                      <>
+                        Admission Office: +91-XXXXXXXXXX
+                        <br />
+                        Email: admissions@mmmut.ac.in
+                      </>
+                    ),
+                  },
+                  {
+                    title: "Help Desk",
+                    icon: "M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+                    content: (
+                      <>
+                        Available Mon-Fri
+                        <br />
+                        10:00 AM - 5:00 PM
+                      </>
+                    ),
+                  },
+                ].map((card, index) => (
+                  <motion.div
+                    key={index}
+                    variants={cardHover}
+                    initial="rest"
+                    whileHover="hover"
+                    className="bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-xl backdrop-blur-lg bg-opacity-90 dark:bg-opacity-90 border border-gray-200 dark:border-gray-700"
+                  >
+                    <div className="p-6">
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0">
+                          <div className="p-3 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
+                            <svg
+                              className="h-6 w-6 text-blue-600 dark:text-blue-400"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d={card.icon}
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                        <div className="ml-4">
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                            {card.title}
+                          </h3>
+                          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                            {card.content}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </section>
+          </Suspense>
+        </div>
+      </main>
+
+      {/* Add Schema.org structured data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            name: "Madan Mohan Malaviya University of Technology",
+            alternateName: "MMMUT",
+            url: "https://www.mmmut.ac.in",
+            logo: "https://www.mmmut.ac.in/images/logo.png", // Update with actual logo URL
+            sameAs: [
+              "https://www.facebook.com/mmmut.ac.in", // Add actual social media URLs
+              "https://twitter.com/mmmut_gorakhpur",
+            ],
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Gorakhpur-Deoria Road",
+              addressLocality: "Gorakhpur",
+              addressRegion: "Uttar Pradesh",
+              postalCode: "273010",
+              addressCountry: "IN",
+            },
+            offers: {
+              "@type": "Offer",
+              category: "Admission",
+              availability: "https://schema.org/InStock",
+              description: "B.Tech Admission 2024 through JEE Main and UPCET",
+            },
+          }),
+        }}
+      />
     </ErrorBoundary>
   );
 };

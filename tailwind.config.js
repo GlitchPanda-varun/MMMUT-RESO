@@ -82,6 +82,7 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         // Add floating animation
         float: "float 3s ease-in-out infinite",
+        spin: "spin 1s linear infinite",
       },
     },
   },
