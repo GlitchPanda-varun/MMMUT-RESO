@@ -1,6 +1,6 @@
 "use client"; // Include if you're using this component in a Next.js Client Component
 import React from "react";
-import SamagraDownload from "@/components/web/DownloadButton";
+import SamagraDownload from "../../components/web/DownloadButton";
 
 const DownloadSection = () => {
   return (

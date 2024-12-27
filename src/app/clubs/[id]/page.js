@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import ClubLayout from "@/components/web/clubscomponents/clubsLayout";
-import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
+import Cnavbar from "../../../components/web/clubscomponents/Cnavbar";
 import ReactMarkdown from "react-markdown";
 import gfm from "remark-gfm"; // For GitHub Flavored Markdown
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -11,7 +11,7 @@ import { solarizedlight } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { InstagramLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons";
 import { IoLogoFacebook } from "react-icons/io5";
 import { LinkedinIcon } from "lucide-react";
-import Footer from "@/components/web/Footer";
+import Footer from "../../../components/web/Footer";
 
 const ClubDetails = () => {
   const [id, setId] = useState(null);

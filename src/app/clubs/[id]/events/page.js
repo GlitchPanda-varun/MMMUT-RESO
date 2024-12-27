@@ -1,5 +1,5 @@
 "use client";
-import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
+import Cnavbar from "../../../../components/web/clubscomponents/Cnavbar";
 import React, { useEffect, useState } from "react";
 
 const EventDetails = () => {

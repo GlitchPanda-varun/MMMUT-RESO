@@ -1,5 +1,5 @@
 "use client";
-import Footer from "@/components/web/Footer";
+import Footer from "../../components/web/Footer";
 import React, { useState } from "react";
 import { RingLoader } from "react-spinners";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";

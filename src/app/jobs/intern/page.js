@@ -1,7 +1,7 @@
 "use client";
 import { Tabs, Tab } from "@nextui-org/react";
 import { usePathname } from "next/navigation";
-import JobCard from "@/jobsComponent/JobCard";
+import JobCard from "../../../jobsComponent/JobCard";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 
@@ -65,7 +65,9 @@ export default function JobOpportunitiesSlug() {
           >
             <Tab
               as={Link}
-              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs" ? "bg-[#14202f]" : ""}`}
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${
+                pathname === "/jobs" ? "bg-[#14202f]" : ""
+              }`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
@@ -74,7 +76,9 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/intern" ? "bg-[#14202f]" : ""}`}
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${
+                pathname === "/jobs/intern" ? "bg-[#14202f]" : ""
+              }`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
@@ -83,7 +87,9 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/fulltime" ? "bg-[#14202f]" : ""}`}
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${
+                pathname === "/jobs/fulltime" ? "bg-[#14202f]" : ""
+              }`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
@@ -92,7 +98,9 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/hackathon" ? "bg-[#14202f]" : ""}`}
+              className={`bg-[#1f2c41] rounded transition duration-300 ease-in-out transform hover:scale-105 ${
+                pathname === "/jobs/hackathon" ? "bg-[#14202f]" : ""
+              }`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"

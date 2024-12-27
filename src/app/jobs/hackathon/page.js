@@ -1,7 +1,7 @@
 "use client";
 import { Tabs, Tab } from "@nextui-org/react";
 import { usePathname } from "next/navigation";
-import JobCard from "@/jobsComponent/JobCard";
+import JobCard from "../../../jobsComponent/JobCard";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 
@@ -68,7 +68,11 @@ export default function JobOpportunitiesSlug() {
           >
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs" ? "bg-[#0f1a25] text-white" : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"}`}
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
+                pathname === "/jobs"
+                  ? "bg-[#0f1a25] text-white"
+                  : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
+              }`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
@@ -77,7 +81,11 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/intern" ? "bg-[#0f1a25] text-white" : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"}`}
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
+                pathname === "/jobs/intern"
+                  ? "bg-[#0f1a25] text-white"
+                  : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
+              }`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
@@ -86,7 +94,11 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/fulltime" ? "bg-[#0f1a25] text-white" : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"}`}
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
+                pathname === "/jobs/fulltime"
+                  ? "bg-[#0f1a25] text-white"
+                  : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
+              }`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
@@ -95,7 +107,11 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/hackathon" ? "bg-[#0f1a25] text-white" : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"}`}
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
+                pathname === "/jobs/hackathon"
+                  ? "bg-[#0f1a25] text-white"
+                  : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
+              }`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"
