@@ -9,6 +9,7 @@ import {
   CategoryScale,
   LinearScale,
   BarElement,
+  Title,
 } from "chart.js";
 
 ChartJS.register(
@@ -17,14 +18,41 @@ ChartJS.register(
   Legend,
   CategoryScale,
   LinearScale,
-  BarElement
+  BarElement,
+  Title
 );
 
 const PlacementChart = ({ data }) => {
-  const [chartType, setChartType] = useState("overall"); // Default to 'overall' chart
+  const [chartType, setChartType] = useState("overall");
 
   const handleChartTypeChange = (event) => {
     setChartType(event.target.value);
+  };
+
+  // Common chart options
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        labels: {
+          color: "#9ca3af", // text-gray-400
+          font: {
+            size: 12,
+          },
+        },
+      },
+      tooltip: {
+        backgroundColor: "rgba(17, 24, 39, 0.8)", // bg-gray-900 with opacity
+        titleColor: "#fff",
+        bodyColor: "#fff",
+        padding: 12,
+        borderColor: "rgba(75, 85, 99, 0.3)", // border-gray-600
+        borderWidth: 1,
+        displayColors: true,
+        usePointStyle: true,
+      },
+    },
   };
 
   // Prepare data for Pie Chart (Overall Data)
@@ -44,27 +72,18 @@ const PlacementChart = ({ data }) => {
           data.report.total_mtech,
         ],
         backgroundColor: [
-          "#FF6384",
-          "#36A2EB",
-          "#FFCE56",
-          "#4BC0C0",
-          "#9966FF",
-          "#FF9F40",
-          "#FF6384",
-          "#36A2EB",
-          "#FFCE56",
+          "rgba(59, 130, 246, 0.8)", // blue-500
+          "rgba(16, 185, 129, 0.8)", // green-500
+          "rgba(245, 158, 11, 0.8)", // yellow-500
+          "rgba(239, 68, 68, 0.8)", // red-500
+          "rgba(139, 92, 246, 0.8)", // purple-500
+          "rgba(236, 72, 153, 0.8)", // pink-500
+          "rgba(14, 165, 233, 0.8)", // sky-500
+          "rgba(168, 85, 247, 0.8)", // purple-500
+          "rgba(234, 88, 12, 0.8)", // orange-500
         ],
-        hoverBackgroundColor: [
-          "#FF6384",
-          "#36A2EB",
-          "#FFCE56",
-          "#4BC0C0",
-          "#9966FF",
-          "#FF9F40",
-          "#FF6384",
-          "#36A2EB",
-          "#FFCE56",
-        ],
+        borderColor: "rgba(17, 24, 39, 0.1)", // border color
+        borderWidth: 2,
       },
     ],
   };
@@ -86,7 +105,9 @@ const PlacementChart = ({ data }) => {
           data.report.total_mca_boys,
           data.report.total_mtech_boys,
         ],
-        backgroundColor: "#36A2EB",
+        backgroundColor: "rgba(59, 130, 246, 0.8)", // blue-500
+        borderColor: "rgba(59, 130, 246, 1)",
+        borderWidth: 1,
       },
       {
         label: "Girls Placed",
@@ -101,120 +122,165 @@ const PlacementChart = ({ data }) => {
           data.report.total_mca_girls,
           data.report.total_mtech_girls,
         ],
-        backgroundColor: "#FF6384",
+        backgroundColor: "rgba(236, 72, 153, 0.8)", // pink-500
+        borderColor: "rgba(236, 72, 153, 1)",
+        borderWidth: 1,
       },
     ],
   };
 
   // Prepare data for Company-wise Placement Bar Chart
   const companyData = {
-    labels: data.company
-      ? data.company.map((company) => company.company_name)
-      : [],
+    labels: data.company?.map((company) => company.company_name) || [],
     datasets: [
       {
-        label: "Total Placed",
-        data: data.company
-          ? data.company.map((company) =>
-              company.salary ? parseFloat(company.salary) : 0
-            )
-          : [],
-        backgroundColor: "#4BC0C0",
+        label: "Package (LPA)",
+        data: data.company?.map((company) => parseFloat(company.salary)) || [],
+        backgroundColor: "rgba(16, 185, 129, 0.8)", // green-500
+        borderColor: "rgba(16, 185, 129, 1)",
+        borderWidth: 1,
       },
     ],
   };
 
+  // Chart specific options
+  const pieOptions = {
+    ...commonOptions,
+    plugins: {
+      ...commonOptions.plugins,
+      legend: {
+        ...commonOptions.plugins.legend,
+        position: "right",
+      },
+      title: {
+        display: true,
+        text: "Branch-wise Distribution",
+        color: "#fff",
+        font: {
+          size: 16,
+          weight: "bold",
+        },
+        padding: 20,
+      },
+    },
+  };
+
+  const barOptions = {
+    ...commonOptions,
+    plugins: {
+      ...commonOptions.plugins,
+      legend: {
+        ...commonOptions.plugins.legend,
+        position: "top",
+      },
+      title: {
+        display: true,
+        text: "Gender-wise Branch Distribution",
+        color: "#fff",
+        font: {
+          size: 16,
+          weight: "bold",
+        },
+        padding: 20,
+      },
+    },
+    scales: {
+      x: {
+        grid: {
+          color: "rgba(75, 85, 99, 0.2)", // gray-600 with opacity
+        },
+        ticks: {
+          color: "#9ca3af", // text-gray-400
+        },
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: "rgba(75, 85, 99, 0.2)", // gray-600 with opacity
+        },
+        ticks: {
+          color: "#9ca3af", // text-gray-400
+        },
+      },
+    },
+  };
+
+  const companyOptions = {
+    ...commonOptions,
+    plugins: {
+      ...commonOptions.plugins,
+      legend: {
+        ...commonOptions.plugins.legend,
+        position: "top",
+      },
+      title: {
+        display: true,
+        text: "Company-wise Packages (LPA)",
+        color: "#fff",
+        font: {
+          size: 16,
+          weight: "bold",
+        },
+        padding: 20,
+      },
+    },
+    scales: {
+      x: {
+        grid: {
+          color: "rgba(75, 85, 99, 0.2)",
+        },
+        ticks: {
+          color: "#9ca3af",
+          maxRotation: 45,
+          minRotation: 45,
+        },
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: "rgba(75, 85, 99, 0.2)",
+        },
+        ticks: {
+          color: "#9ca3af",
+          callback: (value) => `₹${value}L`,
+        },
+      },
+    },
+  };
+
   return (
-    <div className="w-full p-4 border border-gray-300 rounded-lg shadow-lg">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Placement Data</h2>
+    <div className="w-full bg-gray-800/50 backdrop-blur-sm rounded-xl shadow-xl border border-gray-700 p-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <h2 className="text-xl font-semibold text-white">
+          Placement Analytics
+        </h2>
         <select
           value={chartType}
           onChange={handleChartTypeChange}
-          className="p-2 border border-gray-300 rounded-md text-black font-bold"
+          className="px-4 py-2 bg-gray-700 text-gray-200 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
         >
-          <option value="overall">Overall Data</option>
-          <option value="detailed">Detailed Data</option>
-          <option value="company">Company-Placement</option>
+          <option value="overall">Overall Distribution</option>
+          <option value="detailed">Gender Distribution</option>
+          <option value="company">Company Packages</option>
         </select>
       </div>
-      {chartType === "overall" ? (
-        <div className="w-full h-96 flex justify-center items-center">
-          <Pie
-            data={pieData}
-            options={{
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: {
-                legend: {
-                  position: "right",
-                  align: "center",
-                },
-              },
-            }}
-          />
-        </div>
-      ) : chartType === "detailed" ? (
-        <div className="w-full overflow-x-auto">
-          {" "}
-          {/* Enable horizontal scrolling */}
-          <div className="h-64" style={{ minWidth: "800px" }}>
-            {" "}
-            {/* Set a minWidth for the chart */}
-            <Bar
-              data={barData}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                  legend: {
-                    position: "top",
-                  },
-                  title: {
-                    display: true,
-                    text: "Branch Wise Placement",
-                  },
-                },
-                scales: {
-                  y: {
-                    beginAtZero: true,
-                  },
-                },
-              }}
-            />
+
+      <div className="relative w-full">
+        {chartType === "overall" ? (
+          <div className="h-[400px] sm:h-[500px]">
+            <Pie data={pieData} options={pieOptions} />
           </div>
-        </div>
-      ) : (
-        <div className="w-full overflow-x-auto">
-          {" "}
-          {/* Enable horizontal scrolling */}
-          <div className="h-64" style={{ minWidth: "800px" }}>
-            {" "}
-            {/* Set a minWidth for the chart */}
-            <Bar
-              data={companyData}
-              options={{
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                  legend: {
-                    position: "top",
-                  },
-                  title: {
-                    display: true,
-                    text: "Company-wise Placement",
-                  },
-                },
-                scales: {
-                  y: {
-                    beginAtZero: true,
-                  },
-                },
-              }}
-            />
+        ) : (
+          <div className="relative w-full overflow-x-auto">
+            <div className="h-[400px] sm:h-[500px] min-w-[600px]">
+              <Bar
+                data={chartType === "detailed" ? barData : companyData}
+                options={chartType === "detailed" ? barOptions : companyOptions}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };
