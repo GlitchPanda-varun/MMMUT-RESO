@@ -108,196 +108,230 @@ export default function Pyqs() {
   };
 
   return (
-    <>
-      <div className="p-4 pt-12">
-        <h1 className="mb-4 flex justify-center text-4xl font-extrabold gap-2 leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-          <span className="underline underline-offset-3 decoration-8 decoration-grey-900 dark:decoration-blue-900">
-            PYQs
-          </span>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8 px-4 sm:px-6 lg:px-8 transition-all duration-300">
+      {/* Hero Section with enhanced styling */}
+      <div className="max-w-7xl mx-auto text-center mb-12 space-y-4">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-indigo-600 mb-4 animate-gradient">
+          Previous Year Questions
         </h1>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 p-4 bg-gradient-to-b from-gray-900 to-gray-800 rounded-lg">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{course || "Select your course"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("Btech")}
-              >
-                BTECH
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("MCA")}
-              >
-                MCA
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("BPharma")}
-              >
-                BPharma
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("BBA")}
-              >
-                BBA
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("MBA")}
-              >
-                MBA
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setCourse)("MTech")}
-              >
-                MTech
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+        <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl font-medium max-w-2xl mx-auto">
+          Access past exam papers to enhance your preparation journey
+        </p>
+      </div>
 
-          {course !== "BBA" &&
-            course !== "MBA" &&
-            course !== "MCA" &&
-            course !== "BPharma" && (
+      {/* Filters Card with glass morphism effect */}
+      <div className="max-w-6xl mx-auto mb-12">
+        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-filter backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-gray-200/50 dark:border-gray-700/50">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {/* Course Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                  {course || "Select Course"}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("Btech")}
+                >
+                  BTECH
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("MCA")}
+                >
+                  MCA
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("BPharma")}
+                >
+                  BPharma
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("BBA")}
+                >
+                  BBA
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("MBA")}
+                >
+                  MBA
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setCourse)("MTech")}
+                >
+                  MTech
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {course !== "BBA" &&
+              course !== "MBA" &&
+              course !== "MCA" &&
+              course !== "BPharma" && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                      {department || "Select Branch"}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                    {departmentOptions[course]?.map((dept) => (
+                      <DropdownMenuItem
+                        key={dept}
+                        onClick={() => handleSelection(setDepartment)(dept)}
+                      >
+                        {dept}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+
+            {course === "BBA" && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button>{department || "Select your branch"}</Button>
+                  <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                    {department || "Select Subject"}
+                  </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {departmentOptions[course]?.map((dept) => (
+                <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                  {subjectOptionsBBA.map((subject) => (
                     <DropdownMenuItem
-                      key={dept}
-                      onClick={() => handleSelection(setDepartment)(dept)}
+                      key={subject}
+                      onClick={() => handleSelection(setDepartment)(subject)}
                     >
-                      {dept}
+                      {subject}
                     </DropdownMenuItem>
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
 
-          {course === "BBA" && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button>{department || "Select your subject"}</Button>
+                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                  {session || "Select Session"}
+                </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                {subjectOptionsBBA.map((subject) => (
+              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setSession)("2021-2025")}
+                >
+                  2021-2025
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setSession)("2022-2026")}
+                >
+                  2022-2026
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                  {semester || "Select Semester"}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                {semesterOptions[course]?.map((sem) => (
                   <DropdownMenuItem
-                    key={subject}
-                    onClick={() => handleSelection(setDepartment)(subject)}
+                    key={sem}
+                    onClick={() => handleSelection(setSemester)(sem)}
                   >
-                    {subject}
+                    Semester {sem}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-          )}
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{session || "Select your session"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSession)("2021-2025")}
-              >
-                2021-2025
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setSession)("2022-2026")}
-              >
-                2022-2026
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{semester || "Select semester"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              {semesterOptions[course]?.map((sem) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
+                  {type || "Select Paper"}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
                 <DropdownMenuItem
-                  key={sem}
-                  onClick={() => handleSelection(setSemester)(sem)}
+                  onClick={() => handleSelection(setPaperType)("MINOR-1")}
                 >
-                  Semester {sem}
+                  MINOR-1
                 </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button>{type || "Select paper"}</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setPaperType)("MINOR-1")}
-              >
-                MINOR-1
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setPaperType)("MINOR-2")}
-              >
-                MINOR-2
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => handleSelection(setPaperType)("MAJOR")}
-              >
-                MAJOR
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setPaperType)("MINOR-2")}
+                >
+                  MINOR-2
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => handleSelection(setPaperType)("MAJOR")}
+                >
+                  MAJOR
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
+      </div>
 
+      {/* Content Section with improved states */}
+      <div className="max-w-6xl mx-auto">
         {loading ? (
-          <div className="flex justify-center items-center h-screen">
-            <RingLoader color="#ffffff" />
+          <div className="flex flex-col items-center justify-center min-h-[400px] bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8">
+            <RingLoader color="#3B82F6" size={60} />
+            <p className="mt-6 text-gray-600 dark:text-gray-300 text-lg font-medium animate-pulse">
+              Loading papers...
+            </p>
           </div>
         ) : Pyqs ? (
-          <div className="container mx-auto p-4 bg-black">
-            <div className="bg-white shadow-lg rounded-lg overflow-hidden">
-              <iframe
-                src={Pyqs}
-                className="w-full h-screen"
-                frameBorder="0"
-                scrolling="no"
-                sandbox="allow-same-origin allow-scripts"
-                allowFullScreen
-              ></iframe>
-            </div>
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-gray-200/50 dark:border-gray-700/50">
+            <iframe
+              src={Pyqs}
+              className="w-full h-[8vh] md:h-[800px]"
+              frameBorder="0"
+              scrolling="no"
+              sandbox="allow-same-origin allow-scripts"
+              allowFullScreen
+            ></iframe>
           </div>
         ) : error ? (
-          <div className="container mx-auto p-4">
-            <h1 className="text-2xl font-bold text-center mb-4">Error</h1>
-            <p className="text-center text-red-600">{error}</p>
-            <div className="container mx-auto p-4">
-              <div className="flex justify-center mt-4">
-                <h3 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-2xl dark:text-white">
-                  This content may be available on our App!!
-                </h3>
-              </div>
-              <div className="flex justify-center mt-6">
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
+          <div className="text-center py-12 px-4">
+            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 max-w-2xl mx-auto border border-gray-200/50 dark:border-gray-700/50 transform hover:scale-[1.02] transition-all duration-300">
+              <h2 className="text-2xl font-bold text-red-600 mb-4">{error}</h2>
+              <p className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-8">
+                This content may be available on our App!
+              </p>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+              >
+                Download Samagra App
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5 ml-2 animate-bounce"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
                 >
-                  Download Samagra App
-                </a>
-              </div>
+                  <path
+                    fillRule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </a>
             </div>
           </div>
         ) : (
-          <div className="container mx-auto p-4">
-            <h1 className="text-2xl font-bold text-center mb-4">
-              Select filters to view PYQs.
-            </h1>
+          <div className="text-center py-12">
+            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 max-w-2xl mx-auto border border-gray-200/50 dark:border-gray-700/50">
+              <h2 className="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                Select filters above to view Previous Year Questions
+              </h2>
+            </div>
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

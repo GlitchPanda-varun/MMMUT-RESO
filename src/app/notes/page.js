@@ -1,228 +1,162 @@
-"use client";
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
+import { Metadata } from "next";
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { RingLoader } from "react-spinners";
+// Dynamic import of client components
+const NotesClient = dynamic(() => import("./NotesClient"), {
+  ssr: false,
+  loading: () => <NotesLoadingFallback />,
+});
 
-export default function NotesSection({
-  initialNotes,
-  initialBranch,
-  initialSession,
-}) {
-  const router = useRouter();
-  const [notes, setNotes] = useState(initialNotes || []);
-  const [selectedNote, setSelectedNote] = useState(null);
-  const [selectedBranch, setSelectedBranch] = useState(initialBranch || "");
-  const [selectedSession, setSelectedSession] = useState(initialSession || "");
-  const [branches] = useState(["CSE", "IT", "ECE", "EE", "CE", "CHE"]);
-  const [sessions] = useState(["2021-2025", "2022-2026", "2023-2027"]);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const isLoggedIn = localStorage.getItem("isLoggedIn");
-    if (!isLoggedIn || isLoggedIn === "false") {
-      router.replace("/auth/Login");
-    }
-  }, [router]);
-
-  useEffect(() => {
-    if (selectedBranch && selectedSession) {
-      fetchNotes();
-    }
-  }, [selectedBranch, selectedSession]);
-
-  const fetchNotes = async () => {
-    const userString = localStorage.getItem("user");
-    if (userString) {
-      const user = JSON.parse(userString);
-      console.log("Fetching notes for user:", user);
-      setLoading(true);
-      try {
-        const response = await fetch(
-          `https://backend.mmmut.xyz/api/resources/get-resources/notes/${user._id}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              token: `Bearer ${localStorage.getItem("token")}`,
-            },
-            body: JSON.stringify({
-              branch: selectedBranch.toUpperCase(),
-              session: selectedSession,
-              type: "NOTES",
-            }),
-          }
-        );
-
-        const data = await response.json();
-        console.log("Fetched data:", data);
-        if (data.success) {
-          setNotes(data.resources);
-        } else {
-          console.error("Failed to fetch notes:", data.message);
-        }
-      } catch (error) {
-        console.error("Error fetching notes:", error);
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      console.error("User data not found.");
-    }
-  };
-
-  const handleViewNote = (note) => {
-    const driveLink = note.link;
-    const isGoogleDrive = driveLink.includes("drive.google.com");
-    let embedLink = "";
-
-    if (isGoogleDrive) {
-      const fileId = driveLink.match(/[-\w]{25,}/);
-      if (fileId) {
-        embedLink = `https://drive.google.com/file/d/${fileId[0]}/preview`;
-      }
-    }
-
-    if (embedLink) {
-      setSelectedNote({ ...note, embedLink });
-    } else {
-      setSelectedNote(note);
-    }
-  };
-
-  return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-[black] to-gray-900 text-white p-4 pt-12">
-      <h1 className="text-3xl font-bold text-center mb-8">Notes</h1>
-      <div className="flex flex-col lg:flex-row gap-4 mb-4">
-        <div className="flex-1">
-          <label htmlFor="branch" className="block text-lg font-bold mb-2">
-            Branch
-          </label>
-          <select
-            id="branch"
-            value={selectedBranch}
-            onChange={(e) => setSelectedBranch(e.target.value)}
-            className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
-          >
-            <option value="" disabled>
-              Select Branch
-            </option>
-            {branches.map((branch) => (
-              <option key={branch} value={branch}>
-                {branch}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex-1">
-          <label htmlFor="session" className="block text-lg font-bold mb-2">
-            Session
-          </label>
-          <select
-            id="session"
-            value={selectedSession}
-            onChange={(e) => setSelectedSession(e.target.value)}
-            className="w-full p-2 border border-gray-700 bg-gray-900 text-white rounded"
-          >
-            <option value="" disabled>
-              Select Session
-            </option>
-            {sessions.map((session) => (
-              <option key={session} value={session}>
-                {session}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <div className="flex flex-col lg:flex-row flex-1 gap-4">
-        {/* Filters Section */}
-
-        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col max-h-[88vh] overflow-hidden">
-          <div className="p-4 flex-1 overflow-auto">
-            {loading ? (
-              <div className="flex justify-center items-center h-full">
-                <RingLoader color="#ffffff" />
-              </div>
-            ) : (
-              <>
-                <div className="mb-6">
-                  <h2 className="text-xl font-bold">All Notes</h2>
-                </div>
-
-                <div className="flex flex-col gap-4">
-                  {notes.length > 0 ? (
-                    notes.map((note) => (
-                      <div
-                        key={note._id}
-                        className="bg-gray-900 border border-gray-800 shadow-lg rounded-lg p-4 cursor-pointer hover:bg-gray-800"
-                        onClick={() => handleViewNote(note)}
-                      >
-                        <h2 className="text-lg font-bold mb-2 text-white">
-                          {note.unitName} ({note.notesType})
-                        </h2>
-                        <p className="text-sm mb-1 text-white">
-                          Subject: {note.subject.subjectName} (
-                          {note.subject.subjectCode})
-                        </p>
-                        <p className="text-sm text-white">
-                          Department: {note.department}
-                        </p>
-                        <p className="text-sm text-white">
-                          Year: {note.year} | Session: {note.session}
-                        </p>
-                      </div>
-                    ))
-                  ) : (
-                    <div className="container mx-auto p-4">
-                      <div className="flex justify-center mt-4">
-                        <h3 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-2xl dark:text-white">
-                          This content may be available on our App!!
-                        </h3>
-                      </div>
-                      <div className="flex justify-center mt-6">
-                        <a
-                          href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105"
-                        >
-                          Download Samagra App
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="flex-1 border border-gray-700 rounded-lg bg-gray-900 flex flex-col">
-          <div className="relative w-full h-[70vh] md:h-[80vh]">
-            {selectedNote?.embedLink ? (
-              <div className="relative w-full h-full">
-                {/* Responsive Iframe */}
-                <iframe
-                  src={selectedNote.embedLink}
-                  className="absolute inset-0 w-full h-full border-0"
-                  title={selectedNote.unitName}
-                  allow="fullscreen"
-                  sandbox="allow-scripts allow-same-origin"
-                  scrolling="yes"
-                ></iframe>
-                {/* You can remove or modify this overlay */}
-                <div className="absolute inset-0 w-full h-full pointer-events-none"></div>
-              </div>
-            ) : (
-              <p className="text-center text-gray-400">
-                Cannot preview this file.
-              </p>
-            )}
-          </div>
+// Loading Fallback Component
+const NotesLoadingFallback = () => (
+  <div className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="max-w-7xl mx-auto px-4 py-16">
+      <div className="animate-pulse space-y-8">
+        <div className="h-12 bg-gray-200 dark:bg-gray-700 rounded-lg w-3/4 mx-auto" />
+        <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded-lg w-1/2 mx-auto" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="h-[200px] bg-gray-200 dark:bg-gray-700 rounded-xl"
+            />
+          ))}
         </div>
       </div>
     </div>
+  </div>
+);
+
+// Metadata for SEO
+export const metadata = {
+  title: "MMMUT Study Notes | MMMUT RESO",
+  description:
+    "Access comprehensive study notes for MMMUT courses. Find subject-wise notes, study materials, and resources for engineering students.",
+  keywords:
+    "MMMUT notes, engineering notes, study materials, MMMUT study resources",
+  openGraph: {
+    title: "MMMUT Academic Notes | Samagra MMMUT",
+    description:
+      "Access complete MMMUT academic notes and study materials through Samagra - The official academic companion app for MMMUT students.",
+    type: "website",
+    url: "https://samagra.mmmut.xyz/notes",
+    images: [
+      {
+        url: "https://samagra.mmmut.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MMMUT Academic Notes",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MMMUT Academic Notes | Samagra MMMUT",
+    description:
+      "Access complete MMMUT academic notes and study materials through Samagra.",
+    images: ["https://samagra.mmmut.xyz/twitter-image.jpg"],
+  },
+  alternates: {
+    canonical: "https://samagra.mmmut.xyz/notes",
+  },
+};
+
+// Structured Data
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "MMMUT Academic Notes",
+  description:
+    "Access official MMMUT academic notes and study materials through Samagra - The academic companion app for MMMUT students.",
+  provider: {
+    "@type": "Organization",
+    name: "Madan Mohan Malaviya University of Technology",
+    alternateName: "MMMUT",
+    url: "https://mmmut.ac.in",
+  },
+  about: {
+    "@type": "Organization",
+    name: "MMMUT Gorakhpur",
+    description:
+      "Madan Mohan Malaviya University of Technology - Premier technical institution in Uttar Pradesh",
+  },
+  audience: {
+    "@type": "EducationalAudience",
+    educationalRole: "student",
+  },
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    price: "0",
+    priceCurrency: "INR",
+  },
+};
+
+export default function NotesPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        {/* SEO-friendly header */}
+        <header className="max-w-7xl mx-auto text-center py-12 px-4">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-indigo-600 mb-4 animate-gradient">
+            MMMUT Academic Notes
+          </h1>
+          <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl font-medium max-w-2xl mx-auto">
+            Access comprehensive study materials and notes for all MMMUT courses
+          </p>
+
+          {/* Breadcrumb for SEO */}
+          <nav aria-label="breadcrumb" className="mt-4">
+            <ol
+              itemScope
+              itemType="https://schema.org/BreadcrumbList"
+              className="flex justify-center space-x-2 text-sm text-gray-500"
+            >
+              <li
+                itemProp="itemListElement"
+                itemScope
+                itemType="https://schema.org/ListItem"
+              >
+                <a itemProp="item" href="/">
+                  <span itemProp="name">Home</span>
+                </a>
+                <meta itemProp="position" content="1" />
+              </li>
+              <li className="mx-2">/</li>
+              <li
+                itemProp="itemListElement"
+                itemScope
+                itemType="https://schema.org/ListItem"
+              >
+                <span itemProp="name">Academic Notes</span>
+                <meta itemProp="position" content="2" />
+              </li>
+            </ol>
+          </nav>
+        </header>
+
+        {/* Client Component wrapped in Suspense */}
+        <Suspense fallback={<NotesLoadingFallback />}>
+          <NotesClient />
+        </Suspense>
+
+        {/* SEO Footer */}
+        <footer className="max-w-7xl mx-auto mt-12 text-center text-sm text-gray-500 dark:text-gray-400 px-4 pb-8">
+          <p>
+            Part of Samagra MMMUT - The official academic resource platform for
+            Madan Mohan Malaviya University of Technology, Gorakhpur
+          </p>
+          <p className="mt-2">
+            Available for all branches: CSE, IT, ECE, EE, CE, CHE, and more
+          </p>
+        </footer>
+      </div>
+    </>
   );
 }
