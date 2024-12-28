@@ -5,9 +5,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "../../components/ui/dropdown-menu";
 import { toast } from "react-toastify";
-import { Button } from "@/components/ui/button";
+import { Button } from "../../components/ui/button";
 import { RingLoader } from "react-spinners";
 
 export async function getServerSideProps() {

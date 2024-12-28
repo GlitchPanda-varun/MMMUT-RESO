@@ -1,7 +1,7 @@
 "use client";
 import { Tabs, Tab } from "@nextui-org/react";
 import { usePathname } from "next/navigation";
-import JobCard from "@/jobsComponent/JobCard";
+import JobCard from "../.././jobsComponent/JobCard";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RingLoader } from "react-spinners";

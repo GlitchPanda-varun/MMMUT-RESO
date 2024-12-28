@@ -1,4 +1,4 @@
-import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
+import Cnavbar from "../../../src/components/web/clubscomponents/Cnavbar";
 import React from "react";
 
 const Page = () => {

@@ -1,4 +1,4 @@
-import Navbar from "@/components/web/Navbar";
+import Navbar from "../../components/web/Navbar";
 import React, { useState } from "react";
 import "../../app/globals.css";
 import {
@@ -7,10 +7,10 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+} from "../../components/ui/card";
+import { Label } from "../../components/ui/label";
+import { Input } from "../../components/ui/input";
+import { Button } from "../../components/ui/button";
 import { Helmet } from "react-helmet";
 import axios from "axios";
 import { FadeLoader } from "react-spinners";

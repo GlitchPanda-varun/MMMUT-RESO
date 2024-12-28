@@ -9,10 +9,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import Button from "../ui/button";
+} from "../../components/ui/dropdown-menu";
+import Button from "../../components/ui/button";
 import { usePathname } from "next/navigation";
-import { sideBarLinks } from "@/NavLinks";
+import { sideBarLinks } from "../../NavLinks";
 
 const Hero = () => {
   const [isOpen, setIsOpen] = useState(false);

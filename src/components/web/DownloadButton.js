@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Button } from "../../components/ui/button";
 import { Play, ExternalLink } from "lucide-react";
 import Lottie from "./clubscomponents/LottiePlayer";
 

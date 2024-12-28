@@ -1,10 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
-import Footer from "@/components/web/Footer";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import Lottie from "@/components/web/clubscomponents/LottiePlayer";
+import Cnavbar from "../../components/web/clubscomponents/Cnavbar";
+import Footer from "../../components/web/Footer";
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "../../components/ui/avatar";
+import Lottie from "../../components/web/clubscomponents/LottiePlayer";
 import { Edit2, Edit2Icon } from "lucide-react";
 
 const MeetOurClubs = () => {

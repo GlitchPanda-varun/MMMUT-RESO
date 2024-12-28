@@ -1,7 +1,7 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/web/Navbar";
-import Hero from "@/components/web/Hero";
+import Navbar from "../components/web/Navbar";
+import Hero from "../components/web/Hero";
 import Script from "next/script"; // Import next/script for Google Analytics
 
 const inter = Inter({ subsets: ["latin"] });

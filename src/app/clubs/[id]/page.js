@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
-import ClubLayout from "@/components/web/clubscomponents/clubsLayout";
+import ClubLayout from "../../../components/web/clubscomponents/clubsLayout";
 import Cnavbar from "../../../components/web/clubscomponents/Cnavbar";
 import ReactMarkdown from "react-markdown";
 import gfm from "remark-gfm"; // For GitHub Flavored Markdown

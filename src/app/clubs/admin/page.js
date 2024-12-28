@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Cnavbar from "@/components/web/clubscomponents/Cnavbar";
+import Cnavbar from "../../../components/web/clubscomponents/Cnavbar";
 import { RingLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
 

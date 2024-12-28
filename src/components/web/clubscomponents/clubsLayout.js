@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
-import Navbar from "@/components/web/Navbar";
-import Hero from "@/components/web/Hero";
+import Navbar from "../Navbar";
+import Hero from "../Hero";
 import Script from "next/script"; // For Google Analytics
 import "../../../app/globals.css"; // Import global styles
 
