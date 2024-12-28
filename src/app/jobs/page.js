@@ -142,7 +142,7 @@ export default function JobOpportunities() {
         />
       </Head>
 
-      <main className="min-h-screen bg-black text-white">
+      <main className="min-h-screen bg-black text-white -z-10">
         <header className="sticky top-0 w-full pt-12 py-4 bg-black/90 backdrop-blur-lg z-50">
           <div className="container mx-auto px-6 md:px-20 lg:px-12">
             {/* Semantic heading structure */}
