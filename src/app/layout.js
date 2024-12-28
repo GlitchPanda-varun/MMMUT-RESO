@@ -2,7 +2,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/web/Navbar";
 import Hero from "../components/web/Hero";
-import Script from "next/script"; // Import next/script for Google Analytics
+import Script from "next/script";
+import ClientHero from "../components/web/ClientHero";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -43,9 +44,12 @@ export default function RootLayout({ children }) {
     <html lang="en" className="dark">
       <head>
         <link rel="canonical" href="https://student.mmmut.xyz" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+        />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} text-base`}>
         <Script
           id="google-analytics"
           src="https://www.googletagmanager.com/gtag/js?id=G-X0YZLBE8LR"
@@ -64,11 +68,10 @@ export default function RootLayout({ children }) {
 
         <div className="layout-wrapper">
           <Navbar />
-
-          <div className="flex">
-            <Hero />
-            <main className="flex-1 p-6">{children}</main>
-          </div>
+          <main className="flex">
+            <ClientHero />
+            <div className="flex-1 pl-2 pr-2 pt-2 ">{children}</div>
+          </main>
         </div>
       </body>
     </html>

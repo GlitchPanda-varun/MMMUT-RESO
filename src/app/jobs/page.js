@@ -142,8 +142,8 @@ export default function JobOpportunities() {
         />
       </Head>
 
-      <main className="min-h-screen bg-black text-white -z-10">
-        <header className="sticky top-0 w-full pt-12 py-4 bg-black/90 backdrop-blur-lg z-50">
+      <main className="min-h-screen bg-black text-white">
+        <header className="w-full bg-black/90 backdrop-blur-lg">
           <div className="container mx-auto px-6 md:px-20 lg:px-12">
             {/* Semantic heading structure */}
             <h1 className="text-3xl font-bold leading-9 tracking-tight py-6 pt-6 text-center text-white sm:text-4xl sm:leading-10">

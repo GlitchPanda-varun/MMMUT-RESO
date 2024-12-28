@@ -1,198 +1,189 @@
 "use client";
 import React, { useState } from "react";
-
 import Link from "next/link";
+import Image from "next/image";
 import Feedback from "./Feedback";
 import Modal from "./Modal";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaLinkedinIn,
+  FaGithub,
+} from "react-icons/fa";
 
 function Footer() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const socialLinks = [
+    {
+      name: "Facebook",
+      icon: FaFacebookF,
+      href: "#",
+    },
+    {
+      name: "Twitter",
+      icon: FaTwitter,
+      href: "#",
+    },
+    {
+      name: "Instagram",
+      icon: FaInstagram,
+      href: "https://www.instagram.com/mmmut.xyz/",
+    },
+    {
+      name: "LinkedIn",
+      icon: FaLinkedinIn,
+      href: "https://www.linkedin.com/company/mmmut/?viewAsMember=true",
+    },
+    {
+      name: "GitHub",
+      icon: FaGithub,
+      href: "https://github.com/mmmutreso",
+    },
+  ];
+
+  const footerLinks = [
+    {
+      title: "About",
+      links: [
+        { name: "Our Story", href: "#" },
+        { name: "Team", href: "/teams" },
+        { name: "Careers", href: "#" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { name: "PYQs", href: "/pyqs" },
+        { name: "Notes", href: "/notes" },
+        { name: "Syllabus", href: "/syllabus" },
+        { name: "Assignments", href: "/assignments" },
+      ],
+    },
+    {
+      title: "Support",
+      links: [
+        {
+          name: "Help Center",
+          href: "https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ",
+        },
+        { name: "Terms of Service", href: "https://bit.ly/3ZGod40" },
+        { name: "Privacy Policy", href: "https://bit.ly/3ZGod40" },
+      ],
+    },
+    {
+      title: "Contact",
+      links: [
+        { name: "Feedback", href: "/feedback" },
+        {
+          name: "Support",
+          href: "https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ",
+        },
+        {
+          name: "Samagra App",
+          href: "https://play.google.com/store/apps/details?id=com.indigle.samagra",
+        },
+      ],
+    },
+  ];
+
   return (
-    <div className="flex items-end w-full bg-gray-900 bg-opacity-50 backdrop-blur-lg border border-white border-opacity-20">
-      <footer className="w-full text-white body-font">
-        <div className="container flex flex-col flex-wrap items-center justify-center px-5 py-24 mx-auto md:flex-row md:flex-no-wrap">
-          <div className="flex-shrink-0 w-64 text-center md:text-left md:ml-auto">
-            <a className="flex items-center justify-center font-medium text-white title-font md:justify-start">
-              <img
+    <footer className="bg-gray-900 text-gray-300">
+      {/* Main Footer Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+          {/* Logo and Social Links Section */}
+          <div className="col-span-1 lg:col-span-2">
+            <div className="flex items-center space-x-3 mb-6">
+              <Image
                 src="https://i.postimg.cc/RCQ13sHY/MMMUT-LOGO-IFK-WHICH-ONE-copy-total-white-removebg-p.png"
-                className="lazy max-w-[30%] h-[20%]"
-                alt="Responsive Image"
+                alt="MMMUT RESO Logo"
+                width={80}
+                height={80}
+                className="w-auto h-12"
               />
-            </a>
-            <p className="mt-2 text-sm text-gray-400">MMMUT XYZ</p>
-            <div className="mt-4">
-              <span className="inline-flex justify-center mt-2 sm:ml-auto sm:mt-0 sm:justify-start">
-                <a className="text-gray-400 cursor-pointer hover:text-white">
-                  <svg
-                    fill="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    className="w-5 h-5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
-                  </svg>
-                </a>
-                <a className="ml-3 text-gray-400 cursor-pointer hover:text-white">
-                  <svg
-                    fill="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    className="w-5 h-5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
-                  </svg>
-                </a>
-                <a
-                  href="https://www.instagram.com/mmmut.xyz/"
-                  className="ml-3 text-gray-400 cursor-pointer hover:text-white"
-                >
-                  <svg
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    className="w-5 h-5"
-                    viewBox="0 0 24 24"
-                  >
-                    <rect
-                      width="20"
-                      height="20"
-                      x="2"
-                      y="2"
-                      rx="5"
-                      ry="5"
-                    ></rect>
-                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
-                  </svg>
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/mmmut/?viewAsMember=true"
-                  className="ml-3 text-gray-400 cursor-pointer hover:text-white"
-                >
-                  <svg
-                    fill="currentColor"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="0"
-                    className="w-5 h-5"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke="none"
-                      d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"
-                    ></path>
-                    <circle cx="4" cy="4" r="2" stroke="none"></circle>
-                  </svg>
-                </a>
-              </span>
+              <h2 className="text-2xl font-bold text-white">MMMUT RESO</h2>
             </div>
-          </div>
-          <div className="flex flex-wrap flex-grow mt-10 -mb-10 text-center md:pl-20 md:mt-0 md:text-left">
-            <div className="w-full px-4 lg:w-1/4 md:w-1/2">
-              <h2 className="mb-3 text-sm font-medium tracking-widest text-white uppercase title-font">
-                About
-              </h2>
-              <nav className="mb-10 list-none">
-                <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">
-                    Company
-                  </a>
-                </li>
-                <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">
-                    Careers
-                  </a>
-                </li>
-              </nav>
-            </div>
-            <div className="w-full px-4 lg:w-1/4 md:w-1/2">
-              <h2 className="mb-3 text-sm font-medium tracking-widest text-white uppercase title-font">
-                Support
-              </h2>
-              <nav className="mb-10 list-none">
-                <li className="mt-3">
-                  <a
-                    href="https://chat.whatsapp.com/H9wGIrHpIWH3z23cxcBbsJ"
-                    className="text-gray-400 cursor-pointer hover:text-white"
-                  >
-                    Contact Support
-                  </a>
-                </li>
-                <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">
-                    Help Resources
-                  </a>
-                </li>
-              </nav>
-            </div>
-            <div className="w-full px-4 lg:w-1/4 md:w-1/2">
-              <h2 className="mb-3 text-sm font-medium tracking-widest text-white uppercase title-font">
-                Platform
-              </h2>
-              <nav className="mb-10 list-none">
-                <li className="mt-3">
-                  <a
-                    target="blank"
-                    href="https://bit.ly/3ZGod40"
-                    className="text-gray-400 cursor-pointer hover:text-white"
-                  >
-                    Terms &amp; Privacy
-                  </a>
-                </li>
-                <li className="mt-3">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
-                    className="text-gray-400 cursor-pointer hover:text-white"
-                  >
-                    Samagra
-                  </a>
-                </li>
-              </nav>
-            </div>
-            <div className="w-full px-4 lg:w-1/4 md:w-1/2">
-              <h2 className="mb-3 text-sm font-medium tracking-widest text-white uppercase title-font">
-                Contact
-              </h2>
-              <nav className="mb-10 list-none">
-                <li className="mt-3">
-                  <Link
-                    href="/feedback"
-                    className="text-gray-400 cursor-pointer hover:text-white"
-                  >
-                    Feedback
-                  </Link>
-                </li>
-                <Modal
-                  isOpen={isModalOpen}
-                  onClose={() => setIsModalOpen(false)}
-                >
-                  <Feedback onClose={() => setIsModalOpen(false)} />
-                </Modal>
-                <li className="mt-3">
-                  <a className="text-gray-400 cursor-pointer hover:text-white">
-                    Request a Quote
-                  </a>
-                </li>
-              </nav>
-            </div>
-          </div>
-        </div>
-        <div className="bg-gray-900 bg-opacity-50 backdrop-blur-lg border-t border-white border-opacity-20">
-          <div className="container px-5 py-4 mx-auto">
-            <p className="text-sm text-white capitalize xl:text-center">
-              © 2024 All rights reserved
+            <p className="text-gray-400 mb-8 max-w-md">
+              Empowering MMMUT students with comprehensive educational
+              resources, study materials, and career opportunities.
             </p>
+            <div className="flex space-x-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors duration-200"
+                  aria-label={social.name}
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Links Sections */}
+          {footerLinks.map((section) => (
+            <div key={section.title} className="col-span-1">
+              <h3 className="text-white font-semibold mb-4">{section.title}</h3>
+              <ul className="space-y-3">
+                {section.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className="text-gray-400 hover:text-white transition-colors duration-200"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Footer Bottom */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="md:flex md:items-center md:justify-between">
+            <div className="text-sm text-gray-400">
+              © {new Date().getFullYear()} MMMUT RESO. All rights reserved.
+            </div>
+            <div className="mt-4 md:mt-0">
+              <div className="flex space-x-6 text-sm text-gray-400">
+                <Link
+                  href="/terms"
+                  className="hover:text-white transition-colors duration-200"
+                >
+                  Terms
+                </Link>
+                <Link
+                  href="/privacy"
+                  className="hover:text-white transition-colors duration-200"
+                >
+                  Privacy
+                </Link>
+                <Link
+                  href="/cookies"
+                  className="hover:text-white transition-colors duration-200"
+                >
+                  Cookies
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+
+      {/* Feedback Modal */}
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <Feedback onClose={() => setIsModalOpen(false)} />
+      </Modal>
+    </footer>
   );
 }
 

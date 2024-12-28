@@ -31,7 +31,10 @@ import {
   Bell,
   Briefcase,
   Users,
+  GroupIcon,
+  UserCheck,
 } from "lucide-react";
+import { IoAnalytics } from "react-icons/io5";
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -108,10 +111,14 @@ const Navbar = () => {
   };
 
   const navigationLinks = [
-    { name: "Home", href: "/", icon: Home },
-    { name: "Notices", href: "/notices", icon: Bell },
+    // { name: "Home", href: "/", icon: Home },
+    { name: "Admission", href: "/admission", icon: UserCheck },
+
     { name: "Jobs", href: "/jobs", icon: Briefcase },
-    { name: "Teams", href: "/teams", icon: Users },
+    // { name: "Team", href: "/teams", icon: Users },
+    { name: "Clubs", href: "/clubs", icon: GroupIcon },
+    { name: "Placement", href: "/placement", icon: IoAnalytics },
+    { name: "Notices", href: "/notices", icon: Bell },
   ];
 
   const resourceLinks = [
@@ -127,9 +134,9 @@ const Navbar = () => {
         ref={navRef}
         className="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo */}
+            {/* Logo - Modified for responsive behavior */}
             <Link href="/" className="flex items-center space-x-2">
               <Image
                 src="https://i.postimg.cc/wxPhqSMZ/logo.png"
@@ -138,7 +145,7 @@ const Navbar = () => {
                 alt="MMMUT_LOGO"
                 className="rounded-full"
               />
-              <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+              <span className="hidden md:inline text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
                 MMMUT RESO
               </span>
             </Link>
@@ -214,7 +221,10 @@ const Navbar = () => {
                         Profile
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={handleLogout}>
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      className="cursor-pointer"
+                    >
                       Logout
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -282,7 +292,7 @@ const Navbar = () => {
       </nav>
 
       {/* Spacer for fixed navbar */}
-      <div className="h-16" />
+      {/* <div className="h-16" /> */}
 
       <ToastContainer />
     </>

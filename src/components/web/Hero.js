@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   DropdownMenu,
@@ -11,14 +11,42 @@ import {
   DropdownMenuItem,
 } from "../../components/ui/dropdown-menu";
 import Button from "../../components/ui/button";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { sideBarLinks } from "../../NavLinks";
 
 const Hero = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const userName = "User";
+  const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    const checkAuth = () => {
+      const loggedInStatus = localStorage.getItem("isLoggedIn") === "true";
+      setIsLoggedIn(loggedInStatus);
+
+      if (!loggedInStatus) {
+        // If not logged in, redirect to login page for protected routes
+        const protectedRoutes = [
+          "/pyqs",
+          "/syllabus",
+          "/notes",
+          "/assignments",
+        ];
+        if (protectedRoutes.includes(pathname)) {
+          router.push("/auth/Login");
+        }
+      }
+    };
+
+    checkAuth();
+    // Listen for storage changes (logout events)
+    window.addEventListener("storage", checkAuth);
+    return () => window.removeEventListener("storage", checkAuth);
+  }, [pathname, router]);
+
+  // If not logged in, don't render the component
+  if (!isLoggedIn) return null;
 
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
@@ -26,12 +54,17 @@ const Hero = () => {
 
   const getLinkClasses = (linkPath) =>
     `flex items-center p-4 rounded-lg justify-start w-full ${
-      pathname === linkPath ? "bg-blue-500 text-white" : ""
+      pathname === linkPath
+        ? "bg-blue-500 text-white"
+        : "hover:bg-gray-100 dark:hover:bg-gray-800"
     }`;
 
   return (
-    <div className="border-r-2">
-      <div className="sticky left-0 top-0 flex h-screen w-fit flex-col justify-between p-6 pt-28 max-sm:hidden lg:w-[264px] ">
+    <div
+      className="border-r-2 touch-manipulation"
+      style={{ WebkitTextSizeAdjust: "100%", textSizeAdjust: "100%" }}
+    >
+      <div className="sticky left-0 top-0 flex h-screen w-fit flex-col justify-between p-3 pt-20 max-sm:hidden lg:w-[264px] ">
         <div className="flex flex-col gap-6">
           <Link href="/" className={getLinkClasses("/")}>
             <img

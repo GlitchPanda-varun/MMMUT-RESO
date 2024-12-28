@@ -31,7 +31,7 @@ export default function LoginB() {
 
   return (
     <Button
-      className="relative overflow-hidden px-6 py-3 bg-primary text-primary-foreground hover:bg-primary/90 group"
+      className="relative overflow-hidden px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={handleRedirect}
@@ -59,7 +59,7 @@ export default function LoginB() {
           variants={textVariants}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}
         >
-          Login
+          Student Login
         </motion.span>
       </div>
     </Button>

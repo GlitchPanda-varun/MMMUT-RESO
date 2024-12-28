@@ -52,7 +52,7 @@ export default function JobOpportunitiesSlug() {
   };
 
   return (
-    <div className="sticky top-0 w-full h-full pt-12 py-4 bg-black text-white">
+    <div className="sticky top-0 w-full h-full py-4 bg-black text-white">
       <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
         <h1 className="text-3xl font-bold leading-9 pt-6 py-6 tracking-tight text-center sm:text-4xl sm:leading-10">
           Full Time

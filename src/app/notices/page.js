@@ -20,7 +20,7 @@ export default function NoticesPage() {
 
 function NoticesLoading() {
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white p-4 pt-12">
+    <div className="flex flex-col min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white">
       <div className="max-w-7xl mx-auto w-full">
         <h1 className="text-4xl font-bold text-center mb-8 mt-2 animate-pulse bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
           Academic Notices

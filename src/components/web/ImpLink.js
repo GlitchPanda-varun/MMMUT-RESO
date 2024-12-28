@@ -1,7 +1,5 @@
 "use client";
-
-import React from "react";
-import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Lottie from "./clubscomponents/LottiePlayer";
@@ -9,87 +7,238 @@ import Lottie from "./clubscomponents/LottiePlayer";
 const ImpLink = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const navigateToPage = (page) => {
-    setLoading(true);
-    router.push(page);
-    setLoading(false);
-  };
-  return (
-    <>
-      <h1 class="mb-4 text-4xl pt-2 font-extrabold leading-none tracking-tight flex justify-center text-gray-900 md:text-5xl lg:text-6xl dark:text-white gap-2">
-        Important <span class="text-blue-600 dark:text-blue-500">Links</span>
-      </h1>
-      <p class="text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
-        Navigate to the important links for semester registration,examination
-        results and more.
-      </p>
-      {/* card section starts */}
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-        <div
-          className="bg-[#743d3d] px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-orange-800 transition-colors border-[0px] border-blue-50"
-          onClick={() =>
-            navigateToPage("http://172.16.1.250:8081/jasperserver/login.html")
-          }
-        >
-          <div className="flex-center p-3 rounded-full border-[1px] border-[#8d7272] bg-white h-[100px] w-[100px] mb-4 shadow-lg">
-            <Lottie link="https://lottie.host/67eced01-d83e-4001-959b-40ec7fcb8e34/TMEj5zGNh4.json" />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold">Results</h1>
-            <h4 class="text-4xl font-extrabold dark:text-white">
-              See your semester exam result.
-            </h4>
-          </div>
-        </div>
+  const [hoveredCard, setHoveredCard] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
 
-        <div
-          className="bg-red-300 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-blue-400 transition-colors"
-          onClick={() => navigateToPage("/user/Profile")}
-        >
-          <div className="flex-center p-3 rounded-full border-[1px] border-[#8d7272] bg-white h-[100px] w-[100px] mb-4 shadow-lg">
-            <Lottie link="https://lottie.host/5e707c8e-20ba-4681-8712-a0a3c9551e06/dtcrumDEo1.json" />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold">Profile</h1>
-            <h4 class="text-4xl font-extrabold dark:text-white">
-              View your profile
-            </h4>
-          </div>
-        </div>
-        <div
-          className="bg-orange-300 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-red-600 transition-colors"
-          onClick={() => navigateToPage("/cutoff")}
-        >
-          <div className="flex-center p-3 rounded-full border-[1px] border-[#8d7272] bg-white h-[100px] w-[100px] mb-4 shadow-lg">
-            <Lottie link="https://lottie.host/7a12545b-dfe5-4ed1-a94f-910584472832/XsFL4y48Wd.json" />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold">Counselling</h1>
-            <h4 class="text-4xl font-extrabold dark:text-white">
-              See college ranking and more
-            </h4>
-          </div>
-        </div>
-        <div
-          className="bg-blue-500 px-4 py-6 flex flex-col min-h-[260px] w-full xl:max-[270px] rounded-[14px] cursor-pointer shadow-lg hover:bg-green-600 transition-colors"
-          onClick={() => navigateToPage("/placement")}
-        >
-          <div className="flex-center p-3 rounded-full border-[1px] border-[#8d7272] bg-white h-[100px] w-[100px] mb-4 shadow-lg">
-            <Lottie
-              link="https://lottie.host/e58f9b9c-e5f9-41ea-b646-e02a885401b4/af8sADjjBa.json"
-              // hig={"80px"}
-              // wid={"70px"}
-            />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold">Placements Stat</h1>
-            <h4 class="text-4xl font-extrabold dark:text-white">
-              See college placements stats
-            </h4>
-          </div>
-        </div>
-      </section>
-    </>
+  const links = [
+    {
+      id: 1,
+      title: "Results",
+      description: "See your semester exam result",
+      bgColor: "from-[#FF6B6B] to-[#FF8E8E]",
+      route: "http://172.16.1.250:8081/jasperserver/login.html",
+      lottieLink:
+        "https://lottie.host/67eced01-d83e-4001-959b-40ec7fcb8e34/TMEj5zGNh4.json",
+      icon: "📊",
+    },
+    {
+      id: 2,
+      title: "Profile",
+      description: "View your profile details",
+      bgColor: "from-[#4E95FF] to-[#8AB9FF]",
+      route: "/user/Profile",
+      lottieLink:
+        "https://lottie.host/5e707c8e-20ba-4681-8712-a0a3c9551e06/dtcrumDEo1.json",
+      icon: "👤",
+    },
+    {
+      id: 3,
+      title: "Counselling",
+      description: "See college ranking and more",
+      bgColor: "from-[#845EF7] to-[#A48EFF]",
+      route: "/cutoff",
+      lottieLink:
+        "https://lottie.host/7a12545b-dfe5-4ed1-a94f-910584472832/XsFL4y48Wd.json",
+      icon: "🎓",
+    },
+    {
+      id: 4,
+      title: "Placements",
+      description: "College placement statistics",
+      bgColor: "from-[#51CF66] to-[#8CE99A]",
+      route: "/placement",
+      lottieLink:
+        "https://lottie.host/e58f9b9c-e5f9-41ea-b646-e02a885401b4/af8sADjjBa.json",
+      icon: "💼",
+    },
+  ];
+
+  const navigateToPage = (page, id) => {
+    setSelectedCard(id);
+    setLoading(true);
+    setTimeout(() => {
+      router.push(page);
+      setLoading(false);
+      setSelectedCard(null);
+    }, 500);
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  return (
+    <section className="py-12">
+      {/* Section Header */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-center mb-12"
+      >
+        <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 text-blue-400 border border-blue-500/20">
+          Quick Access
+        </span>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          Important{" "}
+          <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            Links
+          </span>
+        </h2>
+        <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          Navigate to important links for semester registration, examination
+          results, and more.
+        </p>
+      </motion.div>
+
+      {/* Cards Grid */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4"
+      >
+        <AnimatePresence>
+          {links.map((link) => (
+            <motion.div
+              key={link.id}
+              variants={cardVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              whileTap={{ scale: 0.98 }}
+              onHoverStart={() => setHoveredCard(link.id)}
+              onHoverEnd={() => setHoveredCard(null)}
+              onClick={() => navigateToPage(link.route, link.id)}
+              className={`relative overflow-hidden rounded-2xl cursor-pointer transform transition-all duration-300 ${
+                selectedCard === link.id ? "ring-4 ring-blue-500" : ""
+              }`}
+            >
+              {/* Card Background */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${link.bgColor} backdrop-blur-sm transition-all duration-300`}
+              />
+
+              {/* Animated Background Pattern */}
+              <div className="absolute inset-0 opacity-10">
+                <div className="absolute inset-0 bg-grid-white/[0.2] bg-[size:20px_20px]" />
+              </div>
+
+              {/* Card Content */}
+              <div className="relative p-6 h-full flex flex-col">
+                {/* Icon Container */}
+                <motion.div
+                  animate={{
+                    scale: hoveredCard === link.id ? 1.1 : 1,
+                    y: hoveredCard === link.id ? -5 : 0,
+                  }}
+                  className="w-20 h-20 bg-white/95 rounded-2xl p-3 shadow-xl mb-6 relative overflow-hidden"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-white/30" />
+                  <Lottie link={link.lottieLink} />
+                  <span className="absolute top-1 right-1 text-xl">
+                    {link.icon}
+                  </span>
+                </motion.div>
+
+                {/* Text Content */}
+                <div className="flex-1 flex flex-col">
+                  <motion.h3
+                    animate={{
+                      scale: hoveredCard === link.id ? 1.05 : 1,
+                    }}
+                    className="text-2xl font-bold text-white mb-2"
+                  >
+                    {link.title}
+                  </motion.h3>
+                  <p className="text-white/90 text-lg">{link.description}</p>
+
+                  {/* Hover Indicator */}
+                  <motion.div
+                    animate={{
+                      opacity: hoveredCard === link.id ? 1 : 0,
+                      y: hoveredCard === link.id ? 0 : 10,
+                    }}
+                    className="mt-4 flex items-center text-white/90"
+                  >
+                    <span className="text-sm font-medium mr-2">Access Now</span>
+                    <motion.svg
+                      animate={{
+                        x: hoveredCard === link.id ? 5 : 0,
+                      }}
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      />
+                    </motion.svg>
+                  </motion.div>
+                </div>
+
+                {/* Decorative Elements */}
+                <motion.div
+                  animate={{
+                    scale: hoveredCard === link.id ? 1.2 : 1,
+                    opacity: hoveredCard === link.id ? 0.3 : 0.1,
+                  }}
+                  className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white rounded-full blur-2xl"
+                />
+                <motion.div
+                  animate={{
+                    scale: hoveredCard === link.id ? 1.2 : 1,
+                    opacity: hoveredCard === link.id ? 0.3 : 0.1,
+                  }}
+                  className="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-black rounded-full blur-2xl"
+                />
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* Loading Overlay */}
+      <AnimatePresence>
+        {loading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center z-50"
+          >
+            <motion.div
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.8 }}
+              className="bg-white/10 p-6 rounded-full"
+            >
+              <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 };
 
