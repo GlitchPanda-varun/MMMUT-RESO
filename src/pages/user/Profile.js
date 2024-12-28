@@ -1,9 +1,18 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "@/components/web/Navbar";
+import Navbar from "../../components/web/Navbar";
 import "../../app/globals.css";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from "../../components/ui/card";
 import { Helmet } from "react-helmet";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "../../components/ui/avatar";
 import { RingLoader } from "react-spinners";
 import axios from "axios";
 import Link from "next/link";
