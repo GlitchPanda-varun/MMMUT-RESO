@@ -175,7 +175,7 @@ const Info = () => {
                   className="text-lg md:text-xl italic text-gray-300 mb-4 font-light leading-relaxed 
                             group-hover:text-gray-200 transition-colors"
                 >
-                  "{quote}"
+                  &quot;"{quote}&ldquo;"
                 </p>
                 <footer className="text-sm text-gray-400 font-medium group-hover:text-gray-300 transition-colors">
                   — {author}
