@@ -11,6 +11,7 @@ import { Button } from "../../components/ui/button";
 import { RingLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
 import axios from "axios";
+import { Filter, X } from "lucide-react";
 
 export default function Pyqs() {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function Pyqs() {
   const [Pyqs, setPyqs] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -88,6 +90,21 @@ export default function Pyqs() {
     }
   }, [course, session, department, semester, type]);
 
+  useEffect(() => {
+    if (
+      course &&
+      session &&
+      semester &&
+      type &&
+      (course === "MCA" || course === "BPharma" || department)
+    ) {
+      // Hide filters after a short delay to let user see their final selection
+      setTimeout(() => {
+        setShowFilters(false);
+      }, 500);
+    }
+  }, [course, session, department, semester, type]);
+
   const handleSelection = (setter) => (value) => {
     setter(value);
   };
@@ -109,28 +126,62 @@ export default function Pyqs() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-8 px-4 sm:px-6 lg:px-8 transition-all duration-300">
-      {/* Hero Section with enhanced styling */}
-      <div className="max-w-7xl mx-auto text-center mb-12 space-y-4">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-indigo-600 mb-4 animate-gradient">
+      {/* Hero Section */}
+      <div className="max-w-7xl mx-auto text-center mb-8 space-y-4">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-500 to-indigo-600 mb-4 animate-gradient">
           Previous Year Questions
         </h1>
-        <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl font-medium max-w-2xl mx-auto">
+        <p className="text-gray-600 dark:text-gray-300 text-base md:text-lg font-medium max-w-2xl mx-auto">
           Access past exam papers to enhance your preparation journey
         </p>
       </div>
 
-      {/* Filters Card with glass morphism effect */}
-      <div className="max-w-6xl mx-auto mb-12">
-        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-filter backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-gray-200/50 dark:border-gray-700/50">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+      {/* Modified Filter Toggle Button to show selected filters count */}
+      <div className="max-w-6xl mx-auto mb-6">
+        <Button
+          onClick={() => setShowFilters(!showFilters)}
+          className="w-full md:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
+        >
+          {showFilters ? (
+            <>
+              <X size={20} /> Hide Filters
+            </>
+          ) : (
+            <>
+              <Filter size={20} />
+              {course ? (
+                <span>
+                  Selected:{" "}
+                  {[course, department, `Sem ${semester}`, type]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </span>
+              ) : (
+                "Show Filters"
+              )}
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* Filters Card with animation */}
+      <div
+        className={`max-w-6xl mx-auto mb-8 transition-all duration-300 ease-in-out ${
+          showFilters
+            ? "opacity-100 transform translate-y-0"
+            : "opacity-0 transform -translate-y-4 hidden"
+        }`}
+      >
+        <div className="bg-white/80 dark:bg-gray-800/80 backdrop-filter backdrop-blur-xl rounded-3xl shadow-2xl p-4 md:p-8 border border-gray-200/50 dark:border-gray-700/50">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6">
             {/* Course Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                  {course || "Select Course"}
+                <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                  {course || "Course"}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+              <DropdownMenuContent className="w-48 md:w-56">
                 <DropdownMenuItem
                   onClick={() => handleSelection(setCourse)("Btech")}
                 >
@@ -170,11 +221,11 @@ export default function Pyqs() {
               course !== "BPharma" && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                      {department || "Select Branch"}
+                    <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                      {department || "Branch"}
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                  <DropdownMenuContent className="w-48 md:w-56">
                     {departmentOptions[course]?.map((dept) => (
                       <DropdownMenuItem
                         key={dept}
@@ -190,11 +241,11 @@ export default function Pyqs() {
             {course === "BBA" && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                    {department || "Select Subject"}
+                  <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                    {department || "Subject"}
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                <DropdownMenuContent className="w-48 md:w-56">
                   {subjectOptionsBBA.map((subject) => (
                     <DropdownMenuItem
                       key={subject}
@@ -209,11 +260,11 @@ export default function Pyqs() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                  {session || "Select Session"}
+                <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                  {session || "Session"}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+              <DropdownMenuContent className="w-48 md:w-56">
                 <DropdownMenuItem
                   onClick={() => handleSelection(setSession)("2021-2025")}
                 >
@@ -229,11 +280,11 @@ export default function Pyqs() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                  {semester || "Select Semester"}
+                <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                  {semester || "Semester"}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+              <DropdownMenuContent className="w-48 md:w-56">
                 {semesterOptions[course]?.map((sem) => (
                   <DropdownMenuItem
                     key={sem}
@@ -247,11 +298,11 @@ export default function Pyqs() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="w-full bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 hover:from-blue-600 hover:via-blue-700 hover:to-indigo-700 text-white font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                  {type || "Select Paper"}
+                <Button className="w-full text-sm md:text-base bg-gradient-to-r from-blue-500 to-indigo-600">
+                  {type || "Paper"}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+              <DropdownMenuContent className="w-48 md:w-56">
                 <DropdownMenuItem
                   onClick={() => handleSelection(setPaperType)("MINOR-1")}
                 >
@@ -273,12 +324,12 @@ export default function Pyqs() {
         </div>
       </div>
 
-      {/* Content Section with improved states */}
+      {/* Content Section with improved responsive layout */}
       <div className="max-w-6xl mx-auto">
         {loading ? (
-          <div className="flex flex-col items-center justify-center min-h-[400px] bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8">
-            <RingLoader color="#3B82F6" size={60} />
-            <p className="mt-6 text-gray-600 dark:text-gray-300 text-lg font-medium animate-pulse">
+          <div className="flex flex-col items-center justify-center min-h-[300px] md:min-h-[400px] bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-4 md:p-8">
+            <RingLoader color="#3B82F6" size={50} />
+            <p className="mt-4 text-gray-600 dark:text-gray-300 text-base md:text-lg font-medium animate-pulse">
               Loading papers...
             </p>
           </div>
@@ -286,7 +337,7 @@ export default function Pyqs() {
           <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-gray-200/50 dark:border-gray-700/50">
             <iframe
               src={Pyqs}
-              className="w-full h-[8vh] md:h-[800px]"
+              className="w-full h-screen md:h-[600px] lg:h-[800px]"
               frameBorder="0"
               scrolling="no"
               sandbox="allow-same-origin allow-scripts"
@@ -294,17 +345,19 @@ export default function Pyqs() {
             ></iframe>
           </div>
         ) : error ? (
-          <div className="text-center py-12 px-4">
-            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 max-w-2xl mx-auto border border-gray-200/50 dark:border-gray-700/50 transform hover:scale-[1.02] transition-all duration-300">
-              <h2 className="text-2xl font-bold text-red-600 mb-4">{error}</h2>
-              <p className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-8">
+          <div className="text-center py-8 md:py-12 px-4">
+            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-6 md:p-8 max-w-2xl mx-auto">
+              <h2 className="text-xl md:text-2xl font-bold text-red-600 mb-4">
+                {error}
+              </h2>
+              <p className="text-lg md:text-xl font-semibold text-gray-800 dark:text-gray-200 mb-6 md:mb-8">
                 This content may be available on our App!
               </p>
               <a
                 href="https://play.google.com/store/apps/details?id=com.indigle.samagra&pcampaignid=web_share"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold rounded-xl"
               >
                 Download Samagra App
                 <svg
@@ -323,10 +376,11 @@ export default function Pyqs() {
             </div>
           </div>
         ) : (
-          <div className="text-center py-12">
-            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 max-w-2xl mx-auto border border-gray-200/50 dark:border-gray-700/50">
-              <h2 className="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
-                Select filters above to view Previous Year Questions
+          <div className="text-center py-8 md:py-12">
+            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl p-6 md:p-8 max-w-2xl mx-auto">
+              <h2 className="text-lg md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                Click the filter button above to start viewing Previous Year
+                Questions
               </h2>
             </div>
           </div>

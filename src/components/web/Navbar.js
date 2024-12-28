@@ -3,11 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SamagraDownload from "./DownloadButton";
-import { usePathname } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,294 +22,268 @@ import {
 } from "../../components/ui/avatar";
 import { Button } from "../ui/button";
 import LoginB from "./LoginB";
-import Lottie from "./clubscomponents/LottiePlayer";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Home,
+  BookOpen,
+  Bell,
+  Briefcase,
+  Users,
+} from "lucide-react";
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userName, setUserName] = useState("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isResourcesOpen, setResourcesOpen] = useState(false);
-  const [isMobileResourcesOpen, setMobileResourcesOpen] = useState(false);
-  const [isUserDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const router = useRouter();
   const pathname = usePathname();
-  const [user, setUser] = useState(null);
 
+  const navRef = useRef(null);
   const resourcesRef = useRef(null);
-  const userDropdownRef = useRef(null);
 
   useEffect(() => {
     const loggedInStatus = localStorage.getItem("isLoggedIn") === "true";
-    const adminStatus = localStorage.getItem("isClubAdmin") === "true";
     const user = localStorage.getItem("user");
     setIsLoggedIn(loggedInStatus);
     if (loggedInStatus && user) {
-      setUser(user);
+      setUser(JSON.parse(user));
     }
 
     const handleClickOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsMobileMenuOpen(false);
+      }
       if (
         resourcesRef.current &&
         !resourcesRef.current.contains(event.target)
       ) {
-        setMobileResourcesOpen(false);
         setResourcesOpen(false);
-      }
-      if (
-        userDropdownRef.current &&
-        !userDropdownRef.current.contains(event.target)
-      ) {
-        setUserDropdownOpen(false);
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const checkTokenExpiration = () => {
+      const token = localStorage.getItem("token");
+      if (token) {
+        try {
+          // Decode the token to get expiration time
+          const tokenData = JSON.parse(atob(token.split(".")[1]));
+          const expirationTime = tokenData.exp * 1000; // Convert to milliseconds
+
+          if (Date.now() >= expirationTime) {
+            // Token has expired
+            handleLogout();
+            toast.error("Session expired. Please login again.");
+          }
+        } catch (error) {
+          console.error("Error checking token:", error);
+          handleLogout();
+        }
+      }
     };
+
+    // Check token expiration on component mount and every 5 minutes
+    checkTokenExpiration();
+    const intervalId = setInterval(checkTokenExpiration, 5 * 60 * 1000);
+
+    return () => clearInterval(intervalId);
   }, []);
 
   const handleLogout = () => {
     try {
-      localStorage.removeItem("isLoggedIn");
-      localStorage.removeItem("userName");
       localStorage.clear();
       router.push("/auth/Login");
-      toast.success("Logged Out Successfully.");
+      toast.success("Logged Out Successfully");
     } catch (error) {
-      toast.error("Something went wrong.");
+      toast.error("Something went wrong");
       console.error(error);
     }
   };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    try {
-      router.push("/auth/Login");
-    } catch (error) {
-      return;
-    }
-  };
+  const navigationLinks = [
+    { name: "Home", href: "/", icon: Home },
+    { name: "Notices", href: "/notices", icon: Bell },
+    { name: "Jobs", href: "/jobs", icon: Briefcase },
+    { name: "Teams", href: "/teams", icon: Users },
+  ];
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const userData = localStorage.getItem("user");
-      if (userData) {
-        setUser(JSON.parse(userData));
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const handleResourceClick = () => {
-    setMobileResourcesOpen(false);
-  };
-
-  const toggleUserDropdown = () => {
-    setUserDropdownOpen(!isUserDropdownOpen);
-  };
+  const resourceLinks = [
+    { name: "Syllabus", href: "/syllabus" },
+    { name: "PYQs", href: "/pyqs" },
+    { name: "Assignments", href: "/assignments" },
+    { name: "Notes", href: "/notes" },
+  ];
 
   return (
     <>
-      {/* Top Nav */}
       <nav
-        style={{
-          position: "fixed",
-          top: 0,
-          zIndex: 50,
-          width: "100%",
-          height: "64px",
-          padding: "1rem 1.5rem",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          background:
-            "linear-gradient(135deg, rgba(31, 41, 55, 0.75), rgba(75, 85, 99, 0.75))",
-          backdropFilter: "blur(10px)",
-          WebkitBackdropFilter: "blur(10px)",
-          borderRadius: "12px",
-          border: "1px solid rgba(255, 255, 255, 0.18)",
-          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-        }}
+        ref={navRef}
+        className="fixed top-0 w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800"
       >
-        <Link href="/" className="flex items-center gap-1">
-          <Image
-            src="https://i.postimg.cc/wxPhqSMZ/logo.png"
-            width={72}
-            height={72}
-            alt="MMMUT_LOGO"
-            className="p-1"
-          />
-          <h1 className="text-xl font-extrabold text-gray-900 dark:text-white md:text-5xl lg:text-4xl">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r gap-2 to-blue-400 from-zinc-400">
-              MMMUT RESO
-            </span>
-          </h1>
-        </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo */}
+            <Link href="/" className="flex items-center space-x-2">
+              <Image
+                src="https://i.postimg.cc/wxPhqSMZ/logo.png"
+                width={40}
+                height={40}
+                alt="MMMUT_LOGO"
+                className="rounded-full"
+              />
+              <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                MMMUT RESO
+              </span>
+            </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex space-x-6 items-center">
-          <SamagraDownload />
-          <div className="hidden lg:flex space-x-6 items-center">
-            {isLoggedIn ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Avatar className=" w-14 h-14 rounded-full border-[1px]">
-                    <AvatarImage />
-                    <AvatarFallback>
-                      <img src={user.avatar} alt={user.name} />
-                    </AvatarFallback>
-                  </Avatar>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-black rounded-md shadow-lg mt-2">
-                  <DropdownMenuLabel>Quick Access</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <Link href="/user/Profile">
-                      <p className="block px-4 py-2">Profile</p>
-                    </Link>
-                  </DropdownMenuItem>
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-8">
+              {navigationLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`flex items-center space-x-1 text-sm font-medium transition-colors ${
+                    pathname === link.href
+                      ? "text-blue-600 dark:text-blue-400"
+                      : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                  }`}
+                >
+                  <link.icon className="w-4 h-4" />
+                  <span>{link.name}</span>
+                </Link>
+              ))}
 
-                  <DropdownMenuItem>
-                    <Button onClick={handleLogout}>
-                      <p className="block px-4 py-6">Logout</p>
-                    </Button>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <LoginB />
-            )}
-          </div>
-        </div>
+              {/* Resources Dropdown */}
+              <div ref={resourcesRef} className="relative">
+                <button
+                  onClick={() => setResourcesOpen(!isResourcesOpen)}
+                  className="flex items-center space-x-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Resources</span>
+                  <ChevronDown className="w-4 h-4" />
+                </button>
 
-        {/* Mobile View Login/Username */}
-        <div className="lg:hidden flex items-center cursor-pointer">
-          {isLoggedIn ? (
-            <div className="relative cursor-pointer" ref={userDropdownRef}>
-              <DropdownMenu className="cursor-pointer">
-                <DropdownMenuTrigger asChild>
-                  <Avatar
-                    className="w-12 h-12 rounded-full border-[1px] cursor-pointer"
-                    onClick={toggleUserDropdown}
-                  >
-                    <AvatarImage src={user?.avatar} alt={user?.name} />
-                    <AvatarFallback>
-                      <img src={user?.avatar} alt={user?.name} />
-                    </AvatarFallback>
-                  </Avatar>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-black rounded-md shadow-lg mt-2">
-                  <DropdownMenuLabel>Quick Access</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <Link href="/user/Profile">
-                      <p className="block px-4 py-2">Profile</p>
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Button onClick={handleLogout}>
-                      <p className="block px-4 py-6">Logout</p>
-                    </Button>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                {isResourcesOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5">
+                    {resourceLinks.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          ) : (
-            <LoginB />
+
+            {/* Right Section */}
+            <div className="flex items-center space-x-4">
+              {/* Hide SamagraDownload on mobile */}
+              <div className="hidden md:block">
+                <SamagraDownload />
+              </div>
+
+              {isLoggedIn ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Avatar className="w-10 h-10 cursor-pointer ring-2 ring-blue-500 hover:ring-blue-600 transition-all">
+                      <AvatarImage src={user?.avatar} />
+                      <AvatarFallback>
+                        {user?.name?.charAt(0) || "U"}
+                      </AvatarFallback>
+                    </Avatar>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56 mt-2 bg-white dark:bg-gray-800 rounded-md shadow-lg">
+                    <DropdownMenuLabel className="text-gray-700 dark:text-gray-300">
+                      {user?.name || "User"}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                      <Link href="/user/Profile" className="w-full">
+                        Profile
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleLogout}>
+                      Logout
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <LoginB />
+              )}
+
+              {/* Mobile menu button */}
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="lg:hidden p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile menu */}
+          {isMobileMenuOpen && (
+            <div className="lg:hidden py-4">
+              <div className="flex flex-col space-y-4">
+                {navigationLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`flex items-center space-x-2 px-4 py-2 text-sm font-medium rounded-md ${
+                      pathname === link.href
+                        ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400"
+                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <link.icon className="w-5 h-5" />
+                    <span>{link.name}</span>
+                  </Link>
+                ))}
+
+                {/* Mobile Resources Section */}
+                <div className="px-4">
+                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Resources
+                  </div>
+                  <div className="ml-4 flex flex-col space-y-2">
+                    {resourceLinks.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </nav>
 
-      <div
-        className="fixed bottom-0 left-0 w-full bg-gray-900 text-white flex justify-between items-center p-4 shadow-md md:hidden"
-        style={{ height: "64px", zIndex: 100 }}
-      >
-        <Link href="/" className="flex flex-col items-center">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fhome.svg?alt=media&token=901d3c9b-3928-464d-b300-2908cd6ac51c"
-            alt="Home Icon"
-            className="w-6 h-6"
-          />
-          <span className="text-xs">Home</span>
-        </Link>
+      {/* Spacer for fixed navbar */}
+      <div className="h-16" />
 
-        <Link
-          href="https://play.google.com/store/apps/details?id=com.indigle.samagra"
-          className="flex flex-col items-center cursor-pointer"
-        >
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fsamagra.svg?alt=media&token=bf9ab6c2-dce4-49e2-b301-3c9d025d42c5"
-            alt="Samagra Icon"
-            className="w-6 h-6"
-          />
-          <span className="text-xs">Samagra</span>
-        </Link>
-
-        <div className="relative" ref={resourcesRef}>
-          <button
-            onClick={() => setMobileResourcesOpen(!isMobileResourcesOpen)}
-            className="flex flex-col items-center"
-          >
-            <img
-              src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fresources.svg?alt=media&token=976946a4-a3b0-4936-9394-334179cf5053"
-              alt="Resources Icon"
-              className="w-6 h-6"
-            />
-            <span className="text-xs">Resources</span>
-          </button>
-          {isMobileResourcesOpen && (
-            <div className="absolute mb-2 left-0 -top-32 w-48 bg-gray-700 rounded-md shadow-lg z-50">
-              <Link
-                href="/syllabus"
-                className="block px-4 py-2 text-gray-200 hover:bg-gray-600"
-                onClick={handleResourceClick}
-              >
-                Syllabus
-              </Link>
-              <Link
-                href="/pyqs"
-                className="block px-4 py-2 text-gray-200 hover:bg-gray-600"
-                onClick={handleResourceClick}
-              >
-                PYQs
-              </Link>
-              <Link
-                href="/assignments"
-                className="block px-4 py-2 text-gray-200 hover:bg-gray-600"
-                onClick={handleResourceClick}
-              >
-                Assignments
-              </Link>
-            </div>
-          )}
-        </div>
-        <Link href="/notices" className="flex flex-col items-center">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fnotices.svg?alt=media&token=838236c8-fac9-4f50-afbf-d83c570cf19f"
-            alt="Notices Icon"
-            className="w-6 h-6"
-          />
-          <span className="text-xs">Notices</span>
-        </Link>
-
-        <Link href="/jobs" className="flex flex-col items-center">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376"
-            alt="Placements Icon"
-            className="w-6 h-6"
-          />
-          <span className="text-xs">Jobs</span>
-        </Link>
-        <Link href="/teams" className="flex flex-col items-center">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/mmmut-reso.appspot.com/o/dependencies%2Ficons%2Fjobs.svg?alt=media&token=76c493c3-24e3-4edc-b501-f235e2fde376"
-            alt="Teams Icon"
-            className="w-6 h-6"
-          />
-          <span className="text-xs">Teams</span>
-        </Link>
-      </div>
       <ToastContainer />
     </>
   );
