@@ -113,7 +113,7 @@ const Info = () => {
                   Welcome to
                 </span>
                 <span className="block mt-3">
-                  Your{" "}
+                  {/* Your{" "} */}
                   <span className="relative inline-block">
                     <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 animate-gradient">
                       MMMUT Resources
