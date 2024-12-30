@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Head from "next/head";
+import { metadata } from "./metadata";
 import Cnavbar from "../../components/web/clubscomponents/Cnavbar";
 import Footer from "../../components/web/Footer";
 import {
@@ -74,9 +76,26 @@ const MeetOurClubs = () => {
 
   return (
     <>
-      <header className="text-gray-400 body-font mt-12">
+      <Head>
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
+        <meta property="og:title" content={metadata.openGraph.title} />
+        <meta
+          property="og:description"
+          content={metadata.openGraph.description}
+        />
+        {metadata.openGraph.images.map((image, index) => (
+          <meta key={index} property="og:image" content={image.url} />
+        ))}
+      </Head>
+
+      <header className="text-gray-400 body-font " role="banner">
         <div className="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
-          <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-between">
+          <nav
+            className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-between"
+            role="navigation"
+          >
             <h1 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
               Meet Our{" "}
               <span className="underline underline-offset-3 decoration-8 decoration-blue-400 dark:decoration-blue-600">
@@ -87,11 +106,13 @@ const MeetOurClubs = () => {
               <button
                 onClick={handleAddClubClick}
                 className="ml-4 px-5 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition duration-300 flex items-center gap-2"
+                aria-label="Add new club"
               >
                 <img
                   src="https://www.svgrepo.com/show/522237/plus.svg"
-                  alt="Add club"
+                  alt=""
                   className="w-6 h-6"
+                  aria-hidden="true"
                 />
                 Add New Club
               </button>
@@ -99,7 +120,11 @@ const MeetOurClubs = () => {
           </nav>
         </div>
       </header>
-      <div className="text-white  rounded-md flex items-center justify-center py-2">
+
+      <section
+        className="text-white rounded-md flex items-center justify-center py-2"
+        aria-label="Clubs listing"
+      >
         <div className="container mx-auto px-4">
           {loading ? (
             // Show skeletons while loading
@@ -129,12 +154,16 @@ const MeetOurClubs = () => {
               </div>
             </>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
+              role="list"
+            >
               {clubs.map((club) => (
-                <div
+                <article
                   key={club._id}
                   className="flex flex-col items-center cursor-pointer mb-4 bg-transparent p-6 rounded-lg border-[1px] border-[hsl(var(--secondary))] shadow-lg hover:bg-[hsl(var(--secondary))] transition-transform transform hover:scale-105"
                   onClick={() => handleCardClick(club)}
+                  role="listitem"
                 >
                   <div class="absolute right-0 top-0 h-20 w-20 rounded-2xl bg-gradient-to-r from-[hsl(var(--secondary))] to-[hsl(var(--primary))] opacity-60   blur-3xl"></div>
                   {isClubAdmin && (
@@ -176,16 +205,16 @@ const MeetOurClubs = () => {
                   <h2 className="mt-4 text-lg font-semibold text-center text-white">
                     {club.clubName}
                   </h2>
-
                   <p className="text-center text-gray-400">
-                    Type of Club: {club.clubType}
+                    <span className="sr-only">Club Type:</span> {club.clubType}
                   </p>
-                </div>
+                </article>
               ))}
             </div>
           )}
         </div>
-      </div>
+      </section>
+
       <Footer />
     </>
   );

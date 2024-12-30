@@ -41,7 +41,7 @@ const Cnavbar = () => {
   }, [id]);
 
   return (
-    <nav className="bg-gray-900 shadow shadow-gray-800 w-full rounded-md px-8 mt-10 flex justify-center">
+    <nav className="bg-gray-900 shadow shadow-gray-800 w-full rounded-md px-8 flex justify-center">
       <div className="md:h-16 h-28 mx-auto md:px-4 container flex items-center justify-between flex-wrap md:flex-nowrap">
         {/* Club Logo and Name */}
         <div className="text-indigo-500 md:order-1 flex items-center">

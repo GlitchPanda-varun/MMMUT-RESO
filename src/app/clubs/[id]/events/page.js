@@ -63,187 +63,218 @@ const EventDetails = () => {
     }
   }, []);
 
+  const EventCard = ({ event }) => (
+    <div className="group flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-1">
+      <div className="relative h-56 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
+        <img
+          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          src={event.posterUrl}
+          alt={event.eventName}
+        />
+        <div className="absolute bottom-4 left-4 right-4 z-20">
+          <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">
+            {event.eventName}
+          </h3>
+          <p className="text-gray-200 text-sm line-clamp-2 drop-shadow-lg">
+            {event.eventDescription}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-col flex-grow p-6 space-y-4">
+        <div className="space-y-3">
+          <div className="flex items-center text-gray-600 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300">
+            <svg
+              className="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+            <span className="text-sm font-medium">{event.eventLocation}</span>
+          </div>
+
+          <div className="flex items-center text-gray-600 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300">
+            <svg
+              className="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            <span className="text-sm font-medium">
+              {new Date(event.eventDate).toLocaleDateString("en-US", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+
+          <div className="flex items-center text-gray-600 dark:text-gray-300 group-hover:text-blue-500 transition-colors duration-300">
+            <svg
+              className="w-5 h-5 mr-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span className="text-sm font-medium">
+              Registration Deadline:{" "}
+              {new Date(event.registrationDeadline).toLocaleDateString(
+                "en-US",
+                {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }
+              )}
+            </span>
+          </div>
+        </div>
+
+        <div className="pt-4 mt-auto">
+          <a
+            href={`/events/${event._id}`}
+            className="group/btn inline-flex w-full items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl transition-all duration-300 transform hover:scale-[1.02] focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:outline-none"
+          >
+            View Event Details
+            <svg
+              className="w-5 h-5 ml-2 transform group-hover/btn:translate-x-1 transition-transform duration-300"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Cnavbar />
-      <div className="container mx-auto p-5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {loading ? (
-          <p className="text-lg">Loading...</p>
+          <div className="flex flex-col items-center justify-center h-[60vh] space-y-4">
+            <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-500 border-t-transparent"></div>
+            <p className="text-gray-600 dark:text-gray-300 text-lg font-medium">
+              Loading events...
+            </p>
+          </div>
         ) : (
           club && (
-            <>
-              <h1 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-                <span className="text-blue-600 dark:text-blue-500 m-3 py-3 mt-3">
-                  Upcoming Events{" "}
-                </span>
-              </h1>
-
-              {upcomingEvents.length === 0 ? (
-                <p className="text-xl text-gray-700 dark:text-gray-400">
-                  No upcoming events.
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {upcomingEvents.map((event) => (
-                    <div
-                      key={event._id}
-                      className="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
+            <div className="space-y-16">
+              {/* Upcoming Events Section */}
+              <section>
+                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                  <div className="flex items-center space-x-3">
+                    <span className="inline-block pb-2 border-b-4 border-blue-500">
+                      Upcoming Events
+                    </span>
+                    <span className="text-blue-500 text-2xl">
+                      ({upcomingEvents.length})
+                    </span>
+                  </div>
+                </h2>
+                {upcomingEvents.length === 0 ? (
+                  <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center shadow-md">
+                    <svg
+                      className="w-16 h-16 mx-auto text-gray-400 mb-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      <a
-                        href={event.eventLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <img
-                          className="rounded-t-lg h-auto w-full object-cover"
-                          src={event.posterUrl}
-                          alt={event.eventName}
-                        />
-                      </a>
-                      <div className="p-5">
-                        <a
-                          href={event.eventLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            {event.eventName}
-                          </h5>
-                        </a>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          {event.eventDescription}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Location: {event.eventLocation}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Event Date:{" "}
-                          {new Date(event.eventDate).toLocaleDateString()}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Registration Deadline:{" "}
-                          {new Date(
-                            event.registrationDeadline
-                          ).toLocaleDateString()}
-                        </p>
-
-                        <a
-                          href={`/events/${event._id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        >
-                          Read more
-                          <svg
-                            className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 14 10"
-                          >
-                            <path
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M1 5h12m0 0L9 1m4 4L9 9"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
+                    </svg>
+                    <p className="text-xl text-gray-600 dark:text-gray-300 font-medium">
+                      No upcoming events scheduled at the moment.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {upcomingEvents.map((event) => (
+                      <EventCard key={event._id} event={event} />
+                    ))}
+                  </div>
+                )}
+              </section>
 
               {/* Past Events Section */}
-              <h1 className="mt-8 mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-                <span className="text-red-600 dark:text-red-500 m-3 py-3 mt-3">
-                  Past Events{" "}
-                </span>
-              </h1>
-
-              {pastEvents.length === 0 ? (
-                <p className="text-xl text-gray-700 dark:text-gray-400">
-                  No past events.
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {pastEvents.map((event) => (
-                    <div
-                      key={event._id}
-                      className="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700"
+              <section>
+                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-8">
+                  <div className="flex items-center space-x-3">
+                    <span className="inline-block pb-2 border-b-4 border-red-500">
+                      Past Events
+                    </span>
+                    <span className="text-red-500 text-2xl">
+                      ({pastEvents.length})
+                    </span>
+                  </div>
+                </h2>
+                {pastEvents.length === 0 ? (
+                  <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center shadow-md">
+                    <svg
+                      className="w-16 h-16 mx-auto text-gray-400 mb-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      <a
-                        href={event.eventLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <img
-                          className="rounded-t-lg h-auto w-full object-cover"
-                          src={event.posterUrl}
-                          alt={event.eventName}
-                        />
-                      </a>
-                      <div className="p-5">
-                        <a
-                          href={event.eventLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                            {event.eventName}
-                          </h5>
-                        </a>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          {event.eventDescription}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Location: {event.eventLocation}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Event Date:{" "}
-                          {new Date(event.eventDate).toLocaleDateString()}
-                        </p>
-                        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                          Registration Deadline:{" "}
-                          {new Date(
-                            event.registrationDeadline
-                          ).toLocaleDateString()}
-                        </p>
-                        <a
-                          href={`/events/${event._id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        >
-                          Read more
-                          <svg
-                            className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 14 10"
-                          >
-                            <path
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M1 5h12m0 0L9 1m4 4L9 9"
-                            />
-                          </svg>
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                    <p className="text-xl text-gray-600 dark:text-gray-300 font-medium">
+                      No past events to display.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {pastEvents.map((event) => (
+                      <EventCard key={event._id} event={event} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
           )
         )}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -80,7 +80,7 @@ const ClubForm = () => {
 
   return (
     <>
-      <header className="text-gray-400 body-font mt-12">
+      <header className="text-gray-400 body-font">
         <div className="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
           <nav className="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-between">
             <h1 className="mb-4 text-4xl font-extrabold leading-none tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white">

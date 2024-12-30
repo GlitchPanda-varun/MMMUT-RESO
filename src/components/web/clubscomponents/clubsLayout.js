@@ -36,7 +36,7 @@ export default function ClubLayout({ children }) {
         <Navbar />
         <div className="flex">
           <Hero />
-          <main className="flex-1 p-6">{children}</main>
+          <div className="flex-1 p-6">{children}</div>
         </div>
       </body>
     </html>
