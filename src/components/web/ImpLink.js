@@ -13,43 +13,44 @@ const ImpLink = () => {
   const links = [
     {
       id: 1,
-      title: "Results",
-      description: "See your semester exam result",
-      bgColor: "from-[#FF6B6B] to-[#FF8E8E]",
-      route: "http://172.16.1.250:8081/jasperserver/login.html",
+      title: "Admission",
+      description: "Admission related information",
+      bgColor: "from-[#FF7E5F] to-[#6E5A7C]", // Refreshing mint colors
+      route: "/admission",
       lottieLink:
         "https://lottie.host/67eced01-d83e-4001-959b-40ec7fcb8e34/TMEj5zGNh4.json",
-      icon: "📊",
-    },
-    {
-      id: 2,
-      title: "Profile",
-      description: "View your profile details",
-      bgColor: "from-[#4E95FF] to-[#8AB9FF]",
-      route: "/user/Profile",
-      lottieLink:
-        "https://lottie.host/5e707c8e-20ba-4681-8712-a0a3c9551e06/dtcrumDEo1.json",
-      icon: "👤",
+      icon: "💼",
     },
     {
       id: 3,
       title: "Counselling",
       description: "See college ranking and more",
-      bgColor: "from-[#845EF7] to-[#A48EFF]",
+      bgColor: "from-[#4E95FF] to-[#6E5A7C]",
       route: "/cutoff",
       lottieLink:
         "https://lottie.host/7a12545b-dfe5-4ed1-a94f-910584472832/XsFL4y48Wd.json",
       icon: "🎓",
     },
     {
-      id: 4,
+      id: 2,
       title: "Placements",
       description: "College placement statistics",
-      bgColor: "from-[#51CF66] to-[#8CE99A]",
+      bgColor: "from-[#FFBE65] to-[#A98ECC]",
       route: "/placement",
       lottieLink:
         "https://lottie.host/e58f9b9c-e5f9-41ea-b646-e02a885401b4/af8sADjjBa.json",
       icon: "💼",
+    },
+
+    {
+      id: 4,
+      title: "Results",
+      description: "See your semester exam result",
+      bgColor: "from-[#EDE6FF] to-[#7654F7]",
+      route: "http://172.16.1.250:8081/jasperserver/login.html",
+      lottieLink:
+        "https://lottie.host/67eced01-d83e-4001-959b-40ec7fcb8e34/TMEj5zGNh4.json",
+      icon: "📊",
     },
   ];
 

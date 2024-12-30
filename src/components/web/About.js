@@ -115,7 +115,7 @@ const About = () => {
             {/* CTA Button */}
             <motion.div variants={fadeInUp} className="pt-6">
               <a
-                href="#resources"
+                href="/pyqs"
                 className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
               >
                 Explore Resources
