@@ -1,316 +1,60 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import PlacementBarChart from "../../components/web/placement/chart";
 import PlacementTable from "../../components/web/placement/table";
 import CompanyCard from "../../components/web/placement/cardcomponent";
-
-// Import dummy data
-const dummyData = {
-  "2022-23": {
-    report: {
-      total_cse_boys: "146",
-      total_cse_girls: "47",
-      total_cse: "193",
-      total_IT_boys: "81",
-      total_IT_girls: "20",
-      total_IT: "101",
-      total_ece_boys: "156",
-      total_ece_girls: "43",
-      total_ece: "199",
-      total_ee_boys: "73",
-      total_ee_girls: "16",
-      total_ee: "89",
-      total_me_boys: "132",
-      total_me_girls: "19",
-      total_me: "151",
-      total_ce_boys: "55",
-      total_ce_girls: "31",
-      total_ce: "76",
-      total_che_boys: "38",
-      total_che_girls: "14",
-      total_che: "52",
-      total_mba_boys: "46",
-      total_mba_girls: "25",
-      total_mba: "71",
-      total_bba_boys: "5",
-      total_bba_girls: "1",
-      total_bba: "6",
-      total_mca_boys: "16",
-      total_mca_girls: "5",
-      total_mca: "21",
-      total_mtech_boys: "5",
-      total_mtech_girls: "6",
-      total_mtech: "11",
-      total_msc_boys: "2",
-      total_msc_girls: "1",
-      total_msc: "3",
-      overall_boys: "753",
-      overall_girls: "220",
-      overall_placed: "973",
-      average_pakage: "7.78",
-    },
-    company: [
-      {
-        company_name: "Appventurez Mobitech",
-        cse_boys: "12",
-        cse_girls: "4",
-        IT_boys: "3",
-        IT_girls: "0",
-        ece_boys: "9",
-        ece_girls: "0",
-        ee_boys: "0",
-        ee_girls: "0",
-        me_boys: "0",
-        me_girls: "0",
-        ce_boys: "0",
-        ce_girls: "0",
-        che_boys: "0",
-        che_girls: "0",
-        mba_boys: "0",
-        mba_girls: "0",
-        bba_boys: "0",
-        bba_girls: "0",
-        mca_boys: "0",
-        mca_girls: "0",
-        mtech_boys: "0",
-        mtech_girls: "0",
-        msc_boys: "0",
-        msc_girls: "0",
-        total_boys: "24",
-        total_girls: "4",
-        total_placed: "28",
-        salary: "6.00",
-      },
-      {
-        company_name: "Google",
-        cse_boys: "8",
-        cse_girls: "4",
-        IT_boys: "5",
-        IT_girls: "2",
-        ece_boys: "3",
-        ece_girls: "1",
-        ee_boys: "0",
-        ee_girls: "0",
-        me_boys: "0",
-        me_girls: "0",
-        ce_boys: "0",
-        ce_girls: "0",
-        che_boys: "0",
-        che_girls: "0",
-        mba_boys: "0",
-        mba_girls: "0",
-        bba_boys: "0",
-        bba_girls: "0",
-        mca_boys: "2",
-        mca_girls: "1",
-        mtech_boys: "1",
-        mtech_girls: "0",
-        msc_boys: "0",
-        msc_girls: "0",
-        total_boys: "19",
-        total_girls: "8",
-        total_placed: "27",
-        salary: "25.00",
-      },
-      {
-        company_name: "Microsoft",
-        cse_boys: "6",
-        cse_girls: "3",
-        IT_boys: "4",
-        IT_girls: "2",
-        ece_boys: "2",
-        ece_girls: "1",
-        ee_boys: "0",
-        ee_girls: "0",
-        me_boys: "0",
-        me_girls: "0",
-        ce_boys: "0",
-        ce_girls: "0",
-        che_boys: "0",
-        che_girls: "0",
-        mba_boys: "0",
-        mba_girls: "0",
-        bba_boys: "0",
-        bba_girls: "0",
-        mca_boys: "1",
-        mca_girls: "1",
-        mtech_boys: "1",
-        mtech_girls: "0",
-        msc_boys: "0",
-        msc_girls: "0",
-        total_boys: "14",
-        total_girls: "7",
-        total_placed: "21",
-        salary: "21.50",
-      },
-    ],
-  },
-  "2021-22": {
-    report: {
-      total_cse_boys: "135",
-      total_cse_girls: "42",
-      total_cse: "177",
-      total_IT_boys: "75",
-      total_IT_girls: "18",
-      total_IT: "93",
-      total_ece_boys: "145",
-      total_ece_girls: "38",
-      total_ece: "183",
-      total_ee_boys: "68",
-      total_ee_girls: "15",
-      total_ee: "83",
-      total_me_boys: "125",
-      total_me_girls: "16",
-      total_me: "141",
-      total_ce_boys: "50",
-      total_ce_girls: "28",
-      total_ce: "78",
-      total_che_boys: "35",
-      total_che_girls: "12",
-      total_che: "47",
-      total_mba_boys: "42",
-      total_mba_girls: "22",
-      total_mba: "64",
-      total_bba_boys: "4",
-      total_bba_girls: "2",
-      total_bba: "6",
-      total_mca_boys: "14",
-      total_mca_girls: "4",
-      total_mca: "18",
-      total_mtech_boys: "4",
-      total_mtech_girls: "5",
-      total_mtech: "9",
-      total_msc_boys: "2",
-      total_msc_girls: "1",
-      total_msc: "3",
-      overall_boys: "699",
-      overall_girls: "203",
-      overall_placed: "902",
-      average_pakage: "7.25",
-    },
-    company: [
-      {
-        company_name: "Amazon",
-        cse_boys: "10",
-        cse_girls: "5",
-        IT_boys: "6",
-        IT_girls: "2",
-        ece_boys: "4",
-        ece_girls: "2",
-        ee_boys: "0",
-        ee_girls: "0",
-        me_boys: "0",
-        me_girls: "0",
-        ce_boys: "0",
-        ce_girls: "0",
-        che_boys: "0",
-        che_girls: "0",
-        mba_boys: "0",
-        mba_girls: "0",
-        bba_boys: "0",
-        bba_girls: "0",
-        mca_boys: "2",
-        mca_girls: "1",
-        mtech_boys: "1",
-        mtech_girls: "0",
-        msc_boys: "0",
-        msc_girls: "0",
-        total_boys: "23",
-        total_girls: "10",
-        total_placed: "33",
-        salary: "20.00",
-      },
-    ],
-  },
-  "2020-21": {
-    report: {
-      total_cse_boys: "120",
-      total_cse_girls: "38",
-      total_cse: "158",
-      total_IT_boys: "65",
-      total_IT_girls: "15",
-      total_IT: "80",
-      total_ece_boys: "130",
-      total_ece_girls: "32",
-      total_ece: "162",
-      total_ee_boys: "58",
-      total_ee_girls: "12",
-      total_ee: "70",
-      total_me_boys: "110",
-      total_me_girls: "14",
-      total_me: "124",
-      total_ce_boys: "40",
-      total_ce_girls: "22",
-      total_ce: "62",
-      total_che_boys: "28",
-      total_che_girls: "10",
-      total_che: "38",
-      total_mba_boys: "35",
-      total_mba_girls: "18",
-      total_mba: "53",
-      total_bba_boys: "3",
-      total_bba_girls: "1",
-      total_bba: "4",
-      total_mca_boys: "10",
-      total_mca_girls: "3",
-      total_mca: "13",
-      total_mtech_boys: "3",
-      total_mtech_girls: "4",
-      total_mtech: "7",
-      total_msc_boys: "2",
-      total_msc_girls: "1",
-      total_msc: "3",
-      overall_boys: "680",
-      overall_girls: "195",
-      overall_placed: "875",
-      average_pakage: "6.95",
-    },
-    company: [
-      {
-        company_name: "Amazon",
-        cse_boys: "8",
-        cse_girls: "4",
-        IT_boys: "5",
-        IT_girls: "2",
-        ece_boys: "3",
-        ece_girls: "1",
-        ee_boys: "0",
-        ee_girls: "0",
-        me_boys: "0",
-        me_girls: "0",
-        ce_boys: "0",
-        ce_girls: "0",
-        che_boys: "0",
-        che_girls: "0",
-        mba_boys: "0",
-        mba_girls: "0",
-        bba_boys: "0",
-        bba_girls: "0",
-        mca_boys: "2",
-        mca_girls: "1",
-        mtech_boys: "1",
-        mtech_girls: "0",
-        msc_boys: "0",
-        msc_girls: "0",
-        total_boys: "19",
-        total_girls: "8",
-        total_placed: "27",
-        salary: "20.00",
-      },
-    ],
-  },
-};
 
 const PlacementPage = () => {
   const [selectedBranch, setSelectedBranch] = useState("All");
   const [selectedSession, setSelectedSession] = useState("2022-23");
   const [sortOrder, setSortOrder] = useState("highest");
+  const [placementData, setPlacementData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const placementData = dummyData[selectedSession];
+  // Fetch data from API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(`https://personal-reso-server.vercel.app/api/placement?session=${selectedSession}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch data');
+        }
+        const data = await response.json();
+        setPlacementData(data);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+        console.error('Error fetching placement data:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [selectedSession]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-white">Loading...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-red-500">Error: {error}</div>
+      </div>
+    );
+  }
+
   const companyData = placementData?.company || [];
 
-  // Available sessions for dropdown
-  const sessions = Object.keys(dummyData).sort().reverse();
+  // Available sessions - hardcoded since API doesn't provide session list
+  const sessions = ["2022-23", "2021-22"];
 
   // Enhanced filter logic
   const filteredCompanyData = companyData.filter((company) => {
