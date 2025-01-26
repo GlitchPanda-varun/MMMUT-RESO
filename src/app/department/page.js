@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Head from "next/head";
 import { siteConfig } from "@/app/metadata";
+import { departmentMetadata } from "./metadata";
 
 import { FiArrowRight, FiUsers, FiBookOpen } from "react-icons/fi";
 
@@ -219,32 +220,6 @@ const departments = [
   },
 ];
 
-// Add metadata export
-export const metadata = {
-  title: "Academic Departments | MMMUT Engineering College",
-  description:
-    "Explore our diverse range of engineering departments at MMMUT, including Civil, Mechanical, Electrical, Computer Science, Electronics & Communication, and Information Technology.",
-  openGraph: {
-    title: "Academic Departments | MMMUT Engineering College",
-    description:
-      "Discover academic programs and departments at MMMUT Engineering College. Learn about our faculty, courses, and research opportunities.",
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "MMMUT Academic Departments",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Academic Departments | MMMUT Engineering College",
-    description: "Explore engineering departments at MMMUT Engineering College",
-    images: [siteConfig.ogImage],
-  },
-};
-
 const DepartmentPage = () => {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -270,8 +245,8 @@ const DepartmentPage = () => {
   return (
     <>
       <Head>
-        <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
+        <title>{departmentMetadata.title}</title>
+        <meta name="description" content={departmentMetadata.description} />
         <meta
           name="keywords"
           content="engineering departments, MMMUT, engineering college, academic programs, engineering courses"
@@ -332,7 +307,7 @@ const DepartmentPage = () => {
                 {/* Glass Effect Background */}
                 <div className="absolute inset-0">
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-soft-light" />
+                  {/* <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-soft-light" /> */}
                   <div className="absolute inset-0 bg-gradient-to-br from-transparent to-white/[0.02]" />
                 </div>
 

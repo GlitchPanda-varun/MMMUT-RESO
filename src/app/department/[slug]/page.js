@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import Head from "next/head";
 import { siteConfig } from "@/app/metadata";
+import { generateDepartmentMetadata } from "./metadata";
 
 import {
   FiUsers,
@@ -277,7 +278,6 @@ const DepartmentDetail = () => {
 
   const department = departments.find((dept) => dept.slug === slug);
 
-  // Early return with proper component structure and metadata
   if (!department) {
     return (
       <>
@@ -305,9 +305,7 @@ const DepartmentDetail = () => {
     );
   }
 
-  // Department-specific metadata
-  const pageTitle = `${department.name} Department | MMMUT Engineering College`;
-  const pageDescription = `Learn about ${department.name} at MMMUT. ${department.description} Explore our faculty, courses, vision, and mission.`;
+  const metadata = generateDepartmentMetadata(department);
 
   const quickLinks = [
     {
@@ -371,25 +369,18 @@ const DepartmentDetail = () => {
   return (
     <>
       <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta
-          name="keywords"
-          content={`${
-            department.name
-          }, MMMUT, engineering department, ${department.courses
-            .map((c) => c.name)
-            .join(", ")}`}
-        />
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <meta name="keywords" content={metadata.keywords} />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
+        <meta property="og:title" content={metadata.openGraph.title} />
         <meta
-          property="og:url"
-          content={`${siteConfig.url}/department/${slug}`}
+          property="og:description"
+          content={metadata.openGraph.description}
         />
-        <meta property="og:image" content={department.image[0]} />
-        <link rel="canonical" href={`${siteConfig.url}/department/${slug}`} />
+        <meta property="og:url" content={metadata.openGraph.url} />
+        <meta property="og:image" content={metadata.openGraph.images[0]} />
+        <link rel="canonical" href={metadata.openGraph.url} />
       </Head>
 
       <main className="min-h-screen bg-[#030712] text-white">
