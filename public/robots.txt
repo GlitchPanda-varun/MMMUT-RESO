@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://student.mmmut.xyz/sitemap.xml 
+Sitemap: https://www.mmmut.xyz/sitemap.xml 
