@@ -408,46 +408,53 @@ const AdmissionPage = () => {
       <div role="main" aria-label="MMMUT Admission Information">
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
           {/* Hero Section with semantic HTML */}
-          <header
-            role="banner"
-            className="bg-gradient-to-r from-blue-800 via-blue-600 to-blue-900 relative overflow-hidden"
-          >
-            {/* Add animated background elements */}
+          <header className="relative h-[70vh] sm:h-[80vh] lg:h-[90vh] w-full overflow-hidden">
+            {/* Background Image with Overlay */}
             <div className="absolute inset-0">
-              <div className="absolute inset-0 bg-[url('/images/mmmut-campus.jpg')] opacity-10 bg-cover bg-center" />
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-800/90 via-blue-600/90 to-blue-900/90" />
+              <img
+                src="/images/mmmut-campus.jpg"
+                alt="MMMUT Campus"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 via-blue-800/80 to-blue-900/90 opacity-40" />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="relative" // Add relative positioning
-            >
-              <div className="max-w-7xl mx-auto py-12 sm:py-24 px-4 sm:px-6 lg:px-8">
-                {" "}
-                {/* Increased padding */}
-                <div className="text-center space-y-4 sm:space-y-8">
-                  {" "}
-                  {/* Increased spacing */}
-                  <h1 className="text-5xl font-extrabold text-white sm:text-6xl md:text-7xl tracking-tight">
-                    <span className="block">MMMUT Admission</span>
-                    <span className="block text-blue-300">2024-2025</span>
+            {/* Floating Elements - Decorative */}
+            <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+              <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+            </div>
+
+            {/* Content */}
+            <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col justify-center h-full">
+                <div className="max-w-3xl">
+                  {/* Badge */}
+                  <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 backdrop-blur-sm border border-blue-200/20 mb-6">
+                    <span className="animate-pulse w-2 h-2 rounded-full bg-blue-600 mr-2" />
+                    <span className="text-blue-200 font-medium">Admissions Open 2024-25</span>
+                  </div>
+
+                  {/* Main Title */}
+                  <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    Shape Your Future at{' '}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-indigo-300">
+                      MMMUT
+                    </span>
                   </h1>
-                  <p className="mt-6 max-w-lg mx-auto text-xl text-blue-100 sm:text-2xl md:mt-8 md:text-3xl md:max-w-3xl">
-                    Complete guide for admission to Madan Mohan Malaviya
-                    University of Technology, Gorakhpur
+
+                  {/* Description */}
+                  <p className="text-lg sm:text-xl text-blue-100/90 mb-8 max-w-2xl">
+                    Join one of India's premier technical institutions. Experience world-class education,
+                    cutting-edge research facilities, and a vibrant campus life.
                   </p>
-                  {/* Add CTA button */}
-                  <div className="mt-8">
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-full text-blue-900 bg-white hover:bg-blue-50 transition-colors duration-300"
-                    >
+
+                  {/* CTA Buttons */}
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <button className="px-8 py-4 bg-white text-blue-900 rounded-full font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center group">
                       Apply Now
                       <svg
-                        className="ml-2 -mr-1 w-5 h-5"
+                        className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -459,11 +466,60 @@ const AdmissionPage = () => {
                           d="M13 7l5 5m0 0l-5 5m5-5H6"
                         />
                       </svg>
-                    </motion.button>
+                    </button>
+                    <button className="px-8 py-4 border-2 border-white/20 text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm flex items-center justify-center">
+                      Download Brochure
+                      <svg
+                        className="w-5 h-5 ml-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {/* Stats */}
+                  <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                    {[
+                      { label: 'Years of Excellence', value: '60+' },
+                      { label: 'Students', value: '12,000+' },
+                      { label: 'Courses', value: '30+' },
+                      { label: 'Placement Rate', value: '95%' },
+                    ].map((stat, index) => (
+                      <div key={index} className="text-center">
+                        <div className="text-2xl sm:text-3xl font-bold text-white mb-1">{stat.value}</div>
+                        <div className="text-sm text-blue-200/80">{stat.label}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
+
+            {/* Scroll Indicator */}
+            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
+              <span className="text-blue-200 text-sm mb-2">Scroll to explore</span>
+              <svg
+                className="w-6 h-6 text-blue-200"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                />
+              </svg>
+            </div>
           </header>
 
           <Suspense fallback={<LoadingSpinner />}>
