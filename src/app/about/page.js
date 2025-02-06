@@ -1,6 +1,5 @@
-import { useRouter } from "next/router"
+import { redirect } from "next/navigation";
 
 export default function AboutPage() {
-    const router = useRouter()
-    return router.push("/about/MMMUT")
+    redirect("/about/MMMUT");
 }
