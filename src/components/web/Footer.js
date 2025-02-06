@@ -92,9 +92,9 @@ function Footer() {
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
-          {/* Logo and Social Links Section */}
-          <div className="col-span-1 lg:col-span-2">
+        <div className="flex flex-col lg:flex-row lg:justify-between gap-12">
+          {/* Left Side - Logo and Description */}
+          <div className="lg:w-1/3">
             <div className="flex items-center space-x-3 mb-6">
               <Image
                 src="https://i.postimg.cc/RCQ13sHY/MMMUT-LOGO-IFK-WHICH-ONE-copy-total-white-removebg-p.png"
@@ -109,7 +109,7 @@ function Footer() {
               Empowering MMMUT students with comprehensive educational
               resources, study materials, and career opportunities.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-4 mb-8 lg:mb-0">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
@@ -125,55 +125,55 @@ function Footer() {
             </div>
           </div>
 
-          {/* Links Sections */}
-          {footerLinks.map((section) => (
-            <div key={section.title} className="col-span-1">
-              <h3 className="text-white font-semibold mb-4">{section.title}</h3>
-              <ul className="space-y-3">
-                {section.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-gray-400 hover:text-white transition-colors duration-200"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Right Side - Links Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:w-2/3">
+            {footerLinks.map((section) => (
+              <div key={section.title} className="col-span-1">
+                <h3 className="text-white font-semibold mb-4">{section.title}</h3>
+                <ul className="space-y-3">
+                  {section.links.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        href={link.href}
+                        className="text-gray-400 hover:text-white transition-colors duration-200 text-sm"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Footer Bottom */}
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="md:flex md:items-center md:justify-between">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="text-sm text-gray-400">
               © {new Date().getFullYear()} MMMUT RESO. All rights reserved.
             </div>
-            <div className="mt-4 md:mt-0">
-              <div className="flex space-x-6 text-sm text-gray-400">
-                <Link
-                  href="/terms"
-                  className="hover:text-white transition-colors duration-200"
-                >
-                  Terms
-                </Link>
-                <Link
-                  href="/privacy"
-                  className="hover:text-white transition-colors duration-200"
-                >
-                  Privacy
-                </Link>
-                <Link
-                  href="/cookies"
-                  className="hover:text-white transition-colors duration-200"
-                >
-                  Cookies
-                </Link>
-              </div>
+            <div className="flex flex-wrap gap-6 text-sm text-gray-400">
+              <Link
+                href="/terms"
+                className="hover:text-white transition-colors duration-200"
+              >
+                Terms
+              </Link>
+              <Link
+                href="/privacy"
+                className="hover:text-white transition-colors duration-200"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/cookies"
+                className="hover:text-white transition-colors duration-200"
+              >
+                Cookies
+              </Link>
             </div>
           </div>
         </div>
