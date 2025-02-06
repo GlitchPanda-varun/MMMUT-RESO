@@ -142,7 +142,7 @@ export default function JobOpportunities() {
         />
       </Head>
 
-      <main className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-black text-white">
         <header className="w-full bg-black/90 backdrop-blur-lg">
           <div className="container mx-auto px-6 md:px-20 lg:px-12">
             {/* Semantic heading structure */}
@@ -166,9 +166,8 @@ export default function JobOpportunities() {
               >
                 <Tab
                   as={Link}
-                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
-                    pathname === "/jobs" ? "bg-[#121f35]" : "bg-[#1f2c41]"
-                  }`}
+                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${pathname === "/jobs" ? "bg-[#121f35]" : "bg-[#1f2c41]"
+                    }`}
                   key="alljobs"
                   title="All Jobs"
                   href="/jobs"
@@ -177,11 +176,10 @@ export default function JobOpportunities() {
                 </Tab>
                 <Tab
                   as={Link}
-                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
-                    pathname === "/jobs/intern"
+                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${pathname === "/jobs/intern"
                       ? "bg-[#121f35]"
                       : "bg-[#1f2c41]"
-                  }`}
+                    }`}
                   key="intern"
                   title="Intern"
                   href="/jobs/intern"
@@ -190,11 +188,10 @@ export default function JobOpportunities() {
                 </Tab>
                 <Tab
                   as={Link}
-                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
-                    pathname === "/jobs/fulltime"
+                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${pathname === "/jobs/fulltime"
                       ? "bg-[#121f35]"
                       : "bg-[#1f2c41]"
-                  }`}
+                    }`}
                   key="fulltime"
                   title="Full Time"
                   href="/jobs/fulltime"
@@ -203,11 +200,10 @@ export default function JobOpportunities() {
                 </Tab>
                 <Tab
                   as={Link}
-                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${
-                    pathname === "/jobs/hackathon"
+                  className={`text-white transition duration-300 ease-in-out transform hover:bg-[#121f35] ${pathname === "/jobs/hackathon"
                       ? "bg-[#121f35]"
                       : "bg-[#1f2c41]"
-                  }`}
+                    }`}
                   key="hackathon"
                   title="Hackathon"
                   href="/jobs/hackathon"
@@ -280,7 +276,7 @@ export default function JobOpportunities() {
             </main>
           </div>
         </header>
-      </main>
+      </div>
     </>
   );
 }

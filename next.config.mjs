@@ -16,6 +16,7 @@ const nextConfig = {
       "cdnl.iconscout.com",
       "cdn-icons-mp4",
       "app.lottiefiles.com",
+      "mmmut.ac.in",
     ],
   },
   experimental: {

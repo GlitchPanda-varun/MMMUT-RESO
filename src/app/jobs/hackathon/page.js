@@ -54,7 +54,7 @@ export default function JobOpportunitiesSlug() {
   };
 
   return (
-    <div className="sticky top-0 w-full h-full py-4 bg-black text-white">
+    <div className="sticky top-0 w-full h-full bg-black text-white">
       <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
         <h1 className="text-3xl font-bold leading-9 pt-6 py-6 tracking-tight text-center sm:text-4xl sm:leading-10">
           Hackathon
@@ -68,11 +68,10 @@ export default function JobOpportunitiesSlug() {
           >
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
-                pathname === "/jobs"
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs"
                   ? "bg-[#0f1a25] text-white"
                   : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
-              }`}
+                }`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
@@ -81,11 +80,10 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
-                pathname === "/jobs/intern"
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/intern"
                   ? "bg-[#0f1a25] text-white"
                   : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
-              }`}
+                }`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
@@ -94,11 +92,10 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
-                pathname === "/jobs/fulltime"
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/fulltime"
                   ? "bg-[#0f1a25] text-white"
                   : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
-              }`}
+                }`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
@@ -107,11 +104,10 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${
-                pathname === "/jobs/hackathon"
+              className={`rounded-t-md p-2 transition duration-300 ease-in-out ${pathname === "/jobs/hackathon"
                   ? "bg-[#0f1a25] text-white"
                   : "bg-[#1f2c41] text-white hover:bg-[#0f1a25]"
-              }`}
+                }`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"

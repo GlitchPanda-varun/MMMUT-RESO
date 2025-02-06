@@ -52,7 +52,7 @@ export default function JobOpportunitiesSlug() {
   };
 
   return (
-    <div className="sticky top-0 w-full h-full py-4 bg-black text-white">
+    <div className="sticky top-0 w-full h-full bg-black text-white">
       <div className="container mx-auto px-6 pb-24 md:px-20 lg:px-12">
         <h1 className="text-3xl font-bold leading-9 pt-6 py-6 tracking-tight text-center sm:text-4xl sm:leading-10">
           Full Time
@@ -66,9 +66,8 @@ export default function JobOpportunitiesSlug() {
           >
             <Tab
               as={Link}
-              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${
-                pathname === "/jobs" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
-              }`}
+              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
+                }`}
               key="alljobs"
               title="All Jobs"
               href="/jobs"
@@ -77,9 +76,8 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${
-                pathname === "/jobs/intern" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
-              }`}
+              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/intern" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
+                }`}
               key="intern"
               title="Intern"
               href="/jobs/intern"
@@ -88,9 +86,8 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${
-                pathname === "/jobs/fulltime" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
-              }`}
+              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/fulltime" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
+                }`}
               key="fulltime"
               title="Full Time"
               href="/jobs/fulltime"
@@ -99,9 +96,8 @@ export default function JobOpportunitiesSlug() {
             </Tab>
             <Tab
               as={Link}
-              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${
-                pathname === "/jobs/hackathon" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
-              }`}
+              className={`text-white transition duration-300 ease-in-out transform hover:scale-105 ${pathname === "/jobs/hackathon" ? "bg-[#1a2534]" : "bg-[#1f2c41]"
+                }`}
               key="hackathon"
               title="Hackathon"
               href="/jobs/hackathon"

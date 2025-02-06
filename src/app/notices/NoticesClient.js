@@ -6,7 +6,43 @@ import { RingLoader } from "react-spinners";
 
 const NoticesClient = () => {
   const router = useRouter();
-  const [currentNotice, setCurrentNotice] = useState(null);
+  const [currentNotice, setCurrentNotice] = useState({
+    _id: 'default-cgpa',
+    title: 'How to Calculate CGPA - Student Guide',
+    subject: 'Important Information for All Students',
+    postedBy: { name: 'Academic Section' },
+    content: `
+    Exams and Marks Distribution
+
+    Exams in a Semester:
+    - Minor Exams: Minor exams are conducted of 30 Marks.
+    - Major Exam: 1 Major exam with a total of 50 marks.
+    - Practicals: Practical exams combined with minor account for a total of 50 marks.
+
+    How CGPA is Calculated
+    Formula: CGPA = (Sum of Grade Points obtained in all subjects) / (Total Number of Credits)
+
+    Explanation:
+    - Each subject is assigned a certain number of credits.
+    - Grade Points for each subject are multiplied by the number of credits for that subject.
+    - The total of these products is then divided by the total number of credits to get the CGPA.
+
+    Example:
+    If you have taken 5 subjects with the following credits and Grade Points:
+    Subject 1: 4 credits, 8 GP
+    Subject 2: 4 credits, 7 GP
+    Subject 3: 3 credits, 9 GP
+    Subject 4: 2 credits, 6 GP
+    Subject 5: 4 credits, 8 GP
+
+    CGPA calculation would be:
+    CGPA = [(4*8) + (4*7) + (3*9) + (2*6) + (4*8)] / (3+4+3+2+4)
+    CGPA = (28 + 28 + 27 + 12 + 32) / 16
+    CGPA = 128 / 16
+    CGPA = 7.68
+    `,
+    createdAt: new Date().toISOString(),
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const [notices, setNotices] = useState([]);
   const [totalPages, setTotalPages] = useState(0);
@@ -117,11 +153,10 @@ const NoticesClient = () => {
                     <div
                       key={notice._id}
                       onClick={() => setCurrentNotice(notice)}
-                      className={`p-4 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 ${
-                        currentNotice?._id === notice._id
-                          ? "bg-indigo-50 dark:bg-gray-700/70 border-l-4 border-indigo-500"
-                          : ""
-                      }`}
+                      className={`p-4 cursor-pointer transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 ${currentNotice?._id === notice._id
+                        ? "bg-indigo-50 dark:bg-gray-700/70 border-l-4 border-indigo-500"
+                        : ""
+                        }`}
                     >
                       <h3 className="font-medium text-gray-900 dark:text-gray-100 mb-1">
                         {notice.title}
@@ -213,12 +248,20 @@ const NoticesClient = () => {
                   </div>
 
                   <div className="flex-1 p-6">
-                    <iframe
-                      src={currentNotice.fileUrl}
-                      className="w-full h-[calc(100vh-400px)] rounded-lg border border-gray-200 dark:border-gray-700 transition-all"
-                      title={currentNotice.title}
-                      loading="lazy"
-                    />
+                    {currentNotice._id === 'default-cgpa' ? (
+                      <div className="prose dark:prose-invert max-w-none">
+                        <pre className="whitespace-pre-wrap font-sans text-sm">
+                          {currentNotice.content}
+                        </pre>
+                      </div>
+                    ) : (
+                      <iframe
+                        src={currentNotice.fileUrl}
+                        className="w-full h-[calc(100vh-400px)] rounded-lg border border-gray-200 dark:border-gray-700 transition-all"
+                        title={currentNotice.title}
+                        loading="lazy"
+                      />
+                    )}
                   </div>
                 </div>
               ) : (

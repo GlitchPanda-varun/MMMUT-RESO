@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import PlacementBarChart from "../../components/web/placement/chart";
 import PlacementTable from "../../components/web/placement/table";
 import CompanyCard from "../../components/web/placement/cardcomponent";
+import { Download } from 'lucide-react';
 
 const PlacementPage = () => {
   const [selectedBranch, setSelectedBranch] = useState("All");
@@ -37,8 +38,75 @@ const PlacementPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <div className="text-white">Loading...</div>
+      <div className="min-h-screen bg-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Header Skeleton */}
+          <header className="text-center mb-10">
+            <div className="h-10 w-96 mx-auto bg-gray-800 rounded-lg animate-pulse mb-2"></div>
+            <div className="h-6 w-80 mx-auto bg-gray-800 rounded-lg animate-pulse"></div>
+          </header>
+
+          {/* Stats Cards Skeleton */}
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {[...Array(4)].map((_, index) => (
+              <div
+                key={index}
+                className="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 animate-pulse"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <div className="h-4 w-24 bg-gray-700 rounded"></div>
+                  <div className="h-8 w-8 bg-gray-700 rounded"></div>
+                </div>
+                <div className="h-8 w-20 bg-gray-700 rounded"></div>
+              </div>
+            ))}
+          </section>
+
+          {/* Filters Section Skeleton */}
+          <section className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 mb-8 border border-gray-700">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[...Array(3)].map((_, index) => (
+                <div key={index} className="space-y-2">
+                  <div className="h-4 w-24 bg-gray-700 rounded animate-pulse"></div>
+                  <div className="h-10 w-full bg-gray-700 rounded animate-pulse"></div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Analytics Section Skeleton */}
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            {[...Array(2)].map((_, index) => (
+              <div
+                key={index}
+                className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700"
+              >
+                <div className="h-6 w-48 bg-gray-700 rounded animate-pulse mb-6"></div>
+                <div className="h-64 bg-gray-700 rounded animate-pulse"></div>
+              </div>
+            ))}
+          </section>
+
+          {/* Companies Section Skeleton */}
+          <section className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-6 border border-gray-700">
+            <div className="h-6 w-48 bg-gray-700 rounded animate-pulse mb-6"></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {[...Array(8)].map((_, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-700/50 rounded-xl p-4 animate-pulse"
+                >
+                  <div className="h-6 w-3/4 bg-gray-600 rounded mb-4"></div>
+                  <div className="space-y-2">
+                    <div className="h-4 w-1/2 bg-gray-600 rounded"></div>
+                    <div className="h-4 w-2/3 bg-gray-600 rounded"></div>
+                    <div className="h-4 w-1/3 bg-gray-600 rounded"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     );
   }
@@ -128,7 +196,18 @@ const PlacementPage = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-gray-900" role="main">
+    <div className="min-h-screen bg-gray-900 relative" role="main">
+      <a
+        href="https://www.mmmut.ac.in/pdf/Resume%20Template%202022-23.docx"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed right-6 bottom-6 flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 z-50 group"
+        aria-label="Download Resume Template"
+      >
+        <Download className="w-5 h-5 transition-transform group-hover:scale-110" />
+        <span className="font-sans">Resume Template</span>
+      </a>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header Section */}
         <header className="text-center mb-10">
@@ -274,7 +353,7 @@ const PlacementPage = () => {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 };
 
