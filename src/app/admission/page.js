@@ -407,22 +407,24 @@ const AdmissionPage = () => {
 
       <div role="main" aria-label="MMMUT Admission Information">
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-          {/* Hero Section with semantic HTML */}
+          {/* Hero Section */}
           <header className="relative h-[70vh] sm:h-[80vh] lg:h-[90vh] w-full overflow-hidden">
             {/* Background Image with Overlay */}
             <div className="absolute inset-0">
               <img
-                src="/images/mmmut-campus.jpg"
+                src="/images/mmmut.png"
                 alt="MMMUT Campus"
                 className="w-full h-full object-cover"
+                loading="eager"
+                priority="true"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-900/90 via-blue-800/80 to-blue-900/90 opacity-40" />
+              <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-blue-900/95 via-blue-800/85 to-blue-900/95 opacity-25" />
             </div>
 
             {/* Floating Elements - Decorative */}
-            <div className="absolute inset-0 overflow-hidden">
-              <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
-              <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              <div className="absolute top-1/4 left-1/4 w-32 sm:w-64 h-32 sm:h-64 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+              <div className="absolute bottom-1/3 right-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
             </div>
 
             {/* Content */}
@@ -430,31 +432,30 @@ const AdmissionPage = () => {
               <div className="flex flex-col justify-center h-full">
                 <div className="max-w-3xl">
                   {/* Badge */}
-                  <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 backdrop-blur-sm border border-blue-200/20 mb-6">
-                    <span className="animate-pulse w-2 h-2 rounded-full bg-blue-600 mr-2" />
-                    <span className="text-blue-200 font-medium">Admissions Open 2024-25</span>
-                  </div>
+                  {/* <div className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-500/10 backdrop-blur-sm border border-blue-200/20 mb-4 sm:mb-6">
+                    <span className="animate-pulse w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-400 mr-2" />
+                    <span className="text-sm sm:text-base text-gray-800 font-medium">Admissions Open 2024-25</span>
+                  </div> */}
 
                   {/* Main Title */}
-                  <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-                    Shape Your Future at{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-indigo-300">
-                      MMMUT
+                  <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-orange-500 mb-4 sm:mb-6 leading-tight">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-blue-100 to-blue-300">
+                      Madan Mohan Malaviya University of Technology
                     </span>
                   </h1>
 
-                  {/* Description */}
-                  <p className="text-lg sm:text-xl text-blue-100/90 mb-8 max-w-2xl">
-                    Join one of India's premier technical institutions. Experience world-class education,
+                  {/* Description - Now visible on mobile
+                  <p className="text-base sm:text-lg text-blue-100/90 mb-6 sm:mb-8 max-w-2xl">
+                    Join one of the premier technical institutions. Experience world-class education,
                     cutting-edge research facilities, and a vibrant campus life.
-                  </p>
+                  </p> */}
 
                   {/* CTA Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <button className="px-8 py-4 bg-white text-blue-900 rounded-full font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center group">
-                      Apply Now
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                    <button className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white text-blue-900 rounded-full font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center group">
+                      <span>Apply Now</span>
                       <svg
-                        className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
+                        className="w-4 h-4 sm:w-5 sm:h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -467,10 +468,10 @@ const AdmissionPage = () => {
                         />
                       </svg>
                     </button>
-                    <button className="px-8 py-4 border-2 border-white/20 text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm flex items-center justify-center">
-                      Download Brochure
+                    <button className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border-2 border-white/20 text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm flex items-center justify-center">
+                      <span>Download Brochure</span>
                       <svg
-                        className="w-5 h-5 ml-2"
+                        className="w-4 h-4 sm:w-5 sm:h-5 ml-2"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -486,16 +487,19 @@ const AdmissionPage = () => {
                   </div>
 
                   {/* Stats */}
-                  <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                  <div className="mt-8 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                     {[
                       { label: 'Years of Excellence', value: '60+' },
                       { label: 'Students', value: '12,000+' },
                       { label: 'Courses', value: '30+' },
                       { label: 'Placement Rate', value: '95%' },
                     ].map((stat, index) => (
-                      <div key={index} className="text-center">
-                        <div className="text-2xl sm:text-3xl font-bold text-white mb-1">{stat.value}</div>
-                        <div className="text-sm text-blue-200/80">{stat.label}</div>
+                      <div
+                        key={index}
+                        className="bg-white/5 backdrop-blur-sm rounded-lg p-3 sm:p-4 text-center border border-white/10 hover:bg-white/10 transition-colors"
+                      >
+                        <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{stat.value}</div>
+                        <div className="text-xs sm:text-sm text-blue-200/80">{stat.label}</div>
                       </div>
                     ))}
                   </div>
@@ -504,10 +508,10 @@ const AdmissionPage = () => {
             </div>
 
             {/* Scroll Indicator */}
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
-              <span className="text-blue-200 text-sm mb-2">Scroll to explore</span>
+            <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
+              <span className="text-blue-200 text-xs sm:text-sm mb-2">Scroll to explore</span>
               <svg
-                className="w-6 h-6 text-blue-200"
+                className="w-5 h-5 sm:w-6 sm:h-6 text-blue-200"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
