@@ -489,17 +489,21 @@ const AdmissionPage = () => {
                   {/* Stats */}
                   <div className="mt-8 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                     {[
-                      { label: 'Years of Excellence', value: '60+' },
-                      { label: 'Students', value: '12,000+' },
-                      { label: 'Courses', value: '30+' },
-                      { label: 'Placement Rate', value: '95%' },
+                      { label: "Years of Excellence", value: "60+" },
+                      { label: "Students", value: "12,000+" },
+                      { label: "Courses", value: "30+" },
+                      { label: "Placement Rate", value: "95%" },
                     ].map((stat, index) => (
                       <div
                         key={index}
                         className="bg-white/5 backdrop-blur-sm rounded-lg p-3 sm:p-4 text-center border border-white/10 hover:bg-white/10 transition-colors"
                       >
-                        <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">{stat.value}</div>
-                        <div className="text-xs sm:text-sm text-blue-200/80">{stat.label}</div>
+                        <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1">
+                          {stat.value}
+                        </div>
+                        <div className="text-xs sm:text-sm text-blue-200/80">
+                          {stat.label}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -509,7 +513,9 @@ const AdmissionPage = () => {
 
             {/* Scroll Indicator */}
             <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
-              <span className="text-blue-200 text-xs sm:text-sm mb-2">Scroll to explore</span>
+              <span className="text-blue-200 text-xs sm:text-sm mb-2">
+                Scroll to explore
+              </span>
               <svg
                 className="w-5 h-5 sm:w-6 sm:h-6 text-blue-200"
                 fill="none"
@@ -572,46 +578,135 @@ const AdmissionPage = () => {
                     </Tab.List>
                   </div>
 
-                  <Tab.Panels className="p-4 sm:p-6">
-                    {Object.values(categories).map((posts, idx) => (
-                      <Tab.Panel
-                        key={idx}
-                        className={classNames(
-                          "rounded-xl focus:outline-none",
-                          "ring-white/60 ring-offset-2 ring-offset-blue-400"
-                        )}
-                        role="tabpanel"
-                      >
-                        <motion.div
-                          variants={staggerContainer}
-                          initial="initial"
-                          animate="animate"
-                          className="space-y-8"
-                        >
-                          {posts.map((post) => (
+                  <div className="flex flex-col lg:flex-row">
+                    <div className="lg:w-3/4">
+                      <Tab.Panels className="p-4 sm:p-6">
+                        {Object.values(categories).map((posts, idx) => (
+                          <Tab.Panel
+                            key={idx}
+                            className={classNames(
+                              "rounded-xl focus:outline-none",
+                              "ring-white/60 ring-offset-2 ring-offset-blue-400"
+                            )}
+                            role="tabpanel"
+                          >
                             <motion.div
-                              key={post.title}
-                              variants={fadeIn}
-                              className="space-y-4 sm:space-y-6 bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-8"
+                              variants={staggerContainer}
+                              initial="initial"
+                              animate="animate"
+                              className="space-y-8"
                             >
-                              <div className="border-l-4 border-blue-500 pl-6">
-                                <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 dark:from-blue-400 dark:to-blue-600 bg-clip-text text-transparent">
-                                  {post.title}
-                                </h2>
-                              </div>
-                              <motion.div
-                                className="prose prose-blue max-w-none dark:prose-invert"
-                                whileHover={{ scale: 1.01 }}
+                              {posts.map((post) => (
+                                <motion.div
+                                  key={post.title}
+                                  variants={fadeIn}
+                                  className="space-y-4 sm:space-y-6 bg-white dark:bg-gray-800 rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-4 sm:p-8"
+                                >
+                                  <div className="border-l-4 border-blue-500 pl-6">
+                                    <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 dark:from-blue-400 dark:to-blue-600 bg-clip-text text-transparent">
+                                      {post.title}
+                                    </h2>
+                                  </div>
+                                  <motion.div
+                                    className="prose prose-blue max-w-none dark:prose-invert"
+                                    whileHover={{ scale: 1.01 }}
+                                    transition={{ duration: 0.2 }}
+                                  >
+                                    {post.content}
+                                  </motion.div>
+                                </motion.div>
+                              ))}
+                            </motion.div>
+                          </Tab.Panel>
+                        ))}
+                      </Tab.Panels>
+                    </div>
+
+                    <div className="lg:w-1/4 p-4 sm:p-6">
+                      <div className="sticky top-4">
+                        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                          <div className="p-4 bg-gradient-to-r from-blue-600 to-blue-700">
+                            <h3 className="text-lg font-semibold text-white">
+                              Admission Brochures
+                            </h3>
+                          </div>
+                          <div className="divide-y divide-gray-200 dark:divide-gray-700 max-h-[600px] overflow-y-auto">
+                            {[
+                              {
+                                title:
+                                  "Admission Brochure MET-PhD January Session (2024-25)",
+                                link: "https://mmmut.ac.in/pdf/BrochureInternationalStudentsJan2024-25.pdf",
+                              },
+                              {
+                                title:
+                                  "Admission Brochure for International Students (2024-25)",
+                                link: "https://mmmut.ac.in/pdf/BrochureInternationalStudents2024-25.pdf",
+                              },
+                              {
+                                title: "Admission Brochure for PhD (2024-25)",
+                                link: "https://mmmut.ac.in/pdf/MET-PhD-2024.pdf",
+                              },
+                              {
+                                title:
+                                  "Admission Brochure for M.Sc programme 2024-25",
+                                link: "https://mmmut.ac.in/pdf/M.Sc_InformationBrochure.pdf",
+                              },
+                              {
+                                title:
+                                  "Admission Brochure for M.Tech Programme 2024-25",
+                                link: "https://mmmut.ac.in/pdf/M.Tech_InformationBrochure.pdf",
+                              },
+                              {
+                                title:
+                                  "Admission Brochure for MBA & MCA 2024-25",
+                                link: "https://mmmut.ac.in/pdf/MBA&MCA_InformationBrochure.pdf",
+                              },
+                              {
+                                title: "Undergraduate Admission Brochure-2024",
+                                link: "https://mmmut.ac.in/pdf/AdmissionBrochureUG-2024-25.pdf",
+                              },
+                            ].map((brochure, index) => (
+                              <motion.a
+                                key={index}
+                                href={brochure.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                whileHover={{ x: 4 }}
                                 transition={{ duration: 0.2 }}
                               >
-                                {post.content}
-                              </motion.div>
-                            </motion.div>
-                          ))}
-                        </motion.div>
-                      </Tab.Panel>
-                    ))}
-                  </Tab.Panels>
+                                <div className="flex items-center">
+                                  <div className="flex-shrink-0">
+                                    <svg
+                                      className="h-5 w-5 text-blue-500"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke="currentColor"
+                                    >
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}
+                                        d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                                      />
+                                    </svg>
+                                  </div>
+                                  <div className="ml-3">
+                                    <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                      {brochure.title}
+                                    </p>
+                                    <p className="text-xs text-blue-500 mt-1">
+                                      Download PDF
+                                    </p>
+                                  </div>
+                                </div>
+                              </motion.a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </Tab.Group>
               </motion.div>
             </section>
