@@ -135,7 +135,7 @@ const JoinUs = () => {
                         </span>
                     </h1>
                     <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
-                        Be part of an innovative student community dedicated to transforming MMMUT's digital landscape.
+                        Be part of an innovative student community dedicated to transforming MMMUT digital landscape.
                         Together, we build solutions that matter.
                     </p>
                 </motion.div>
@@ -186,7 +186,7 @@ const JoinUs = () => {
                         border border-blue-500/20 p-8 text-center">
                         <div className="space-y-6">
                             <blockquote className="text-xl md:text-2xl text-gray-300 font-medium italic">
-                                "Where innovation meets impact - transforming ideas into solutions that matter."
+                                &quot;Where innovation meets impact - transforming ideas into solutions that matter.&quot;
                             </blockquote>
                             <div className="h-px w-24 mx-auto bg-gradient-to-r from-blue-500/50 to-cyan-500/50" />
                         </div>
@@ -322,7 +322,7 @@ const JoinUs = () => {
                 <motion.div variants={itemVariants} className="space-y-8">
                     <div className="text-center">
                         <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
-                            What We're Looking For
+                            What We&apos;re Looking For
                         </h2>
                         <p className="mt-4 text-gray-400">
                             Passionate individuals who want to make a difference in the MMMUT community
@@ -368,7 +368,7 @@ const JoinUs = () => {
                             Ready to Make an Impact?
                         </h2>
                         <p className="text-gray-300 max-w-2xl mx-auto">
-                            Take the first step towards an exciting journey. Share your resume and let's create something amazing together.
+                            Take the first step towards an exciting journey. Share your resume and let&apos;s create something amazing together.
                         </p>
                         <motion.a
                             href="mailto:mmmut.xyz@gmail.com?subject=Join%20MMMUT%20Reso"
