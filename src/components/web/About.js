@@ -113,12 +113,19 @@ const About = () => {
             </motion.div>
 
             {/* CTA Button */}
-            <motion.div variants={fadeInUp} className="pt-6">
+            <motion.div variants={fadeInUp} className="pt-6 flex gap-4">
+
               <a
-                href="/pyqs"
+                href="/joinus"
                 className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
               >
-                Explore Resources
+                Join Us
+              </a>
+              <a
+                href="/about"
+                className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+              >
+                About MMMUT
                 <svg
                   className="ml-2 w-5 h-5"
                   fill="none"

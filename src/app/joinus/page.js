@@ -108,7 +108,7 @@ const JoinUs = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#030712] text-white px-4 sm:px-6 py-16 lg:py-24">
+        <div className="min-h-screen bg-[#030712] text-white px-4 sm:px-6 py-16 lg:py-18">
             <motion.div
                 initial="hidden"
                 animate="visible"

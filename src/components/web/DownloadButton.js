@@ -48,7 +48,7 @@ export default function SamagraDownload() {
         variants={textVariants}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
       >
-        Samagra App
+        Samagra
       </motion.span>
       <motion.div
         initial="initial"

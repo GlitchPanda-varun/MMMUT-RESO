@@ -68,10 +68,10 @@ export default function RootLayout({ children }) {
 
         <div className="layout-wrapper">
           <Navbar />
-          <main className="flex">
+          <div className="flex">
             <ClientHero />
-            <div className="flex-1 pl-2 pr-2 pt-2 ">{children}</div>
-          </main>
+            <div className="flex-1 ">{children}</div>
+          </div>
         </div>
       </body>
     </html>
