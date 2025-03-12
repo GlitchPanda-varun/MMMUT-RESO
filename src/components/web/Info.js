@@ -74,90 +74,70 @@ const Info = () => {
         variants={heroVariants}
         className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-900 via-gray-900 to-black"
       >
-        {/* Background Effects */}
+        {/* Enhanced Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-[#0f172a] via-[#0a0f1c] to-[#0f172a]" />
           <div className="absolute inset-0 bg-[url('/noise.png')] opacity-5" />
           <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-indigo-500/5 to-transparent" />
+          {/* Add subtle animated gradient */}
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10 animate-gradient-x" />
         </div>
 
         <div className="relative px-8 py-20 sm:px-16 lg:py-28">
-          {/* Badge */}
-          <motion.div
-            variants={itemVariants}
-            className="max-w-5xl mx-auto text-center space-y-10"
-          >
+          {/* Update the badge styling */}
+          <motion.div variants={itemVariants} className="max-w-5xl mx-auto text-center space-y-10">
             <motion.div
               whileHover={{ scale: 1.02 }}
               className="inline-block mb-8"
             >
-              <span
-                className="relative px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500/10 to-purple-500/10 
-                             text-indigo-300 text-sm font-medium border border-indigo-500/20 
-                             hover:border-indigo-500/40 hover:text-indigo-200 transition-all duration-300
-                             shadow-[0_0_20px_rgba(99,102,241,0.1)]"
-              >
-                <span className="relative z-10">
-                  Your Academic Success Platform
-                </span>
+              <span className="relative px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500/10 to-purple-500/10 
+                              text-indigo-300 text-sm font-medium border border-indigo-500/20 
+                              hover:border-indigo-500/40 hover:text-indigo-200 transition-all duration-300
+                              shadow-[0_0_20px_rgba(99,102,241,0.1)]">
+                <span className="relative z-10">Your Academic Success Platform</span>
               </span>
             </motion.div>
 
-            {/* Enhanced Main Heading */}
+            {/* Enhanced heading with gradient animation */}
             <div className="space-y-6">
               <motion.h1
                 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight"
                 whileHover={{ scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 200 }}
               >
-                <span
-                  className="inline-block bg-clip-text text-transparent bg-gradient-to-r 
-                               from-indigo-400 via-purple-400 to-pink-400 hover:from-indigo-300 
-                               hover:via-purple-300 hover:to-pink-300 transition-all duration-300"
-                >
+                <span className="inline-block bg-clip-text text-transparent bg-gradient-to-r 
+                                from-indigo-400 via-purple-400 to-pink-400 hover:from-indigo-300 
+                                hover:via-purple-300 hover:to-pink-300 transition-all duration-300
+                                animate-gradient-x">
                   Welcome to
                 </span>
-                <motion.span
-                  className="relative block mt-4 text-4xl md:text-6xl lg:text-7xl"
-                  whileHover={{ scale: 1.01 }}
-                >
+                <motion.span className="relative block mt-4 text-4xl md:text-6xl lg:text-7xl">
                   <span className="bg-gradient-to-r from-white via-gray-200 to-gray-300 bg-clip-text text-transparent">
                     MMMUT Resources
                   </span>
                   <motion.div
                     className="absolute -bottom-2 left-1/2 -translate-x-1/2 h-1 w-1/3 bg-gradient-to-r 
-                             from-indigo-500 via-purple-500 to-pink-500 rounded-full opacity-50"
+                              from-indigo-500 via-purple-500 to-pink-500 rounded-full opacity-50"
                     initial={{ scale: 0 }}
                     whileHover={{ scale: 1 }}
                     transition={{ duration: 0.3 }}
                   />
                 </motion.span>
               </motion.h1>
-
-              {/* Enhanced Description */}
-              <motion.p
-                className="text-xl md:text-2xl text-gray-400 font-light max-w-3xl mx-auto leading-relaxed"
-                whileHover={{ scale: 1.01 }}
-                transition={{ type: "spring", stiffness: 200 }}
-              >
-                Access comprehensive study materials, resources, and tools
-                designed for your academic excellence.
-              </motion.p>
             </div>
 
-            {/* Enhanced CTA Buttons */}
+            {/* Enhanced CTA buttons */}
             <motion.div className="flex flex-wrap justify-center gap-6 mt-12">
               <motion.button
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={scrollToResources}
-                className="group relative px-8 py-4 rounded-xl text-lg font-medium overflow-hidden cursor-pointer
-                         shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+                className="group relative px-8 py-4 rounded-xl text-lg font-medium overflow-hidden
+                         shadow-[0_0_20px_rgba(99,102,241,0.2)] hover:shadow-[0_0_25px_rgba(99,102,241,0.3)]
+                         transition-all duration-300"
               >
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 opacity-90 
-                             group-hover:opacity-100 transition-opacity duration-300"
-                />
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 opacity-90 
+                              group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="relative flex items-center gap-2 text-white/90 group-hover:text-white transition-colors">
                   <span>Get Started</span>
                   <FiArrowRight className="group-hover:translate-x-1 transition-transform" />

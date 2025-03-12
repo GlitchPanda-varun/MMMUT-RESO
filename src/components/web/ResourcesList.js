@@ -80,36 +80,35 @@ const ResourcesList = () => {
             key={resource.id}
             custom={index}
             variants={cardVariants}
-            whileHover={{ scale: 1.03 }}
+            whileHover={{ scale: 1.03, y: -5 }}
             whileTap={{ scale: 0.98 }}
             onHoverStart={() => setHoveredCard(resource.id)}
             onHoverEnd={() => setHoveredCard(null)}
             onClick={() => navigateToPage(resource.route)}
-            className={`relative overflow-hidden rounded-2xl cursor-pointer transform transition-all duration-300`}
+            className="relative overflow-hidden rounded-2xl cursor-pointer transform transition-all duration-300
+                       hover:shadow-[0_0_30px_rgba(99,102,241,0.2)]"
           >
-            {/* Background with gradient */}
-            <div
-              className={`absolute inset-0 bg-gradient-to-br ${resource.bgColor} backdrop-blur-sm transition-all duration-300`}
-            />
+            {/* Enhanced background gradient */}
+            <div className={`absolute inset-0 bg-gradient-to-br ${resource.bgColor} 
+                             backdrop-blur-sm transition-all duration-300`}>
+              <div className="absolute inset-0 bg-[url('/noise.png')] opacity-5" />
+            </div>
 
-            {/* Content */}
+            {/* Enhanced content layout */}
             <div className="relative p-6 h-full flex flex-col">
-              {/* Icon Container */}
               <motion.div
-                initial={false}
                 animate={{
                   scale: hoveredCard === resource.id ? 1.1 : 1,
                   y: hoveredCard === resource.id ? -5 : 0,
                 }}
-                className="w-20 h-20 mb-6 bg-white rounded-2xl p-3 shadow-xl"
+                className="w-20 h-20 mb-6 bg-white/95 rounded-2xl p-3 shadow-xl"
               >
                 <Lottie link={resource.lottieLink} />
               </motion.div>
 
-              {/* Text Content */}
+              {/* Enhanced text content */}
               <div className="flex-1 flex flex-col">
                 <motion.h3
-                  initial={false}
                   animate={{
                     scale: hoveredCard === resource.id ? 1.05 : 1,
                   }}
@@ -121,9 +120,8 @@ const ResourcesList = () => {
                   {resource.description}
                 </p>
 
-                {/* Hover Indicator */}
+                {/* Enhanced hover indicator */}
                 <motion.div
-                  initial={false}
                   animate={{
                     opacity: hoveredCard === resource.id ? 1 : 0,
                     y: hoveredCard === resource.id ? 0 : 10,
@@ -131,7 +129,10 @@ const ResourcesList = () => {
                   className="mt-4 flex items-center text-white/90"
                 >
                   <span className="text-sm font-medium mr-2">Explore Now</span>
-                  <svg
+                  <motion.svg
+                    animate={{
+                      x: hoveredCard === resource.id ? 5 : 0,
+                    }}
                     className="w-4 h-4"
                     fill="none"
                     stroke="currentColor"
@@ -143,13 +144,9 @@ const ResourcesList = () => {
                       strokeWidth={2}
                       d="M17 8l4 4m0 0l-4 4m4-4H3"
                     />
-                  </svg>
+                  </motion.svg>
                 </motion.div>
               </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/10 rounded-full blur-xl" />
-              <div className="absolute bottom-0 left-0 -mb-4 -ml-4 w-24 h-24 bg-black/10 rounded-full blur-xl" />
             </div>
           </motion.div>
         ))}
