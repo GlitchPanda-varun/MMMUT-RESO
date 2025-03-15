@@ -247,7 +247,7 @@ const JoinUs = () => {
                                 Join us and be part of a community that values growth, innovation, and meaningful impact.
                             </p>
                             <motion.a
-                                href="#join-now"
+                                href="/joinus/explore"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-base font-medium 
@@ -305,14 +305,14 @@ const JoinUs = () => {
                             Ready to bring your unique perspective to our community?
                         </p>
                         <motion.a
-                            href="mailto:mmmut.xyz@gmail.com?subject=Join%20MMMUT%20Reso"
+                            href="/joinus/explore"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-base font-medium 
                                 bg-gradient-to-r from-purple-500 to-indigo-500 text-white hover:from-purple-600 
                                 hover:to-indigo-600 transition-all duration-300 shadow-lg hover:shadow-xl"
                         >
-                            <span>Start Your Journey</span>
+                            <span>Explore Opportunities</span>
                             <ArrowRight className="w-4 h-4" />
                         </motion.a>
                     </div>
