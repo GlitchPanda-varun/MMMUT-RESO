@@ -154,7 +154,7 @@ const ExplorePage = () => {
                         </span>
                     </h1>
                     <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-                        We are excited that you're considering becoming
+                        We are excited that you&apos;re considering becoming
                         a part of our vibrant and innovative club.
                     </p>
                 </motion.div>
