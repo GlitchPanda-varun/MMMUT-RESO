@@ -5,6 +5,7 @@ import Hero from "../components/web/Hero";
 import Script from "next/script";
 import ClientHero from "../components/web/ClientHero";
 import { Toaster } from "sonner";
+import { notFound } from 'next/navigation';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,6 +42,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const handleNotFound = () => {
+    notFound();
+  };
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -71,7 +76,9 @@ export default function RootLayout({ children }) {
           <Navbar />
           <div className="flex">
             <ClientHero />
-            <div className="flex-1 ">{children}</div>
+            <div className="flex-1">
+              {children}
+            </div>
           </div>
         </div>
         <Toaster />
