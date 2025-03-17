@@ -17,7 +17,7 @@ import {
     Heart,
     Star
 } from "lucide-react";
-
+import { MMMUT_RESO_Club } from "./MissionAndValues";
 const ExplorePage = () => {
     const pillars = [
         {
@@ -74,12 +74,21 @@ const ExplorePage = () => {
         }
     ];
 
+
     const softSkills = [
         { text: "Teamwork", icon: <Users className="w-5 h-5" /> },
         { text: "Communication", icon: <Share2 className="w-5 h-5" /> },
         { text: "Time Management", icon: <Target className="w-5 h-5" /> },
         { text: "Adaptability", icon: <Brain className="w-5 h-5" /> },
-        { text: "Passion", icon: <Rocket className="w-5 h-5" /> }
+        { text: "Passion", icon: <Rocket className="w-5 h-5" /> },
+
+        { text: "Problem Solving", icon: <Brain className="w-5 h-5" /> },
+
+        { text: "Critical Thinking", icon: <Brain className="w-5 h-5" /> },
+        { text: "Decision Making", icon: <Target className="w-5 h-5" /> },
+
+
+
     ];
 
     const benefitsData = [
@@ -90,6 +99,8 @@ const ExplorePage = () => {
         { text: "Community", icon: Heart },
         { text: "Leadership", icon: Star }
     ];
+
+    const strategies = MMMUT_RESO_Club.MMMUT_RESO_Club.strategies.avoidUnnecessaryActivities;
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -107,6 +118,8 @@ const ExplorePage = () => {
             transition: { duration: 0.5 }
         }
     };
+
+    const missionAndValues = MMMUT_RESO_Club.MMMUT_RESO_Club;
 
     return (
         <div className="min-h-screen bg-[#030712] text-white">
@@ -220,62 +233,175 @@ const ExplorePage = () => {
                     </div>
                 </motion.div>
 
-                {/* Enhanced Soft Skills Section */}
-                <motion.div variants={itemVariants} className="space-y-12">
-                    <div className="text-center space-y-4">
-                        <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500/10 to-pink-500/10 
-                            text-purple-300 text-sm font-medium border border-purple-500/20 inline-block">
-                            Core Values
-                        </span>
-                        <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
-                            Soft Skills We Value
-                        </h2>
-                    </div>
-                    <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                        {softSkills.map((skill, index) => (
-                            <motion.div
-                                key={index}
-                                whileHover={{ scale: 1.05 }}
-                                className="group flex flex-col items-center gap-4 p-6 rounded-xl bg-gradient-to-br 
-                                    from-gray-900/50 to-black/50 border border-gray-800 hover:border-purple-500/30 
-                                    transition-all duration-300"
-                            >
-                                <div className="p-3 rounded-full bg-white/5 text-purple-400 
-                                    group-hover:bg-white/10 transition-colors duration-300">
-                                    {skill.icon}
-                                </div>
-                                <p className="text-gray-300 text-center font-medium">{skill.text}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-
-                {/* Enhanced Benefits Section */}
+                {/* Benefits and Soft Skills Section Side by Side */}
                 <motion.div variants={itemVariants} className="space-y-12">
                     <div className="text-center space-y-4">
                         <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/10 to-teal-500/10 
-                            text-emerald-300 text-sm font-medium border border-emerald-500/20 inline-block">
+                                    text-emerald-300 text-sm font-medium border border-emerald-500/20 inline-block">
                             Your Growth
                         </span>
                         <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-100 to-gray-300 bg-clip-text text-transparent">
                             Why Join MMMUT RESO?
                         </h2>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {benefitsData.map((benefit, index) => (
-                            <motion.div
-                                key={index}
-                                whileHover={{ scale: 1.02 }}
-                                className="group flex items-center gap-4 p-6 rounded-xl bg-gradient-to-br from-gray-900/50 
-                                    to-black/50 border border-gray-800 hover:border-emerald-500/30 transition-all duration-300"
-                            >
-                                <div className="p-2 rounded-lg bg-white/5 text-emerald-400 
-                                    group-hover:bg-white/10 transition-colors duration-300">
-                                    <benefit.icon className="w-5 h-5" />
+
+                    {/* Updated grid with 60/40 split and equal heights */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                        {/* Benefits Section - Left Side (60%) */}
+                        <div className="md:col-span-8">
+                            <div className=" overflow-y-auto pr-4 scrollbar-thin scrollbar-thumb-gray-700 
+                                scrollbar-track-transparent hover:scrollbar-thumb-gray-600">
+                                <div className="space-y-6">
+                                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/50 
+                                        to-black/50 border border-gray-800 p-8">
+                                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 opacity-50" />
+                                        <div className="relative space-y-6">
+                                            <div className="flex items-center gap-3">
+                                                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+                                                    <Target className="w-5 h-5" />
+                                                </div>
+                                                <h3 className="text-xl font-semibold text-gray-200">
+                                                    Our Commitment to Meaningful Impact
+                                                </h3>
+                                            </div>
+                                            <div className="grid grid-cols-1 gap-2">
+                                                {strategies.map((strategy, index) => (
+                                                    <motion.div
+                                                        key={index}
+                                                        initial={{ opacity: 0, y: 20 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        transition={{ delay: index * 0.1 }}
+                                                        className="group relative overflow-hidden rounded-xl bg-gradient-to-br 
+                                                            from-gray-800/50 to-gray-900/50 border border-gray-700/50 p-6
+                                                            hover:border-emerald-500/30 transition-all duration-300"
+                                                    >
+                                                        <div className="space-y-1">
+                                                            <div className="flex items-center gap-3">
+
+                                                                <div className="flex flex-col gap-2">
+                                                                    <div className="flex items-center gap-2">
+
+
+                                                                        <div className="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center 
+                                                                    justify-center text-emerald-400 group-hover:bg-emerald-500/20 
+                                                                    transition-colors duration-300">
+                                                                            {index + 1}
+                                                                        </div>
+                                                                        <h4 className="font-medium text-gray-200 group-hover:text-white 
+                                                                    transition-colors duration-300">
+                                                                            {strategy.category}
+                                                                        </h4>
+                                                                    </div>
+                                                                    <p className="text-gray-400 group-hover:text-gray-300 pl-2 
+                                                                transition-colors duration-300">
+                                                                        {strategy.description}
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 
+                                                            to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity 
+                                                            duration-500" />
+                                                    </motion.div>
+                                                ))}
+                                            </div>
+
+                                        </div>
+                                    </div>
                                 </div>
-                                <p className="text-gray-300 font-medium">{benefit.text}</p>
-                            </motion.div>
-                        ))}
+                            </div>
+                        </div>
+
+                        {/* Soft Skills Section - Right Side (40%) */}
+                        <div className="md:col-span-4">
+                            <div className=" overflow-y-auto p-2 space-y-6">
+                                {/* Mission Section */}
+                                <div className="pl-2 pr-2">
+                                    <motion.div
+                                        whileHover={{ scale: 1.01 }}
+                                        className="relative overflow-hidden rounded-2xl bg-gradient-to-br 
+                                        from-gray-900/50 to-black/50 border border-gray-800 p-6"
+                                    >
+                                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 opacity-50" />
+                                        <div className="relative space-y-4">
+                                            <div className="flex items-center gap-3">
+                                                <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+                                                    <Target className="w-5 h-5" />
+                                                </div>
+                                                <h3 className="text-lg font-semibold text-gray-200">Our Mission</h3>
+                                            </div>
+                                            <p className="text-gray-400 leading-relaxed">
+                                                {missionAndValues.mission}
+                                            </p>
+                                        </div>
+                                    </motion.div>
+                                </div>
+
+                                {/* Values Section */}
+                                <div className="space-y-4">
+                                    <div className="flex items-center gap-2 px-2">
+                                        <Star className="w-4 h-4 text-purple-400" />
+                                        <h3 className="text-lg font-semibold text-gray-200">Our Values</h3>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-3 p-1">
+                                        {missionAndValues.branding.values.map((value, index) => (
+                                            <motion.div
+                                                key={index}
+                                                whileHover={{ scale: 1.02 }}
+                                                className="group relative overflow-hidden rounded-xl bg-gradient-to-br 
+                                                    from-gray-900/50 to-black/50 border border-gray-800 p-4
+                                                    hover:border-purple-500/30 transition-all duration-300"
+                                            >
+                                                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 
+                                                    opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                                <div className="relative flex items-center gap-3">
+                                                    <div className="p-2 rounded-full bg-white/5 text-purple-400 
+                                                        group-hover:bg-white/10 transition-colors duration-300">
+                                                        <CheckCircle className="w-4 h-4" />
+                                                    </div>
+                                                    <p className="text-gray-300 font-medium">{value}</p>
+                                                </div>
+                                            </motion.div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* What We Do Section */}
+                                <div className="space-y-4">
+                                    <div className="flex items-center gap-2 px-2">
+                                        <Rocket className="w-4 h-4 text-emerald-400" />
+                                        <h3 className="text-lg font-semibold text-gray-200">What We Do</h3>
+                                    </div>
+                                    <div className="space-y-3 p-1">
+                                        {missionAndValues.strategies.WhatWeDo.map((item, index) => (
+                                            <motion.div
+                                                key={index}
+                                                whileHover={{ scale: 1.01 }}
+                                                className="group relative overflow-hidden rounded-xl bg-gradient-to-br 
+                                                    from-gray-900/50 to-black/50 border border-gray-800 p-4
+                                                    hover:border-emerald-500/30 transition-all duration-300"
+                                            >
+                                                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 
+                                                    opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                                <div className="relative space-y-2">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="p-1.5 rounded-full bg-white/5 text-emerald-400 
+                                                            group-hover:bg-white/10 transition-colors duration-300">
+                                                            <Target className="w-4 h-4" />
+                                                        </div>
+                                                        <h4 className="font-medium text-gray-200">{item.category}</h4>
+                                                    </div>
+                                                    <p className="text-gray-400 text-sm pl-10">{item.description}</p>
+                                                </div>
+                                            </motion.div>
+                                        ))}
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
                     </div>
                 </motion.div>
 
@@ -287,10 +413,10 @@ const ExplorePage = () => {
                 >
                     <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10" />
                     <div className="relative space-y-8">
-                        <h3 className="text-3xl md:text-4xl font-bold text-white max-w-2xl mx-auto">
+                        <h3 className="text-2xl md:text-2xl font-bold text-white max-w-2xl mx-auto">
                             Ready to Begin Your Journey With Us?
                         </h3>
-                        <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+                        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
                             Join a movement that fosters innovation, creativity, and collaboration.
                         </p>
                         <motion.a
@@ -303,7 +429,7 @@ const ExplorePage = () => {
                                 duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-xl 
                                 hover:shadow-purple-500/25"
                         >
-                            Start Your Journey
+                            Apply Now
                             <ArrowRight className="w-5 h-5" />
                         </motion.a>
                     </div>

@@ -1,0 +1,237 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "category": "Personal Information",
+
+      "questions": [
+        {
+          "name": "Name",
+          "type": "text",
+          "placeholder": "Enter your name"
+        },
+        {
+          "name": "Email",
+          "type": "text",
+          "placeholder": "Enter your email"
+        },
+        {
+          "name": "Phone",
+          "type": "text",
+          "placeholder": "Enter your phone number"
+        },
+        {
+          "name": "Branch",
+          "type": "text",
+          "placeholder": "Enter your branch"
+        },
+        {
+          "name": "Semester",
+          "type": "text",
+          "placeholder": "Enter your semester"
+        },
+        {
+          "name": "Brief Introduction",
+          "type": "textarea",
+          "placeholder": "Enter a brief introduction about yourself."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "category": "Personal Information",
+      "question": "Mention your strengths.",
+      "type": "textarea",
+      "placeholder": "List your strengths."
+    },
+    {
+      "id": "q3",
+      "category": "Personal Information",
+      "question": "Mention your weaknesses.",
+      "type": "textarea",
+      "placeholder": "List your weaknesses."
+    },
+    {
+      "id": "q4",
+      "category": "Skills",
+      "question": "Rate your experience in the following technical skills.",
+      "type": "rating",
+      "rating_options": ["Don't Know", "Basic", "Intermediate", "Advanced"],
+      "skills": {
+        "Design & Multimedia": [
+          "Adobe After Effects",
+          "Adobe Lightroom",
+          "Adobe Photoshop/Illustrator",
+          "Adobe Premiere Pro",
+          "Canva",
+          "Figma",
+          "Blender",
+          "Graphic Designing",
+          "Web Designing",
+          "App Designing",
+          "Video Editing",
+          "Motion Graphics"
+        ],
+        "Programming & Tech": [
+          "Competitive Programming",
+          "DSA (Data Structures & Algorithms)",
+          "App Development (Android/iOS)",
+          "Web Development (Frontend/Backend)",
+          "AI/ML (Artificial Intelligence/Machine Learning)",
+          "C",
+          "C++",
+          "Java",
+          "Python",
+          "JavaScript",
+          "React/Node.js",
+          "SQL/Database Management",
+          "Git & Version Control",
+          "Cloud Computing (AWS/Google Cloud)",
+          "Cybersecurity Basics"
+        ],
+        "Content & Writing": [
+          "Content Writing",
+          "Technical Writing",
+          "Copywriting",
+          "SEO Optimization",
+          "Social Media Management"
+        ],
+        "Additional Skills": [
+          "UI/UX Design",
+          "Game Development",
+          "AR/VR Development",
+          "Data Analysis/Visualization",
+          "Hardware Prototyping (Raspberry Pi/Arduino)"
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "category": "Portfolio",
+      "question": "Provide your Competitive Programming profile links, Github link (if any).",
+      "type": "links",
+      "profiles": [
+        {
+          "name": "Github",
+          "linkformat": "https://github.com/your_github_username"
+        },
+        {
+          "name": "Codechef",
+          "linkformat": "https://codechef.com/users/your_codechef_username"
+        },
+        {
+          "name": "Codeforces",
+          "linkformat": "https://codeforces.com/profile/your_codeforces_username"
+        },
+        {
+          "name": "Leetcode",
+          "linkformat": "https://leetcode.com/your_leetcode_username"
+        },
+        {
+          "name": "Project1",
+          "linkformat": "https://github.com/your_github_username/Project1"
+        },
+        {
+          "name": "Project2",
+          "linkformat": "https://github.com/your_github_username/Project2"
+        },
+        {
+          "name": "Any Video Editing Project",
+          "linkformat": ""
+        },
+
+        {
+          "name": "Other",
+          "placeholder": "Enter additional profile links (comma separated)"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "category": "MMMUT Reso",
+      "question": "Why should we induct you?",
+      "type": "textarea",
+      "placeholder": "Explain why you would be a valuable addition."
+    },
+    {
+      "id": "q7",
+      "category": "Personal Information",
+      "question": "Mention your achievements.",
+      "type": "textarea",
+      "achievements": [
+        { "name": "Achievement Name", "description": "Achievement Description" }
+      ],
+      "placeholder": "List your significant achievements."
+    },
+    {
+      "id": "q8",
+      "category": "MMMUT Reso",
+      "question": "What inspired you to join MMMUT Reso?",
+      "type": "textarea",
+      "placeholder": "Share what motivated you to join."
+    },
+    {
+      "id": "q9",
+      "category": "MMMUT Reso",
+      "question": "What changes would you like to implement in MMMUT Reso?",
+      "type": "textarea",
+      "placeholder": "Describe any changes or improvements you envision."
+    },
+    {
+      "id": "q10",
+      "category": "Personality",
+      "question": "Do you have any prior experience working in a team or holding a leadership position?",
+      "type": "textarea",
+      "placeholder": "Describe your experience in teamwork or leadership roles."
+    },
+    {
+      "id": "q11",
+      "category": "Personality",
+      "question": "What steps will you take to avoid conflicts in your team?",
+      "type": "textarea",
+      "placeholder": "Explain your conflict resolution strategies."
+    },
+    {
+      "id": "q12",
+      "category": "Personality",
+      "question": "How will you promote a sense of team bonding among your team?",
+      "type": "textarea",
+      "placeholder": "Describe your approach to team building."
+    },
+    {
+      "id": "q13",
+      "category": "Personality",
+      "question": "How do you respond to constructive criticism, and how do you apply feedback to improve?",
+      "type": "textarea",
+      "placeholder": "Explain how you handle and use feedback."
+    },
+    {
+      "id": "q14",
+      "category": "Personality",
+      "question": "How do you manage your time when handling multiple tasks or deadlines?",
+      "type": "textarea",
+      "placeholder": "Share your time management techniques."
+    },
+    {
+      "id": "q15",
+      "category": "MMMUT Reso",
+      "question": "What are your expectations from MMMUT Reso and how do you plan to contribute back?",
+      "type": "textarea",
+      "placeholder": "Explain your expectations and planned contributions."
+    },
+    {
+      "id": "q16",
+      "category": "Miscellaneous",
+      "question": "Are you a part of any other society? If yes, mention their name (Priority Wise).",
+      "type": "text",
+      "placeholder": "List other societies you are part of or 'None'."
+    },
+    {
+      "id": "q17",
+      "category": "MMMUT Reso",
+      "question": "What do you think about MMMUT Reso?",
+      "type": "textarea",
+      "placeholder": "Enter your thoughts."
+    }
+  ]
+}

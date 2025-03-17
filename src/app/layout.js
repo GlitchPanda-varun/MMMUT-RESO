@@ -4,6 +4,7 @@ import Navbar from "../components/web/Navbar";
 import Hero from "../components/web/Hero";
 import Script from "next/script";
 import ClientHero from "../components/web/ClientHero";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }) {
             <div className="flex-1 ">{children}</div>
           </div>
         </div>
+        <Toaster />
       </body>
     </html>
   );
