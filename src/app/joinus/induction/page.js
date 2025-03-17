@@ -29,6 +29,7 @@ const RatingButton = React.memo(({ option, active, onClick }) => (
         {option}
     </Button>
 ));
+RatingButton.displayName = 'RatingButton';
 
 const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick }) => (
     <Button
@@ -52,6 +53,7 @@ const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick })
         </div>
     </Button>
 ));
+CategoryButton.displayName = 'CategoryButton';
 
 const TextQuestion = React.memo(({ question, value, onChange }) => (
     <div className="space-y-2">
@@ -65,6 +67,7 @@ const TextQuestion = React.memo(({ question, value, onChange }) => (
         />
     </div>
 ));
+TextQuestion.displayName = 'TextQuestion';
 
 const TextareaQuestion = React.memo(({ question, value, onChange }) => (
     <div className="space-y-2">
@@ -78,6 +81,7 @@ const TextareaQuestion = React.memo(({ question, value, onChange }) => (
         />
     </div>
 ));
+TextareaQuestion.displayName = 'TextareaQuestion';
 
 const InductionForm = () => {
     const [formResponses, setFormResponses] = useState(() => {
