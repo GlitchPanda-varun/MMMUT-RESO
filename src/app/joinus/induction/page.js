@@ -23,7 +23,8 @@ const RatingButton = React.memo(({ option, active, onClick }) => (
         variant={active ? "default" : "outline"}
         onClick={onClick}
         className={cn(
-            "flex-1 transition-all duration-200 hover:scale-105",
+            "flex-1 transition-all duration-200 hover:scale-105 min-w-[40px]",
+            "text-xs md:text-sm py-1.5 px-2 md:py-2 md:px-3",
             active && "ring-2 ring-offset-2 ring-primary bg-primary/90 hover:bg-primary"
         )}
     >
@@ -38,6 +39,7 @@ const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick, v
         className={cn(
             "w-full justify-start text-left font-normal transition-all duration-200",
             isCurrent && "bg-accent/50 font-medium",
+            hasAnswers && "text-green-600",
             "hover:bg-accent/30"
         )}
         onClick={() => {
@@ -54,21 +56,28 @@ const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick, v
                 )} />
                 {category}
             </div>
-            {hasAnswers && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+            {hasAnswers && (
+                <CheckCircle2
+                    className={cn(
+                        "h-4 w-4 transition-all duration-300",
+                        "text-green-500"
+                    )}
+                />
+            )}
         </div>
     </Button>
 ));
 CategoryButton.displayName = 'CategoryButton';
 
 const TextQuestion = React.memo(({ question, value, onChange }) => (
-    <div className="space-y-2">
-
+    <div className="space-y-2 w-full">
         <Input
             id={question.id}
             type="text"
             placeholder={question.placeholder}
             value={value || ''}
             onChange={onChange}
+            className="w-full md:w-[300px]"
         />
     </div>
 ));
@@ -109,40 +118,77 @@ const InductionForm = () => {
     const categoryCompletionStatus = useMemo(() => {
         const status = {};
         categories.forEach(category => {
-            status[category] = formData.questions.some(question =>
-                question.category === category &&
-                (question.type === 'rating'
-                    ? Object.keys(formResponses).some(key =>
-                        key.startsWith(`${question.id}_`) && formResponses[key]
-                    )
-                    : !!formResponses[question.id])
-            );
+            status[category] = formData.questions.some(question => {
+                if (question.category !== category) return false;
+
+                if (question.questions) {
+                    // For nested questions
+                    return question.questions.every(subQ =>
+                        formResponses[`${question.id}_${subQ.name}`]?.trim()
+                    );
+                } else if (question.type === 'rating') {
+                    // For rating questions
+                    return Object.values(question.skills).flat().some(skill =>
+                        formResponses[`${question.id}_${skill}`]
+                    );
+                } else if (question.type === 'links' && category === 'Portfolio') {
+                    // For portfolio links
+                    return question.profiles.some(profile =>
+                        formResponses[`${question.id}_${profile.name}`]?.trim()
+                    );
+                } else {
+                    // For regular questions
+                    return !!formResponses[question.id]?.trim();
+                }
+            });
         });
         return status;
     }, [formResponses, categories]);
 
-    // Progress calculation
-    const progress = useMemo(() => {
-        const total = formData.questions.reduce((acc, question) => {
-            if (question.questions) return acc + question.questions.length;
-            if (question.type === 'rating') return acc + Object.values(question.skills).flat().length;
-            return acc + 1;
-        }, 0);
+    // Update the progress calculation to be more accurate and handle edge cases
+    const calculateProgress = useCallback(() => {
+        let total = 0;
+        let answered = 0;
 
-        const answered = formData.questions.reduce((acc, question) => {
+        formData.questions.forEach(question => {
             if (question.questions) {
-                return acc + question.questions.filter(subQ =>
-                    formResponses[`${question.id}_${subQ.name}`]).length;
+                // For nested questions (like Personal Information)
+                question.questions.forEach(subQ => {
+                    total++;
+                    if (formResponses[`${question.id}_${subQ.name}`]?.trim()) {
+                        answered++;
+                    }
+                });
+            } else if (question.type === 'rating') {
+                // For rating questions, count each skill
+                const skills = Object.values(question.skills).flat();
+                total += skills.length;
+                skills.forEach(skill => {
+                    if (formResponses[`${question.id}_${skill}`]) {
+                        answered++;
+                    }
+                });
+            } else if (question.type === 'links' && question.category === 'Portfolio') {
+                // For portfolio links, only count if at least one link is provided
+                const hasAnyLink = question.profiles.some(profile =>
+                    formResponses[`${question.id}_${profile.name}`]?.trim()
+                );
+                total++;
+                if (hasAnyLink) answered++;
+            } else {
+                // For regular questions
+                total++;
+                if (formResponses[question.id]?.trim()) {
+                    answered++;
+                }
             }
-            if (question.type === 'rating') {
-                return acc + Object.keys(formResponses).filter(key =>
-                    key.startsWith(`${question.id}_`) && formResponses[key]).length;
-            }
-            return acc + (formResponses[question.id] ? 1 : 0);
-        }, 0);
+        });
 
-        return (answered / total) * 100;
+        return total > 0 ? Math.round((answered / total) * 100) : 0;
     }, [formResponses]);
+
+    // Replace the existing progress calculation with the new one
+    const progress = useMemo(() => calculateProgress(), [calculateProgress]);
 
     // Form handling
     const handleInputChange = useCallback((questionId, value) => {
@@ -209,19 +255,23 @@ const InductionForm = () => {
     // Question rendering
     const renderNestedQuestions = useCallback((question) => (
         <div className="space-y-6">
-            <Button variant="outline" className="gap-2">
+            <Button variant="outline" className="gap-2 w-full md:w-auto">
                 <Image src="/images/logo.png" alt="logo" width={20} height={20} />
-                <p>
-                    Reso
-                </p>
+                <p>Reso</p>
             </Button>
             {question.questions.map((subQ, idx) => {
-                // Check if field should be disabled
                 const isDisabled = ['Name', 'Roll Number', 'Branch', 'Semester'].includes(subQ.name);
 
                 return (
-                    <div key={idx} className="space-y-2 flex items-center gap-4">
-                        <Label htmlFor={`${question.id}_${subQ.name}`} className="text-base font-medium">
+                    <div key={idx} className={cn(
+                        "space-y-2",
+                        "md:flex md:items-center md:gap-4",
+                        "flex-col md:flex-row"
+                    )}>
+                        <Label
+                            htmlFor={`${question.id}_${subQ.name}`}
+                            className="text-sm md:text-base font-medium md:min-w-[120px]"
+                        >
                             {subQ?.name}
                         </Label>
                         {subQ.type === 'textarea' ? (
@@ -230,12 +280,12 @@ const InductionForm = () => {
                                 placeholder={subQ.placeholder}
                                 value={formResponses[`${question.id}_${subQ.name}`] || ''}
                                 onChange={(e) => handleInputChange(`${question.id}_${subQ.name}`, e.target.value)}
-                                className="min-h-[120px] resize-none"
+                                className="min-h-[120px] resize-none w-full md:flex-1"
                                 disabled={isDisabled}
                             />
                         ) : (
                             <Input
-                                className="w-[300px]"
+                                className="w-full md:w-[300px]"
                                 id={`${question.id}_${subQ.name}`}
                                 type={subQ.name.toLowerCase().includes('email') ? 'email' : 'text'}
                                 placeholder={subQ.placeholder}
@@ -251,19 +301,22 @@ const InductionForm = () => {
     ), [formResponses, handleInputChange]);
 
     const renderRatingQuestion = useCallback((question) => (
-        <div className="space-y-6">
+        <div className="space-y-4">
             {Object.entries(question.skills).map(([category, skills]) => (
                 <Card key={category} className="bg-muted/50">
                     <CardHeader className="pb-3">
-                        <CardTitle className="text-base">{category}</CardTitle>
+                        <CardTitle className="text-sm md:text-base">{category}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {skills.map(skill => (
-                            <div key={skill} className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                                <Label htmlFor={`${question.id}_${skill}`} className="text-sm">
+                            <div key={skill} className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 md:gap-4 md:items-center">
+                                <Label
+                                    htmlFor={`${question.id}_${skill}`}
+                                    className="text-xs md:text-sm block md:inline"
+                                >
                                     {skill}
                                 </Label>
-                                <div className="flex gap-2">
+                                <div className="flex gap-1 md:gap-2">
                                     {question.rating_options.map(option => (
                                         <RatingButton
                                             key={option}
@@ -285,18 +338,38 @@ const InductionForm = () => {
         <div className="space-y-4">
             {question.profiles.map(profile => (
                 <div key={profile.name} className="space-y-2">
-                    <Label htmlFor={`${question.id}_${profile.name}`} className="text-base font-medium">
-                        {profile.name}
-                    </Label>
+                    <div className="flex items-center justify-between">
+                        <Label
+                            htmlFor={`${question.id}_${profile.name}`}
+                            className="text-sm md:text-base font-medium"
+                        >
+                            {profile.name}
+                        </Label>
+                        {question.category === 'Portfolio' && (
+                            <span className="text-xs text-muted-foreground">
+                                Optional
+                            </span>
+                        )}
+                    </div>
                     <Input
                         id={`${question.id}_${profile.name}`}
                         type="url"
                         placeholder={profile.linkformat || profile.placeholder}
                         value={formResponses[`${question.id}_${profile.name}`] || ''}
                         onChange={(e) => handleInputChange(`${question.id}_${profile.name}`, e.target.value)}
+                        className={cn(
+                            "w-full",
+                            "transition-all duration-200",
+                            formResponses[`${question.id}_${profile.name}`]?.trim() && "border-green-500"
+                        )}
                     />
                 </div>
             ))}
+            {question.category === 'Portfolio' && (
+                <p className="text-sm text-muted-foreground">
+                    Please provide at least one portfolio link to proceed.
+                </p>
+            )}
         </div>
     ), [formResponses, handleInputChange]);
 
@@ -325,7 +398,7 @@ const InductionForm = () => {
         }
     }, [formResponses, handleInputChange, renderNestedQuestions, renderRatingQuestion, renderLinksQuestion]);
 
-    // Add this validation function before the render
+    // Update the validateForm function to handle portfolio validation
     const validateForm = useCallback(() => {
         const currentQuestions = formData.questions.filter(q => q.category === currentCategory);
         let isValid = true;
@@ -333,7 +406,7 @@ const InductionForm = () => {
 
         for (const question of currentQuestions) {
             if (question.questions) {
-                // Check nested questions (like in Personal Information)
+                // Check nested questions
                 for (const subQ of question.questions) {
                     const response = formResponses[`${question.id}_${subQ.name}`];
                     if (!response || response.trim() === '') {
@@ -350,15 +423,14 @@ const InductionForm = () => {
                     isValid = false;
                     missingFields.push('Skills Rating');
                 }
-            } else if (question.type === 'links') {
-                // For links, check if at least one required link is provided
-                const requiredProfiles = question.profiles.filter(p => !p.optional);
-                for (const profile of requiredProfiles) {
-                    const response = formResponses[`${question.id}_${profile.name}`];
-                    if (!response || response.trim() === '') {
-                        isValid = false;
-                        missingFields.push(profile.name);
-                    }
+            } else if (question.type === 'links' && question.category === 'Portfolio') {
+                // For portfolio, check if at least one link is provided
+                const hasAnyLink = question.profiles.some(profile =>
+                    formResponses[`${question.id}_${profile.name}`]?.trim()
+                );
+                if (!hasAnyLink) {
+                    isValid = false;
+                    missingFields.push('At least one portfolio link');
                 }
             } else {
                 // Check regular questions
@@ -481,6 +553,93 @@ const InductionForm = () => {
         return true;
     }, [categories, currentCategory, formResponses]);
 
+    // Add this new function to check if device is mobile
+    const isMobileDevice = () => {
+        if (typeof window === 'undefined') return false;
+        return window.innerWidth <= 768;
+    };
+
+    // Update the desktop progress display
+    const DesktopProgress = () => (
+        <div className="space-y-2">
+            <h2 className="text-xl font-semibold tracking-tight">Form Progress</h2>
+            <div className="space-y-2">
+                <div className="relative h-2 w-full bg-muted rounded-full overflow-hidden">
+                    <div
+                        className={cn(
+                            "h-full transition-all duration-300 ease-in-out rounded-full",
+                            progress === 100 ? "bg-green-500" : "bg-primary"
+                        )}
+                        style={{ width: `${progress}%` }}
+                    />
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                    <p className="text-muted-foreground flex items-center gap-2">
+                        <span className={cn(
+                            "transition-all duration-500",
+                            progress === 100 && "text-green-500 font-medium"
+                        )}>
+                            {progress}% Complete
+                        </span>
+                        {progress === 100 && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+                    </p>
+                    {isSaving && (
+                        <p className="text-muted-foreground flex items-center gap-1">
+                            <Save className="h-3 w-3 animate-pulse" />
+                            Saving...
+                        </p>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+
+    // Update the mobile progress header component
+    const MobileProgressHeader = () => {
+        const currentProgress = calculateProgress();
+        const currentIndex = categories.indexOf(currentCategory);
+        const totalCategories = categories.length;
+
+        return (
+            <div className={cn(
+                "md:hidden",
+                "sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+                "border-b"
+            )}>
+                <div className="px-4 py-3 space-y-3">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <h2 className="text-sm font-medium">{currentCategory}</h2>
+                            <span className="text-xs bg-muted px-2 py-1 rounded-full">
+                                {currentIndex + 1}/{totalCategories}
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className={cn(
+                                "text-xs font-medium",
+                                currentProgress === 100 ? "text-green-500" : "text-muted-foreground"
+                            )}>
+                                {currentProgress}%
+                            </span>
+                            {isSaving && (
+                                <Save className="h-3 w-3 animate-pulse text-muted-foreground" />
+                            )}
+                        </div>
+                    </div>
+                    <div className="relative h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                        <div
+                            className={cn(
+                                "h-full transition-all duration-300 ease-in-out rounded-full",
+                                currentProgress === 100 ? "bg-green-500" : "bg-primary"
+                            )}
+                            style={{ width: `${currentProgress}%` }}
+                        />
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
     if (isLoading) {
         return (
             <div className="flex h-screen items-center justify-center">
@@ -489,28 +648,19 @@ const InductionForm = () => {
         );
     }
 
-    // Main component return statement
     return (
-        <div className="flex h-[calc(100vh-4rem)] bg-background">
-            {/* Sidebar */}
-            <div className="w-72 border-r bg-card/50 backdrop-blur-sm">
+        <div className={cn(
+            "flex h-[calc(100vh-4rem)] bg-background",
+            "md:flex-row", // Desktop: side by side layout
+            "flex-col" // Mobile: stacked layout
+        )}>
+            {/* Sidebar - Hidden on mobile by default */}
+            <div className={cn(
+                "w-72 border-r bg-card/50 backdrop-blur-sm",
+                "hidden md:block" // Hide on mobile, show on desktop
+            )}>
                 <div className="p-6 space-y-6">
-                    <div className="space-y-2">
-                        <h2 className="text-xl font-semibold tracking-tight">Form Progress</h2>
-                        <div className="space-y-1">
-                            <Progress value={progress} className="h-2" />
-                            <p className="text-sm text-muted-foreground flex items-center gap-2">
-                                <span className={cn(
-                                    "transition-all duration-500",
-                                    progress === 100 && "text-green-500 font-medium"
-                                )}>
-                                    {Math.round(progress)}% Complete
-                                </span>
-                                {progress === 100 && <CheckCircle2 className="h-4 w-4 text-green-500" />}
-                            </p>
-                        </div>
-                    </div>
-
+                    <DesktopProgress />
                     <ScrollArea className="h-[calc(100vh-14rem)]">
                         <div className="space-y-1 pr-4">
                             {categories.map((category) => (
@@ -528,26 +678,37 @@ const InductionForm = () => {
                 </div>
             </div>
 
+            {/* Mobile Progress Header */}
+            <MobileProgressHeader />
+
             {/* Main Content */}
             <div className="flex-1 overflow-y-auto">
-                <div className="container max-w-4xl mx-auto py-8 px-6">
-                    <div className="space-y-8">
-                        <div className="flex items-center justify-between">
+                <div className={cn(
+                    "container mx-auto",
+                    "md:max-w-4xl md:py-8 md:px-6", // Desktop padding
+                    "px-4 py-4" // Mobile padding
+                )}>
+                    <div className="space-y-6">
+                        {/* Title - Simplified for mobile */}
+                        <div className={cn(
+                            "md:flex md:items-center md:justify-between",
+                            "space-y-2 md:space-y-0"
+                        )}>
                             <div>
-                                <h1 className="text-3xl font-bold tracking-tight mb-1">
+                                <h1 className={cn(
+                                    "font-bold tracking-tight",
+                                    "md:text-3xl md:mb-1", // Desktop size
+                                    "text-xl" // Mobile size
+                                )}>
                                     Reso Induction Form 2025
                                 </h1>
-                                <p className="text-muted-foreground">
+                                <p className="text-sm text-muted-foreground md:text-base">
                                     Fill in the details below to proceed
                                 </p>
                             </div>
-                            <div className="flex items-center gap-4">
-                                {isSaving && (
-                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                        <Save className="h-4 w-4 animate-pulse" />
-                                        Saving...
-                                    </div>
-                                )}
+
+                            {/* Reset button - Hidden on mobile */}
+                            <div className="hidden md:flex items-center gap-4">
                                 <Button
                                     variant="outline"
                                     className="gap-2"
@@ -565,6 +726,7 @@ const InductionForm = () => {
                             </div>
                         </div>
 
+                        {/* Questions */}
                         {formData.questions
                             .filter(q => q.category === currentCategory)
                             .map((question) => (
@@ -574,26 +736,40 @@ const InductionForm = () => {
                                         "transition-all duration-200",
                                         "hover:shadow-md",
                                         "border-muted/50",
-                                        "group"
+                                        "group",
+                                        "md:p-6", // Desktop padding
+                                        "p-4" // Mobile padding
                                     )}
                                 >
                                     {question.question && (
-                                        <CardHeader>
-                                            <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                                        <CardHeader className="md:px-6 px-4 py-3">
+                                            <CardTitle className={cn(
+                                                "group-hover:text-primary transition-colors",
+                                                "md:text-xl", // Desktop size
+                                                "text-lg" // Mobile size
+                                            )}>
                                                 {question.question}
                                             </CardTitle>
                                         </CardHeader>
                                     )}
                                     <CardContent className={cn(
-                                        !question.question && "pt-6",
-                                        "transition-all duration-200"
+                                        !question.question && "pt-4",
+                                        "transition-all duration-200",
+                                        "md:px-6", // Desktop padding
+                                        "px-4" // Mobile padding
                                     )}>
                                         {renderQuestionInput(question)}
                                     </CardContent>
                                 </Card>
                             ))}
 
-                        <div className="flex justify-between pt-6">
+                        {/* Navigation Buttons */}
+                        <div className={cn(
+                            "flex justify-between pt-6",
+                            " bottom-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+                            "border-t md:border-t-0",
+                            "p-4 md:p-0"
+                        )}>
                             <Button
                                 variant="outline"
                                 className="gap-2"
@@ -606,7 +782,7 @@ const InductionForm = () => {
                                 disabled={categories.indexOf(currentCategory) === 0}
                             >
                                 <ChevronLeft className="h-4 w-4" />
-                                Previous Section
+                                <span className="hidden md:inline">Previous Section</span>
                             </Button>
                             <Button
                                 className="gap-2"
@@ -622,10 +798,11 @@ const InductionForm = () => {
                                 }}
                             >
                                 {categories.indexOf(currentCategory) === categories.length - 1
-                                    ? 'Submit Form'
+                                    ? 'Submit'
                                     : (
                                         <>
-                                            Next Section
+                                            <span className="hidden md:inline">Next Section</span>
+                                            <span className="md:hidden">Next</span>
                                             <ChevronRight className="h-4 w-4" />
                                         </>
                                     )
