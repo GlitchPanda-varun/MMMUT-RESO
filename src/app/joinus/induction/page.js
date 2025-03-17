@@ -174,7 +174,7 @@ const InductionForm = () => {
             try {
                 const userData = localStorage.getItem('user');
                 if (!userData) {
-                    router.push('/login');
+                    router.push('/auth/Login');
                     return;
                 }
 
@@ -182,7 +182,7 @@ const InductionForm = () => {
                 const token = user.token;
 
                 if (!token) {
-                    router.push('/login');
+                    router.push('/auth/Login');
                     return;
                 }
 
@@ -198,7 +198,7 @@ const InductionForm = () => {
 
             } catch (error) {
                 console.error('Auth validation error:', error);
-                router.push('/login');
+                router.push('/auth/Login');
             } finally {
                 setIsLoading(false);
             }
