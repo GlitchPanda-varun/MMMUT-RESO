@@ -191,9 +191,8 @@ const InductionForm = () => {
                     ...prev,
                     'q1_Name': user.name,
                     'q1_Branch': user.department,
+                    'q1_Roll Number': user.urollno,
                     'q1_Semester': user.semester.toString(),
-                    'q1_Email': user.email,
-                    'q1_Phone': user.phone,
                 }));
 
             } catch (error) {
@@ -218,7 +217,7 @@ const InductionForm = () => {
             </Button>
             {question.questions.map((subQ, idx) => {
                 // Check if field should be disabled
-                const isDisabled = ['Name', 'Branch', 'Semester', 'Email', 'Phone'].includes(subQ.name);
+                const isDisabled = ['Name', 'Roll Number', 'Branch', 'Semester'].includes(subQ.name);
 
                 return (
                     <div key={idx} className="space-y-2 flex items-center gap-4">
@@ -415,7 +414,7 @@ const InductionForm = () => {
                         if (!response || response.trim() === '') {
                             toast.error(
                                 <div>
-                                    <p>Please complete the "{category}" section first</p>
+                                    <p>Please complete the &quot;{category}&quot; section first</p>
                                     <p className="text-sm text-muted-foreground mt-1">
                                         Missing: {subQ.name}
                                     </p>
@@ -433,7 +432,7 @@ const InductionForm = () => {
                     if (!hasAnyRating) {
                         toast.error(
                             <div>
-                                <p>Please complete the "{category}" section first</p>
+                                <p>Please complete the &quot;{category}&quot; section first</p>
                                 <p className="text-sm text-muted-foreground mt-1">
                                     Missing: Skills Rating
                                 </p>
@@ -450,7 +449,7 @@ const InductionForm = () => {
                         if (!response || response.trim() === '') {
                             toast.error(
                                 <div>
-                                    <p>Please complete the "{category}" section first</p>
+                                    <p>Please complete the &quot;{category}&quot; section first</p>
                                     <p className="text-sm text-muted-foreground mt-1">
                                         Missing: {profile.name}
                                     </p>
@@ -466,7 +465,7 @@ const InductionForm = () => {
                     if (!response || response.trim() === '') {
                         toast.error(
                             <div>
-                                <p>Please complete the "{category}" section first</p>
+                                <p>Please complete the &quot;{category}&quot; section first</p>
                                 <p className="text-sm text-muted-foreground mt-1">
                                     Missing: {question.question || 'Required field'}
                                 </p>

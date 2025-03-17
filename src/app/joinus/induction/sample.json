@@ -11,14 +11,9 @@
           "placeholder": "Enter your name"
         },
         {
-          "name": "Email",
+          "name": "Roll Number",
           "type": "text",
-          "placeholder": "Enter your email"
-        },
-        {
-          "name": "Phone",
-          "type": "text",
-          "placeholder": "Enter your phone number"
+          "placeholder": "Enter your roll number"
         },
         {
           "name": "Branch",
@@ -30,6 +25,17 @@
           "type": "text",
           "placeholder": "Enter your semester"
         },
+        {
+          "name": "Email",
+          "type": "text",
+          "placeholder": "Enter your email"
+        },
+        {
+          "name": "Phone",
+          "type": "text",
+          "placeholder": "Enter your phone number"
+        },
+
         {
           "name": "Brief Introduction",
           "type": "textarea",
