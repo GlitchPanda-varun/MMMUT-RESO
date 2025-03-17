@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, CheckCircle2, ChevronRight, ChevronLeft, Save, RotateCcw, AlertCircle } from "lucide-react";
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 // Memoized components for different question types
 const RatingButton = React.memo(({ option, active, onClick }) => (
@@ -31,7 +32,7 @@ const RatingButton = React.memo(({ option, active, onClick }) => (
 ));
 RatingButton.displayName = 'RatingButton';
 
-const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick }) => (
+const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick, validateCategory }) => (
     <Button
         variant="ghost"
         className={cn(
@@ -39,7 +40,11 @@ const CategoryButton = React.memo(({ category, hasAnswers, isCurrent, onClick })
             isCurrent && "bg-accent/50 font-medium",
             "hover:bg-accent/30"
         )}
-        onClick={onClick}
+        onClick={() => {
+            if (validateCategory(category)) {
+                onClick();
+            }
+        }}
     >
         <div className="flex items-center w-full justify-between">
             <div className="flex items-center">
@@ -84,6 +89,7 @@ const TextareaQuestion = React.memo(({ question, value, onChange }) => (
 TextareaQuestion.displayName = 'TextareaQuestion';
 
 const InductionForm = () => {
+    const router = useRouter();
     const [formResponses, setFormResponses] = useState(() => {
         if (typeof window !== 'undefined') {
             const saved = localStorage.getItem('inductionFormResponses');
@@ -93,6 +99,7 @@ const InductionForm = () => {
     });
     const [currentCategory, setCurrentCategory] = useState('Personal Information');
     const [isSaving, setIsSaving] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const categories = useMemo(() =>
         [...new Set(formData.questions.map(q => q.category))],
         []
@@ -160,6 +167,46 @@ const InductionForm = () => {
         return () => clearTimeout(timeout);
     }, [formResponses]);
 
+    // Add new useEffect for auth validation
+    useEffect(() => {
+        const validateAuth = async () => {
+            setIsLoading(true);
+            try {
+                const userData = localStorage.getItem('user');
+                if (!userData) {
+                    router.push('/login');
+                    return;
+                }
+
+                const user = JSON.parse(userData);
+                const token = user.token;
+
+                if (!token) {
+                    router.push('/login');
+                    return;
+                }
+
+                // Pre-fill form with user data
+                setFormResponses(prev => ({
+                    ...prev,
+                    'q1_Name': user.name,
+                    'q1_Branch': user.department,
+                    'q1_Semester': user.semester.toString(),
+                    'q1_Email': user.email,
+                    'q1_Phone': user.phone,
+                }));
+
+            } catch (error) {
+                console.error('Auth validation error:', error);
+                router.push('/login');
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        validateAuth();
+    }, [router]);
+
     // Question rendering
     const renderNestedQuestions = useCallback((question) => (
         <div className="space-y-6">
@@ -169,31 +216,38 @@ const InductionForm = () => {
                     Reso
                 </p>
             </Button>
-            {question.questions.map((subQ, idx) => (
-                <div key={idx} className="space-y-2 flex items-center gap-4">
-                    <Label htmlFor={`${question.id}_${subQ.name}`} className="text-base font-medium">
-                        {subQ?.name}
-                    </Label>
-                    {subQ.type === 'textarea' ? (
-                        <Textarea
-                            id={`${question.id}_${subQ.name}`}
-                            placeholder={subQ.placeholder}
-                            value={formResponses[`${question.id}_${subQ.name}`] || ''}
-                            onChange={(e) => handleInputChange(`${question.id}_${subQ.name}`, e.target.value)}
-                            className="min-h-[120px] resize-none"
-                        />
-                    ) : (
-                        <Input className="w-[300px]"
-                            id={`${question.id}_${subQ.name}`}
-                            type={subQ.name.toLowerCase().includes('email') ? 'email' : 'text'}
-                            placeholder={subQ.placeholder}
-                            value={formResponses[`${question.id}_${subQ.name}`] || ''}
-                            onChange={(e) => handleInputChange(`${question.id}_${subQ.name}`, e.target.value)}
-                        />
-                    )}
-                </div>
-            ))}
+            {question.questions.map((subQ, idx) => {
+                // Check if field should be disabled
+                const isDisabled = ['Name', 'Branch', 'Semester', 'Email', 'Phone'].includes(subQ.name);
 
+                return (
+                    <div key={idx} className="space-y-2 flex items-center gap-4">
+                        <Label htmlFor={`${question.id}_${subQ.name}`} className="text-base font-medium">
+                            {subQ?.name}
+                        </Label>
+                        {subQ.type === 'textarea' ? (
+                            <Textarea
+                                id={`${question.id}_${subQ.name}`}
+                                placeholder={subQ.placeholder}
+                                value={formResponses[`${question.id}_${subQ.name}`] || ''}
+                                onChange={(e) => handleInputChange(`${question.id}_${subQ.name}`, e.target.value)}
+                                className="min-h-[120px] resize-none"
+                                disabled={isDisabled}
+                            />
+                        ) : (
+                            <Input
+                                className="w-[300px]"
+                                id={`${question.id}_${subQ.name}`}
+                                type={subQ.name.toLowerCase().includes('email') ? 'email' : 'text'}
+                                placeholder={subQ.placeholder}
+                                value={formResponses[`${question.id}_${subQ.name}`] || ''}
+                                onChange={(e) => handleInputChange(`${question.id}_${subQ.name}`, e.target.value)}
+                                disabled={isDisabled}
+                            />
+                        )}
+                    </div>
+                );
+            })}
         </div>
     ), [formResponses, handleInputChange]);
 
@@ -272,6 +326,170 @@ const InductionForm = () => {
         }
     }, [formResponses, handleInputChange, renderNestedQuestions, renderRatingQuestion, renderLinksQuestion]);
 
+    // Add this validation function before the render
+    const validateForm = useCallback(() => {
+        const currentQuestions = formData.questions.filter(q => q.category === currentCategory);
+        let isValid = true;
+        let missingFields = [];
+
+        for (const question of currentQuestions) {
+            if (question.questions) {
+                // Check nested questions (like in Personal Information)
+                for (const subQ of question.questions) {
+                    const response = formResponses[`${question.id}_${subQ.name}`];
+                    if (!response || response.trim() === '') {
+                        isValid = false;
+                        missingFields.push(subQ.name);
+                    }
+                }
+            } else if (question.type === 'rating') {
+                // For rating questions, check if at least one skill is rated
+                const hasAnyRating = Object.values(question.skills).flat().some(skill =>
+                    formResponses[`${question.id}_${skill}`]
+                );
+                if (!hasAnyRating) {
+                    isValid = false;
+                    missingFields.push('Skills Rating');
+                }
+            } else if (question.type === 'links') {
+                // For links, check if at least one required link is provided
+                const requiredProfiles = question.profiles.filter(p => !p.optional);
+                for (const profile of requiredProfiles) {
+                    const response = formResponses[`${question.id}_${profile.name}`];
+                    if (!response || response.trim() === '') {
+                        isValid = false;
+                        missingFields.push(profile.name);
+                    }
+                }
+            } else {
+                // Check regular questions
+                const response = formResponses[question.id];
+                if (!response || response.trim() === '') {
+                    isValid = false;
+                    missingFields.push(question.question || 'Required field');
+                }
+            }
+        }
+
+        if (!isValid) {
+            toast.error(
+                <div>
+                    <p>Please fill in all required fields:</p>
+                    <ul className="list-disc pl-4 mt-2">
+                        {missingFields.slice(0, 3).map((field, i) => (
+                            <li key={i} className="text-sm">{field}</li>
+                        ))}
+                        {missingFields.length > 3 && (
+                            <li className="text-sm">...and {missingFields.length - 3} more</li>
+                        )}
+                    </ul>
+                </div>,
+                {
+                    duration: 4000,
+                    position: 'bottom-right',
+                }
+            );
+        }
+
+        return isValid;
+    }, [currentCategory, formResponses]);
+
+    // Add this function after the validateForm function
+    const validateCategory = useCallback((targetCategory) => {
+        // Allow moving backwards without validation
+        const targetIndex = categories.indexOf(targetCategory);
+        const currentIndex = categories.indexOf(currentCategory);
+        if (targetIndex < currentIndex) return true;
+
+        // Get all categories up to the target one
+        const categoriesToValidate = categories.slice(0, targetIndex);
+
+        for (const category of categoriesToValidate) {
+            const categoryQuestions = formData.questions.filter(q => q.category === category);
+
+            for (const question of categoryQuestions) {
+                if (question.questions) {
+                    // Check nested questions
+                    for (const subQ of question.questions) {
+                        const response = formResponses[`${question.id}_${subQ.name}`];
+                        if (!response || response.trim() === '') {
+                            toast.error(
+                                <div>
+                                    <p>Please complete the "{category}" section first</p>
+                                    <p className="text-sm text-muted-foreground mt-1">
+                                        Missing: {subQ.name}
+                                    </p>
+                                </div>,
+                                { duration: 3000 }
+                            );
+                            return false;
+                        }
+                    }
+                } else if (question.type === 'rating') {
+                    // Check if at least one skill is rated
+                    const hasAnyRating = Object.values(question.skills).flat().some(skill =>
+                        formResponses[`${question.id}_${skill}`]
+                    );
+                    if (!hasAnyRating) {
+                        toast.error(
+                            <div>
+                                <p>Please complete the "{category}" section first</p>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    Missing: Skills Rating
+                                </p>
+                            </div>,
+                            { duration: 3000 }
+                        );
+                        return false;
+                    }
+                } else if (question.type === 'links') {
+                    // Check if required links are provided
+                    const requiredProfiles = question.profiles.filter(p => !p.optional);
+                    for (const profile of requiredProfiles) {
+                        const response = formResponses[`${question.id}_${profile.name}`];
+                        if (!response || response.trim() === '') {
+                            toast.error(
+                                <div>
+                                    <p>Please complete the "{category}" section first</p>
+                                    <p className="text-sm text-muted-foreground mt-1">
+                                        Missing: {profile.name}
+                                    </p>
+                                </div>,
+                                { duration: 3000 }
+                            );
+                            return false;
+                        }
+                    }
+                } else {
+                    // Check regular questions
+                    const response = formResponses[question.id];
+                    if (!response || response.trim() === '') {
+                        toast.error(
+                            <div>
+                                <p>Please complete the "{category}" section first</p>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    Missing: {question.question || 'Required field'}
+                                </p>
+                            </div>,
+                            { duration: 3000 }
+                        );
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }, [categories, currentCategory, formResponses]);
+
+    if (isLoading) {
+        return (
+            <div className="flex h-screen items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+
     // Main component return statement
     return (
         <div className="flex h-[calc(100vh-4rem)] bg-background">
@@ -303,6 +521,7 @@ const InductionForm = () => {
                                     hasAnswers={categoryCompletionStatus[category]}
                                     isCurrent={currentCategory === category}
                                     onClick={() => setCurrentCategory(category)}
+                                    validateCategory={validateCategory}
                                 />
                             ))}
                         </div>
@@ -380,11 +599,9 @@ const InductionForm = () => {
                                 variant="outline"
                                 className="gap-2"
                                 onClick={() => {
-                                    if (validateForm()) {
-                                        const currentIndex = categories.indexOf(currentCategory);
-                                        if (currentIndex > 0) {
-                                            setCurrentCategory(categories[currentIndex - 1]);
-                                        }
+                                    const currentIndex = categories.indexOf(currentCategory);
+                                    if (currentIndex > 0) {
+                                        setCurrentCategory(categories[currentIndex - 1]);
                                     }
                                 }}
                                 disabled={categories.indexOf(currentCategory) === 0}

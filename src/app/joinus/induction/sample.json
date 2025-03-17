@@ -221,7 +221,7 @@
     },
     {
       "id": "q16",
-      "category": "Miscellaneous",
+      "category": "Personality",
       "question": "Are you a part of any other society? If yes, mention their name (Priority Wise).",
       "type": "text",
       "placeholder": "List other societies you are part of or 'None'."

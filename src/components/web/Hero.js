@@ -21,10 +21,13 @@ import {
   FileQuestion,
   BookOpen,
   FileText,
-  ClipboardList
+  ClipboardList,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 
 const Hero = () => {
+  const [isCollapsed, setIsCollapsed] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
@@ -69,23 +72,40 @@ const Hero = () => {
     }`;
 
   return (
-    <div className="border-r border-gray-200 dark:border-gray-800 touch-manipulation">
-      <div className="sticky left-0 top-0 flex h-screen w-fit flex-col justify-between p-4 pt-20 max-sm:hidden lg:w-[280px]">
+    <div className="border-r border-gray-200 dark:border-gray-800 touch-manipulation relative">
+      <button
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="absolute right-0 top-12 transform translate-x-1/2 z-10 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200 z-10"
+        aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+        {isCollapsed ? (
+          <PanelLeftOpen className="w-4 h-4 stroke-[1.5]" />
+        ) : (
+          <PanelLeftClose className="w-4 h-4 stroke-[1.5]" />
+        )}
+      </button>
+
+      <div className={`sticky left-0 top-0 flex h-screen flex-col justify-between p-4 pt-20 max-sm:hidden transition-all duration-300 z-10 ${isCollapsed ? "w-[80px]" : "w-fit lg:w-[280px]"
+        }`}>
         <div className="flex flex-col gap-2">
           <Link href="/" className={getLinkClasses("/")}>
             <Home className="w-5 h-5 mr-3 stroke-[1.5]" />
-            <span>Home</span>
+            <span className={`${isCollapsed ? "hidden" : "block"}`}>Home</span>
           </Link>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className={`flex items-center p-3 rounded-lg justify-start w-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200`}>
                 <Library className="w-5 h-5 mr-3 stroke-[1.5]" />
-                <span>Resources</span>
-                <ChevronRight className="w-4 h-4 ml-auto transition-transform duration-200 group-data-[state=open]:rotate-90" />
+                <span className={`${isCollapsed ? "hidden" : "block"}`}>Resources</span>
+                <ChevronRight className={`w-4 h-4 transition-transform duration-200 group-data-[state=open]:rotate-90 ${isCollapsed ? "hidden" : "ml-auto"
+                  }`} />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="min-w-[220px] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg">
+            <DropdownMenuContent
+              className="min-w-[220px] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-lg"
+              side={isCollapsed ? "right" : "bottom"}
+            >
               <DropdownMenuLabel className="text-sm font-medium">Resources</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="focus:bg-blue-50 dark:focus:bg-blue-950">
@@ -128,11 +148,14 @@ const Hero = () => {
               href={link.route}
               key={link.label}
               className={getLinkClasses(link.route)}
+              title={isCollapsed ? link.label : ""}
             >
               {link.icon && (
                 <link.icon className="w-5 h-5 mr-3 stroke-[1.5]" />
               )}
-              {link.label}
+              <span className={`${isCollapsed ? "hidden" : "block"}`}>
+                {link.label}
+              </span>
             </Link>
           ))}
         </div>

@@ -4,12 +4,12 @@ export const MMMUT_RESO_Club = {
         "branding": {
             "tagline": "Innovate, Impact, Inspire",
             "values": [
-                "Meaningful Engagement",
-                "Skill Development",
-                "Transparency",
+                "Respect",
+                "Innovation",
                 "Inclusivity",
-                "Real Impact",
-                "Purpose"
+                "Integrity",
+                "Passion",
+                "Growth"
             ]
         },
         "strategies": {
