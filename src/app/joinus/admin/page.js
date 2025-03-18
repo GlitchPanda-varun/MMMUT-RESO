@@ -89,25 +89,30 @@ export default function AdminPage() {
     const handleStatusChange = async (applicationId, newStatus) => {
         try {
             setUpdatingStatus(applicationId);
-            const response = await fetch(`https://erp-back.vercel.app/api/induction/status/${applicationId}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ status: newStatus.toUpperCase() })
-            });
-
-            const data = await response.json();
-            if (data.success) {
-                setApplications(applications.map(app =>
-                    app._id === applicationId
-                        ? { ...app, status: newStatus.toUpperCase() }
-                        : app
-                ));
-                toast.success(`Status updated to ${newStatus}`);
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.team === true) {
+                const response = await fetch(`https://erp-back.vercel.app/api/induction/status/${applicationId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ status: newStatus.toUpperCase() })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    setApplications(applications.map(app =>
+                        app._id === applicationId
+                            ? { ...app, status: newStatus.toUpperCase() }
+                            : app
+                    ));
+                    toast.success(`Status updated to ${newStatus}`);
+                } else {
+                    toast.error("Failed to update status");
+                }
             } else {
-                toast.error("Failed to update status");
+                toast.error("User does not have permission to update status.");
             }
+
         } catch (error) {
             console.error('Error updating status:', error);
             toast.error("Error updating status");
@@ -576,16 +581,16 @@ export default function AdminPage() {
                                                     <span
                                                         key={idx}
                                                         className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${skill.rating === 'Advanced' ? 'bg-green-900/50 text-green-300' :
-                                                                skill.rating === 'Intermediate' ? 'bg-blue-900/50 text-blue-300' :
-                                                                    skill.rating === 'Basic' ? 'bg-yellow-900/50 text-yellow-300' :
-                                                                        'bg-gray-700 text-gray-300'
+                                                            skill.rating === 'Intermediate' ? 'bg-blue-900/50 text-blue-300' :
+                                                                skill.rating === 'Basic' ? 'bg-yellow-900/50 text-yellow-300' :
+                                                                    'bg-gray-700 text-gray-300'
                                                             }`}
                                                     >
                                                         {skill.skill}
                                                         <span className={`ml-1 px-1.5 py-0.5 rounded-full text-xs ${skill.rating === 'Advanced' ? 'bg-green-800 text-green-200' :
-                                                                skill.rating === 'Intermediate' ? 'bg-blue-800 text-blue-200' :
-                                                                    skill.rating === 'Basic' ? 'bg-yellow-800 text-yellow-200' :
-                                                                        'bg-gray-600 text-gray-300'
+                                                            skill.rating === 'Intermediate' ? 'bg-blue-800 text-blue-200' :
+                                                                skill.rating === 'Basic' ? 'bg-yellow-800 text-yellow-200' :
+                                                                    'bg-gray-600 text-gray-300'
                                                             }`}>
                                                             {skill.rating}
                                                         </span>
