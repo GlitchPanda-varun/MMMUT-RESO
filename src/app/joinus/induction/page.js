@@ -14,6 +14,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, CheckCircle2, ChevronRight, ChevronLeft, Save, RotateCcw, AlertCircle } from "lucide-react";
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 
 // Memoized components for different question types
 const RatingButton = React.memo(({ option, active, onClick }) => (
@@ -640,6 +641,119 @@ const InductionForm = () => {
         );
     };
 
+    const handleSubmitForm = async () => {
+        try {
+            // Get user data from localStorage
+            const userData = localStorage.getItem('user');
+            if (!userData) {
+                toast.error('Please login to submit the form');
+                router.push('/auth/Login');
+                return;
+            }
+
+            const user = JSON.parse(userData);
+            // console.log(user.token);
+
+            const token = user.token;
+
+            // Transform form responses into the required format
+            const formattedData = {
+                personalInfo: {
+                    name: formResponses['q1_Name'],
+                    rollNumber: formResponses['q1_Roll Number'],
+                    branch: formResponses['q1_Branch'],
+                    semester: formResponses['q1_Semester'],
+                    email: formResponses['q1_Email'],
+                    phone: formResponses['q1_Phone'],
+                    introduction: formResponses['q1_Brief Introduction'],
+                    strengths: formResponses['q2'],
+                    weaknesses: formResponses['q3'],
+                    achievements: formResponses['q7']
+                },
+                skills: {
+                    designMultimedia: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Design & Multimedia'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    programmingTech: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Programming & Tech'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    contentWriting: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Content & Writing'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    additionalSkills: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Additional Skills'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        }))
+                },
+                portfolio: {
+                    github: formResponses['q5_Github'],
+                    codechef: formResponses['q5_Codechef'],
+                    codeforces: formResponses['q5_Codeforces'],
+                    leetcode: formResponses['q5_Leetcode'],
+                    project1: formResponses['q5_Project1'],
+                    project2: formResponses['q5_Project2'],
+                    videoEditingProject: formResponses['q5_Any Video Editing Project'],
+                    otherLinks: formResponses['q5_Other']
+                },
+                mmmutReso: {
+                    whyInduct: formResponses['q6'],
+                    inspiration: formResponses['q8'],
+                    suggestedChanges: formResponses['q9'],
+                    expectations: formResponses['q15'],
+                    thoughts: formResponses['q17']
+                },
+                personality: {
+                    teamExperience: formResponses['q10'],
+                    conflictResolution: formResponses['q11'],
+                    teamBonding: formResponses['q12'],
+                    feedbackResponse: formResponses['q13'],
+                    timeManagement: formResponses['q14'],
+                    otherSocieties: formResponses['q16']
+                }
+            };
+
+            // Submit the form data
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_URL}/api/induction/submit/${user._id}`,
+                formattedData,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+
+            if (response.data.success) {
+                toast.success('Form submitted successfully!');
+                // Clear form data from localStorage
+                // localStorage.removeItem('inductionFormResponses');
+                // Redirect to home page or confirmation page
+                router.push('/');
+            } else {
+                throw new Error(response.data.message || 'Failed to submit form');
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            toast.error(error.response?.data?.message || 'Failed to submit form. Please try again.');
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="flex h-screen items-center justify-center">
@@ -786,13 +900,14 @@ const InductionForm = () => {
                             </Button>
                             <Button
                                 className="gap-2"
-                                onClick={() => {
+                                onClick={async () => {
                                     if (validateForm()) {
                                         const currentIndex = categories.indexOf(currentCategory);
                                         if (currentIndex < categories.length - 1) {
                                             setCurrentCategory(categories[currentIndex + 1]);
                                         } else {
-                                            toast.success('Form completed! Thank you for your submission.');
+                                            // This is the final section, submit the form
+                                            await handleSubmitForm();
                                         }
                                     }
                                 }}
