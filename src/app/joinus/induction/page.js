@@ -14,6 +14,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, CheckCircle2, ChevronRight, ChevronLeft, Save, RotateCcw, AlertCircle } from "lucide-react";
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import axios from 'axios';
 
 // Memoized components for different question types
 const RatingButton = React.memo(({ option, active, onClick }) => (
@@ -113,6 +114,8 @@ const InductionForm = () => {
         [...new Set(formData.questions.map(q => q.category))],
         []
     );
+    const [image, setImage] = useState('');
+    const [loading, setLoading] = useState(false);
 
     // Memoized category completion status
     const categoryCompletionStatus = useMemo(() => {
@@ -252,11 +255,66 @@ const InductionForm = () => {
         validateAuth();
     }, [router]);
 
+    const handleImageUpload = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            toast.error('Please upload an image file');
+            return;
+        }
+
+        // Validate file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            toast.error('Image size should be less than 5MB');
+            return;
+        }
+
+        setLoading(true);
+        try {
+            // Create form data
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", "Avatar");
+            formData.append("cloud_name", "dtuowpaep");
+
+            // Upload to Cloudinary
+            const response = await fetch(
+                `https://api.cloudinary.com/v1_1/dtuowpaep/image/upload`,
+                {
+                    method: "POST",
+                    body: formData,
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to upload image');
+            }
+
+            const data = await response.json();
+            if (!data.secure_url) {
+                throw new Error('No image URL received');
+            }
+
+            setImage(data.secure_url);
+            setFormResponses(prev => ({ ...prev, 'q1_Image': data.secure_url }));
+            toast.success("Image uploaded successfully");
+        } catch (error) {
+            console.error('Image upload error:', error);
+            toast.error(error.message || "Error uploading image");
+            // Clear the file input
+            e.target.value = '';
+        } finally {
+            setLoading(false);
+        }
+    };
+
     // Question rendering
     const renderNestedQuestions = useCallback((question) => (
         <div className="space-y-6">
             <Button variant="outline" className="gap-2 w-full md:w-auto">
-                <Image src="/images/logo.png" alt="logo" width={20} height={20} />
+                <Image src="/public/images/logo.png" alt="Reso logo" width={20} height={20} />
                 <p>Reso</p>
             </Button>
             {question.questions.map((subQ, idx) => {
@@ -274,7 +332,33 @@ const InductionForm = () => {
                         >
                             {subQ?.name}
                         </Label>
-                        {subQ.type === 'textarea' ? (
+                        {subQ.name === 'Image' ? (
+                            <div className="space-y-2 w-full">
+                                <Input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={handleImageUpload}
+                                    className="w-full"
+                                    disabled={loading}
+                                />
+                                {loading && (
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                        Uploading...
+                                    </div>
+                                )}
+                                {image && (
+                                    <div className="relative w-32 h-32 rounded-lg overflow-hidden border">
+                                        <Image
+                                            src={image}
+                                            alt="Profile"
+                                            fill
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        ) : subQ.type === 'textarea' ? (
                             <Textarea
                                 id={`${question.id}_${subQ.name}`}
                                 placeholder={subQ.placeholder}
@@ -298,7 +382,7 @@ const InductionForm = () => {
                 );
             })}
         </div>
-    ), [formResponses, handleInputChange]);
+    ), [formResponses, handleInputChange, image, loading, handleImageUpload]);
 
     const renderRatingQuestion = useCallback((question) => (
         <div className="space-y-4">
@@ -640,6 +724,120 @@ const InductionForm = () => {
         );
     };
 
+    const handleSubmitForm = async () => {
+        try {
+            // Get user data from localStorage
+            const userData = localStorage.getItem('user');
+            if (!userData) {
+                toast.error('Please login to submit the form');
+                router.push('/auth/Login');
+                return;
+            }
+
+            const user = JSON.parse(userData);
+            // console.log(user.token);
+
+            const token = user.token;
+
+            // Transform form responses into the required format
+            const formattedData = {
+                personalInfo: {
+                    name: formResponses['q1_Name'],
+                    rollNumber: formResponses['q1_Roll Number'],
+                    branch: formResponses['q1_Branch'],
+                    semester: formResponses['q1_Semester'],
+                    email: formResponses['q1_Email'],
+                    phone: formResponses['q1_Phone'],
+                    introduction: formResponses['q1_Brief Introduction'],
+                    strengths: formResponses['q2'],
+                    weaknesses: formResponses['q3'],
+                    achievements: formResponses['q7'],
+                    image: formResponses['q1_Image'] || ''
+                },
+                skills: {
+                    designMultimedia: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Design & Multimedia'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    programmingTech: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Programming & Tech'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    contentWriting: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Content & Writing'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        })),
+                    additionalSkills: Object.entries(formResponses)
+                        .filter(([key, value]) => key.startsWith('q4_') &&
+                            formData.questions[3].skills['Additional Skills'].includes(key.replace('q4_', '')))
+                        .map(([key, value]) => ({
+                            skill: key.replace('q4_', ''),
+                            rating: value
+                        }))
+                },
+                portfolio: {
+                    github: formResponses['q5_Github'],
+                    codechef: formResponses['q5_Codechef'],
+                    codeforces: formResponses['q5_Codeforces'],
+                    leetcode: formResponses['q5_Leetcode'],
+                    project1: formResponses['q5_Project1'],
+                    project2: formResponses['q5_Project2'],
+                    videoEditingProject: formResponses['q5_Any Video Editing Project'],
+                    otherLinks: formResponses['q5_Other']
+                },
+                mmmutReso: {
+                    whyInduct: formResponses['q6'],
+                    inspiration: formResponses['q8'],
+                    suggestedChanges: formResponses['q9'],
+                    expectations: formResponses['q15'],
+                    thoughts: formResponses['q17']
+                },
+                personality: {
+                    teamExperience: formResponses['q10'],
+                    conflictResolution: formResponses['q11'],
+                    teamBonding: formResponses['q12'],
+                    feedbackResponse: formResponses['q13'],
+                    timeManagement: formResponses['q14'],
+                    otherSocieties: formResponses['q16']
+                }
+            };
+
+            // Submit the form data
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_API_URL}/api/induction/submit/${user._id}`,
+                formattedData,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                }
+            );
+
+            if (response.data.success) {
+                toast.success('Form submitted successfully!');
+                // Clear form data from localStorage
+                localStorage.removeItem('inductionFormResponses');
+                // Redirect to home page or confirmation page
+                router.push('/');
+            } else {
+                throw new Error(response.data.message || 'Failed to submit form');
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            toast.error(error.response?.data?.message || 'Failed to submit form. Please try again.');
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="flex h-screen items-center justify-center">
@@ -786,13 +984,14 @@ const InductionForm = () => {
                             </Button>
                             <Button
                                 className="gap-2"
-                                onClick={() => {
+                                onClick={async () => {
                                     if (validateForm()) {
                                         const currentIndex = categories.indexOf(currentCategory);
                                         if (currentIndex < categories.length - 1) {
                                             setCurrentCategory(categories[currentIndex + 1]);
                                         } else {
-                                            toast.success('Form completed! Thank you for your submission.');
+                                            // This is the final section, submit the form
+                                            await handleSubmitForm();
                                         }
                                     }
                                 }}

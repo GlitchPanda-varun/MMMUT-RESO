@@ -247,14 +247,14 @@ const JoinUs = () => {
                                 Join us and be part of a community that values growth, innovation, and meaningful impact.
                             </p>
                             <motion.a
-                                href="/joinus/explore"
+                                href="/joinus/induction"
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-base font-medium 
                                     bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 
                                     hover:to-teal-600 transition-all duration-300 shadow-lg hover:shadow-xl"
                             >
-                                <span>Explore Opportunities</span>
+                                <span>Induction Form</span>
                                 <ArrowRight className="w-4 h-4" />
                             </motion.a>
                         </div>
