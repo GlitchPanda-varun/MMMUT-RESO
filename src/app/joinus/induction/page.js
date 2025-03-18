@@ -101,10 +101,10 @@ TextareaQuestion.displayName = 'TextareaQuestion';
 const InductionForm = () => {
     const router = useRouter();
     const [formResponses, setFormResponses] = useState(() => {
-        // if (typeof window !== 'undefined') {
-        const saved = localStorage.getItem('inductionFormResponses');
-        return saved ? JSON.parse(saved) : {};
-        // }
+        if (typeof window !== 'undefined') {
+            const saved = localStorage.getItem('inductionFormResponses');
+            return saved ? JSON.parse(saved) : {};
+        }
         return {};
     });
     const [currentCategory, setCurrentCategory] = useState('Personal Information');
