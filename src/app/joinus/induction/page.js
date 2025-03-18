@@ -216,7 +216,7 @@ const InductionForm = () => {
         return () => clearTimeout(timeout);
     }, [formResponses]);
 
-    // Add new useEffect for auth validation
+    // Update the useEffect for auth validation
     useEffect(() => {
         const validateAuth = async () => {
             setIsLoading(true);
@@ -235,6 +235,34 @@ const InductionForm = () => {
                     return;
                 }
 
+                // Check if user has already filled the induction form
+                try {
+                    const inductionResponse = await axios.get(
+                        `https://erp-back.vercel.app/api/induction/${user._id}`,
+                        {
+                            headers: {
+                                'Authorization': `Bearer ${token}`,
+                                'Content-Type': 'application/json'
+                            }
+                        }
+                    );
+
+                    if (inductionResponse.data.success) {
+                        // User has already filled the form, redirect to dashboard
+                        toast.info('You have already submitted the induction form');
+                        router.push('/joinus/dashboard');
+                        return;
+                    }
+                } catch (error) {
+                    // If error is not "No induction form found", handle it
+                    if (error.response?.data?.message !== 'No induction form found for this student') {
+                        console.error('Error checking induction status:', error);
+                        toast.error('Failed to verify induction status. Please try again.');
+                        router.push('/auth/Login');
+                        return;
+                    }
+                }
+
                 // Pre-fill form with user data
                 setFormResponses(prev => ({
                     ...prev,
@@ -246,6 +274,7 @@ const InductionForm = () => {
 
             } catch (error) {
                 console.error('Auth validation error:', error);
+                toast.error('Authentication failed. Please login again.');
                 router.push('/auth/Login');
             } finally {
                 setIsLoading(false);
@@ -313,10 +342,7 @@ const InductionForm = () => {
     // Question rendering
     const renderNestedQuestions = useCallback((question) => (
         <div className="space-y-6">
-            <Button variant="outline" className="gap-2 w-full md:w-auto">
-                <Image src="/public/images/logo.png" alt="Reso logo" width={20} height={20} />
-                <p>Reso</p>
-            </Button>
+
             {question.questions.map((subQ, idx) => {
                 const isDisabled = ['Name', 'Roll Number', 'Branch', 'Semester'].includes(subQ.name);
 
@@ -338,7 +364,7 @@ const InductionForm = () => {
                                     type="file"
                                     accept="image/*"
                                     onChange={handleImageUpload}
-                                    className="w-full"
+                                    className="w-7"
                                     disabled={loading}
                                 />
                                 {loading && (
