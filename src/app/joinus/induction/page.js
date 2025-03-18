@@ -839,7 +839,7 @@ const InductionForm = () => {
 
             // Submit the form data
             const response = await axios.post(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/induction/submit/${user._id}`,
+                `https://erp-back.vercel.app/api/induction/submit/${user._id}`,
                 formattedData,
                 {
                     headers: {
