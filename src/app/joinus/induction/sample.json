@@ -3,12 +3,16 @@
     {
       "id": "q1",
       "category": "Personal Information",
-
       "questions": [
         {
           "name": "Name",
           "type": "text",
           "placeholder": "Enter your name"
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "placeholder": "Upload your profile picture"
         },
         {
           "name": "Roll Number",
@@ -35,7 +39,6 @@
           "type": "text",
           "placeholder": "Enter your phone number"
         },
-
         {
           "name": "Brief Introduction",
           "type": "textarea",
@@ -62,7 +65,12 @@
       "category": "Skills",
       "question": "Rate your experience in the following technical skills.",
       "type": "rating",
-      "rating_options": ["Don't Know", "Basic", "Intermediate", "Advanced"],
+      "rating_options": [
+        "Don't Know",
+        "Basic",
+        "Intermediate",
+        "Advanced"
+      ],
       "skills": {
         "Design & Multimedia": [
           "Adobe After Effects",
@@ -145,7 +153,6 @@
           "name": "Any Video Editing Project",
           "linkformat": ""
         },
-
         {
           "name": "Other",
           "placeholder": "Enter additional profile links (comma separated)"
@@ -165,7 +172,10 @@
       "question": "Mention your achievements.",
       "type": "textarea",
       "achievements": [
-        { "name": "Achievement Name", "description": "Achievement Description" }
+        {
+          "name": "Achievement Name",
+          "description": "Achievement Description"
+        }
       ],
       "placeholder": "List your significant achievements."
     },

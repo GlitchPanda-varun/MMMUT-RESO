@@ -101,10 +101,10 @@ TextareaQuestion.displayName = 'TextareaQuestion';
 const InductionForm = () => {
     const router = useRouter();
     const [formResponses, setFormResponses] = useState(() => {
-        if (typeof window !== 'undefined') {
-            const saved = localStorage.getItem('inductionFormResponses');
-            return saved ? JSON.parse(saved) : {};
-        }
+        // if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem('inductionFormResponses');
+        return saved ? JSON.parse(saved) : {};
+        // }
         return {};
     });
     const [currentCategory, setCurrentCategory] = useState('Personal Information');
@@ -114,6 +114,8 @@ const InductionForm = () => {
         [...new Set(formData.questions.map(q => q.category))],
         []
     );
+    const [image, setImage] = useState('');
+    const [loading, setLoading] = useState(false);
 
     // Memoized category completion status
     const categoryCompletionStatus = useMemo(() => {
@@ -253,11 +255,66 @@ const InductionForm = () => {
         validateAuth();
     }, [router]);
 
+    const handleImageUpload = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            toast.error('Please upload an image file');
+            return;
+        }
+
+        // Validate file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+            toast.error('Image size should be less than 5MB');
+            return;
+        }
+
+        setLoading(true);
+        try {
+            // Create form data
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", "Avatar");
+            formData.append("cloud_name", "dtuowpaep");
+
+            // Upload to Cloudinary
+            const response = await fetch(
+                `https://api.cloudinary.com/v1_1/dtuowpaep/image/upload`,
+                {
+                    method: "POST",
+                    body: formData,
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to upload image');
+            }
+
+            const data = await response.json();
+            if (!data.secure_url) {
+                throw new Error('No image URL received');
+            }
+
+            setImage(data.secure_url);
+            setFormResponses(prev => ({ ...prev, 'q1_Image': data.secure_url }));
+            toast.success("Image uploaded successfully");
+        } catch (error) {
+            console.error('Image upload error:', error);
+            toast.error(error.message || "Error uploading image");
+            // Clear the file input
+            e.target.value = '';
+        } finally {
+            setLoading(false);
+        }
+    };
+
     // Question rendering
     const renderNestedQuestions = useCallback((question) => (
         <div className="space-y-6">
             <Button variant="outline" className="gap-2 w-full md:w-auto">
-                <Image src="/images/logo.png" alt="logo" width={20} height={20} />
+                <Image src="/public/images/logo.png" alt="Reso logo" width={20} height={20} />
                 <p>Reso</p>
             </Button>
             {question.questions.map((subQ, idx) => {
@@ -275,7 +332,33 @@ const InductionForm = () => {
                         >
                             {subQ?.name}
                         </Label>
-                        {subQ.type === 'textarea' ? (
+                        {subQ.name === 'Image' ? (
+                            <div className="space-y-2 w-full">
+                                <Input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={handleImageUpload}
+                                    className="w-full"
+                                    disabled={loading}
+                                />
+                                {loading && (
+                                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                        Uploading...
+                                    </div>
+                                )}
+                                {image && (
+                                    <div className="relative w-32 h-32 rounded-lg overflow-hidden border">
+                                        <Image
+                                            src={image}
+                                            alt="Profile"
+                                            fill
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        ) : subQ.type === 'textarea' ? (
                             <Textarea
                                 id={`${question.id}_${subQ.name}`}
                                 placeholder={subQ.placeholder}
@@ -299,7 +382,7 @@ const InductionForm = () => {
                 );
             })}
         </div>
-    ), [formResponses, handleInputChange]);
+    ), [formResponses, handleInputChange, image, loading, handleImageUpload]);
 
     const renderRatingQuestion = useCallback((question) => (
         <div className="space-y-4">
@@ -668,7 +751,8 @@ const InductionForm = () => {
                     introduction: formResponses['q1_Brief Introduction'],
                     strengths: formResponses['q2'],
                     weaknesses: formResponses['q3'],
-                    achievements: formResponses['q7']
+                    achievements: formResponses['q7'],
+                    image: formResponses['q1_Image'] || ''
                 },
                 skills: {
                     designMultimedia: Object.entries(formResponses)
@@ -742,7 +826,7 @@ const InductionForm = () => {
             if (response.data.success) {
                 toast.success('Form submitted successfully!');
                 // Clear form data from localStorage
-                // localStorage.removeItem('inductionFormResponses');
+                localStorage.removeItem('inductionFormResponses');
                 // Redirect to home page or confirmation page
                 router.push('/');
             } else {
