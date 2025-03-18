@@ -371,7 +371,7 @@ const JoinUs = () => {
                             Take the first step towards an exciting journey. Share your resume and let&apos;s create something amazing together.
                         </p>
                         <motion.a
-                            href="mailto:mmmut.xyz@gmail.com?subject=Join%20MMMUT%20Reso"
+                            href="/joinus/explore"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-lg font-medium 

@@ -15,7 +15,8 @@ import {
     BookOpen,
     Sprout,
     Heart,
-    Star
+    Star,
+    Send
 } from "lucide-react";
 import { MMMUT_RESO_Club } from "./MissionAndValues";
 const ExplorePage = () => {
@@ -287,7 +288,7 @@ const ExplorePage = () => {
                                 scrollbar-track-transparent hover:scrollbar-thumb-gray-600">
                                 <div className="space-y-6">
                                     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900/50 
-                                        to-black/50 border border-gray-800 p-8">
+                                        to-black/50 border border-gray-800 p-4">
                                         <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 opacity-50" />
                                         <div className="relative space-y-6">
                                             <div className="flex items-center gap-3">
@@ -454,7 +455,7 @@ const ExplorePage = () => {
                             Join a movement that fosters innovation, creativity, and collaboration.
                         </p>
                         <motion.a
-                            href="mailto:mmmut.xyz@gmail.com"
+                            href="/joinus/induction"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="inline-flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-base sm:text-lg font-medium 
@@ -464,7 +465,7 @@ const ExplorePage = () => {
                                 hover:shadow-purple-500/25"
                         >
                             Apply Now
-                            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                            <Send className="w-5 h-5" />
                         </motion.a>
                     </div>
                 </motion.div>

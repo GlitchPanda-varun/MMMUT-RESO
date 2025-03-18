@@ -75,7 +75,7 @@ const Hero = () => {
     <div className="border-r border-gray-200 dark:border-gray-800 touch-manipulation relative">
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute right-0 top-12 transform translate-x-1/2 z-10 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200 z-10"
+        className="absolute right-0 top-12 transform translate-x-1/2 z-10 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200 hidden sm:block"
         aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
       >
         {isCollapsed ? (
