@@ -183,7 +183,7 @@ const Navbar = () => {
                         <span>Profile</span>
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem>
+                    {/* <DropdownMenuItem>
                       <Link
                         href="https://attendance.mmmut.xyz"
                         target="_blank"
@@ -192,7 +192,7 @@ const Navbar = () => {
                         <UserRoundCheck className="w-4 h-4" />
                         <span>Check Attendance</span>
                       </Link>
-                    </DropdownMenuItem>
+                    </DropdownMenuItem> */}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={handleLogout}
