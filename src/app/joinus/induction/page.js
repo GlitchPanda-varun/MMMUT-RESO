@@ -9,12 +9,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { 
-    Dialog, 
-    DialogContent, 
-    DialogHeader, 
-    DialogTitle, 
-    DialogDescription 
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -108,15 +108,16 @@ TextareaQuestion.displayName = 'TextareaQuestion';
 
 // Component to display countdown timer
 const CountdownTimer = React.memo(({ timeRemaining, onClick }) => (
-    <Badge 
-        variant="outline" 
+    <Badge
+        variant="outline"
         className="py-1.5 px-3 bg-primary/10 hover:bg-primary/20 cursor-pointer transition-all duration-200"
         onClick={onClick}
     >
         <div className="flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-primary" />
             <span className="text-xs">
-                Closes in: {timeRemaining.hours}h {timeRemaining.minutes}m {timeRemaining.seconds}s
+                {timeRemaining.days > 0 && `${timeRemaining.days}d `}
+                {timeRemaining.hours}h {timeRemaining.minutes}m {timeRemaining.seconds}s
             </span>
         </div>
     </Badge>
@@ -125,20 +126,26 @@ CountdownTimer.displayName = 'CountdownTimer';
 
 // Component to display when form is closed
 const FormClosedMessage = () => {
-    const today = new Date();
-    const formattedDate = today.toLocaleDateString('en-US', { 
-        month: 'long', 
+    const deadline = new Date('2025-03-24T22:00:00');
+    const formattedDate = deadline.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
         day: 'numeric',
         year: 'numeric'
     });
-    
+    const formattedTime = deadline.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+    });
+
     return (
         <div className="flex flex-col items-center justify-center h-[calc(100vh-4rem)] bg-background">
             <div className="max-w-md text-center space-y-6 p-6">
                 <AlertCircle className="h-16 w-16 text-destructive mx-auto opacity-80" />
                 <h1 className="text-2xl font-bold tracking-tight">Induction Form Closed</h1>
                 <p className="text-muted-foreground">
-                    The induction form submission period has ended at midnight on {formattedDate}. If you need any assistance, please contact us at mmmut.xyz@gmail.com
+                    The induction form submission period has ended at {formattedTime} on {formattedDate}. If you need any assistance, please contact us at mmmut.xyz@gmail.com
                 </p>
                 <Button onClick={() => window.location.href = '/'} className="mt-4">
                     Return to Home
@@ -150,23 +157,33 @@ const FormClosedMessage = () => {
 
 // Component to display detailed timer information in dialog
 const CountdownDialog = ({ isOpen, onClose, timeRemaining }) => {
-    const today = new Date();
-    const formattedDate = today.toLocaleDateString('en-US', { 
-        month: 'long', 
+    const deadline = new Date('2025-03-24T22:00:00');
+    const formattedDate = deadline.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
         day: 'numeric',
         year: 'numeric'
     });
-    
+    const formattedTime = deadline.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+    });
+
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>Form Submission Deadline</DialogTitle>
                     <DialogDescription>
-                        You have until 11:59 PM today ({formattedDate}) to complete and submit your induction form.
+                        You have until {formattedTime} on {formattedDate} to complete and submit your induction form.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="grid grid-cols-3 gap-4 py-4">
+                <div className="grid grid-cols-4 gap-4 py-4">
+                    <div className="flex flex-col items-center justify-center p-3 bg-muted rounded-lg">
+                        <span className="text-2xl font-bold">{timeRemaining.days}</span>
+                        <span className="text-xs text-muted-foreground">Days</span>
+                    </div>
                     <div className="flex flex-col items-center justify-center p-3 bg-muted rounded-lg">
                         <span className="text-2xl font-bold">{timeRemaining.hours}</span>
                         <span className="text-xs text-muted-foreground">Hours</span>
@@ -309,36 +326,36 @@ const InductionForm = () => {
         return () => clearTimeout(timeout);
     }, [formResponses]);
 
-    // Countdown timer for form deadline (Today at midnight)
+    // Update the countdown timer useEffect
     useEffect(() => {
         const calculateTimeRemaining = () => {
-            // Set deadline to today at midnight (11:59:59 PM)
+            // Set deadline to March 24, 2025, 10:00 PM
+            const deadline = new Date('2025-03-24T22:00:00');
             const now = new Date();
-            const deadline = new Date(now);
-            deadline.setHours(23, 59, 59, 999);
-            
+
             const difference = deadline.getTime() - now.getTime();
-            
+
             if (difference <= 0) {
                 setIsDeadlinePassed(true);
                 return;
             }
-            
+
+            // Calculate remaining time components
             const days = Math.floor(difference / (1000 * 60 * 60 * 24));
             const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-            
+
             setTimeRemaining({ days, hours, minutes, seconds });
         };
-        
+
         // Initial calculation
         calculateTimeRemaining();
-        
+
         // Update the countdown every second
         const timer = setInterval(calculateTimeRemaining, 1000);
-        
-        // Clear interval on component unmount
+
+        // Cleanup interval on component unmount
         return () => clearInterval(timer);
     }, []);
 
@@ -872,9 +889,9 @@ const InductionForm = () => {
                         />
                     </div>
                     <div className="flex items-center justify-between pt-1">
-                        <CountdownTimer 
-                            timeRemaining={timeRemaining} 
-                            onClick={() => setIsTimeDialogOpen(true)} 
+                        <CountdownTimer
+                            timeRemaining={timeRemaining}
+                            onClick={() => setIsTimeDialogOpen(true)}
                         />
                     </div>
                 </div>
@@ -1016,10 +1033,10 @@ const InductionForm = () => {
             "flex-col" // Mobile: stacked layout
         )}>
             {/* Countdown Dialog */}
-            <CountdownDialog 
-                isOpen={isTimeDialogOpen} 
-                onClose={() => setIsTimeDialogOpen(false)} 
-                timeRemaining={timeRemaining} 
+            <CountdownDialog
+                isOpen={isTimeDialogOpen}
+                onClose={() => setIsTimeDialogOpen(false)}
+                timeRemaining={timeRemaining}
             />
 
             {/* Sidebar - Hidden on mobile by default */}
@@ -1077,9 +1094,9 @@ const InductionForm = () => {
 
                             {/* Countdown Timer */}
                             <div className="flex items-center gap-2">
-                                <CountdownTimer 
-                                    timeRemaining={timeRemaining} 
-                                    onClick={() => setIsTimeDialogOpen(true)} 
+                                <CountdownTimer
+                                    timeRemaining={timeRemaining}
+                                    onClick={() => setIsTimeDialogOpen(true)}
                                 />
                                 <Button
                                     variant="outline"
