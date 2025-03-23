@@ -8,10 +8,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { 
+    Dialog, 
+    DialogContent, 
+    DialogHeader, 
+    DialogTitle, 
+    DialogDescription 
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Loader2, CheckCircle2, ChevronRight, ChevronLeft, Save, RotateCcw, AlertCircle } from "lucide-react";
+import { Loader2, CheckCircle2, ChevronRight, ChevronLeft, Save, RotateCcw, AlertCircle, Clock } from "lucide-react";
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
@@ -98,6 +106,88 @@ const TextareaQuestion = React.memo(({ question, value, onChange }) => (
 ));
 TextareaQuestion.displayName = 'TextareaQuestion';
 
+// Component to display countdown timer
+const CountdownTimer = React.memo(({ timeRemaining, onClick }) => (
+    <Badge 
+        variant="outline" 
+        className="py-1.5 px-3 bg-primary/10 hover:bg-primary/20 cursor-pointer transition-all duration-200"
+        onClick={onClick}
+    >
+        <div className="flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 text-primary" />
+            <span className="text-xs">
+                Closes in: {timeRemaining.hours}h {timeRemaining.minutes}m {timeRemaining.seconds}s
+            </span>
+        </div>
+    </Badge>
+));
+CountdownTimer.displayName = 'CountdownTimer';
+
+// Component to display when form is closed
+const FormClosedMessage = () => {
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-US', { 
+        month: 'long', 
+        day: 'numeric',
+        year: 'numeric'
+    });
+    
+    return (
+        <div className="flex flex-col items-center justify-center h-[calc(100vh-4rem)] bg-background">
+            <div className="max-w-md text-center space-y-6 p-6">
+                <AlertCircle className="h-16 w-16 text-destructive mx-auto opacity-80" />
+                <h1 className="text-2xl font-bold tracking-tight">Induction Form Closed</h1>
+                <p className="text-muted-foreground">
+                    The induction form submission period has ended at midnight on {formattedDate}. If you need any assistance, please contact us at mmmut.xyz@gmail.com
+                </p>
+                <Button onClick={() => window.location.href = '/'} className="mt-4">
+                    Return to Home
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+// Component to display detailed timer information in dialog
+const CountdownDialog = ({ isOpen, onClose, timeRemaining }) => {
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('en-US', { 
+        month: 'long', 
+        day: 'numeric',
+        year: 'numeric'
+    });
+    
+    return (
+        <Dialog open={isOpen} onOpenChange={onClose}>
+            <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                    <DialogTitle>Form Submission Deadline</DialogTitle>
+                    <DialogDescription>
+                        You have until 11:59 PM today ({formattedDate}) to complete and submit your induction form.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid grid-cols-3 gap-4 py-4">
+                    <div className="flex flex-col items-center justify-center p-3 bg-muted rounded-lg">
+                        <span className="text-2xl font-bold">{timeRemaining.hours}</span>
+                        <span className="text-xs text-muted-foreground">Hours</span>
+                    </div>
+                    <div className="flex flex-col items-center justify-center p-3 bg-muted rounded-lg">
+                        <span className="text-2xl font-bold">{timeRemaining.minutes}</span>
+                        <span className="text-xs text-muted-foreground">Minutes</span>
+                    </div>
+                    <div className="flex flex-col items-center justify-center p-3 bg-muted rounded-lg">
+                        <span className="text-2xl font-bold">{timeRemaining.seconds}</span>
+                        <span className="text-xs text-muted-foreground">Seconds</span>
+                    </div>
+                </div>
+                <p className="text-sm text-muted-foreground mt-2">
+                    Ensure you complete all sections of the form before the deadline. Your progress is automatically saved.
+                </p>
+            </DialogContent>
+        </Dialog>
+    );
+};
+
 const InductionForm = () => {
     const router = useRouter();
     const [formResponses, setFormResponses] = useState(() => {
@@ -110,6 +200,9 @@ const InductionForm = () => {
     const [currentCategory, setCurrentCategory] = useState('Personal Information');
     const [isSaving, setIsSaving] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [timeRemaining, setTimeRemaining] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+    const [isDeadlinePassed, setIsDeadlinePassed] = useState(false);
+    const [isTimeDialogOpen, setIsTimeDialogOpen] = useState(false);
     const categories = useMemo(() =>
         [...new Set(formData.questions.map(q => q.category))],
         []
@@ -215,6 +308,39 @@ const InductionForm = () => {
         }, 1000);
         return () => clearTimeout(timeout);
     }, [formResponses]);
+
+    // Countdown timer for form deadline (Today at midnight)
+    useEffect(() => {
+        const calculateTimeRemaining = () => {
+            // Set deadline to today at midnight (11:59:59 PM)
+            const now = new Date();
+            const deadline = new Date(now);
+            deadline.setHours(23, 59, 59, 999);
+            
+            const difference = deadline.getTime() - now.getTime();
+            
+            if (difference <= 0) {
+                setIsDeadlinePassed(true);
+                return;
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            setTimeRemaining({ days, hours, minutes, seconds });
+        };
+        
+        // Initial calculation
+        calculateTimeRemaining();
+        
+        // Update the countdown every second
+        const timer = setInterval(calculateTimeRemaining, 1000);
+        
+        // Clear interval on component unmount
+        return () => clearInterval(timer);
+    }, []);
 
     // Update the useEffect for auth validation
     useEffect(() => {
@@ -745,6 +871,12 @@ const InductionForm = () => {
                             style={{ width: `${currentProgress}%` }}
                         />
                     </div>
+                    <div className="flex items-center justify-between pt-1">
+                        <CountdownTimer 
+                            timeRemaining={timeRemaining} 
+                            onClick={() => setIsTimeDialogOpen(true)} 
+                        />
+                    </div>
                 </div>
             </div>
         );
@@ -872,12 +1004,24 @@ const InductionForm = () => {
         );
     }
 
+    // If deadline is passed, render the form closed message
+    if (isDeadlinePassed) {
+        return <FormClosedMessage />;
+    }
+
     return (
         <div className={cn(
             "flex h-[calc(100vh-4rem)] bg-background",
             "md:flex-row", // Desktop: side by side layout
             "flex-col" // Mobile: stacked layout
         )}>
+            {/* Countdown Dialog */}
+            <CountdownDialog 
+                isOpen={isTimeDialogOpen} 
+                onClose={() => setIsTimeDialogOpen(false)} 
+                timeRemaining={timeRemaining} 
+            />
+
             {/* Sidebar - Hidden on mobile by default */}
             <div className={cn(
                 "w-72 border-r bg-card/50 backdrop-blur-sm",
@@ -931,11 +1075,15 @@ const InductionForm = () => {
                                 </p>
                             </div>
 
-                            {/* Reset button - Hidden on mobile */}
-                            <div className="hidden md:flex items-center gap-4">
+                            {/* Countdown Timer */}
+                            <div className="flex items-center gap-2">
+                                <CountdownTimer 
+                                    timeRemaining={timeRemaining} 
+                                    onClick={() => setIsTimeDialogOpen(true)} 
+                                />
                                 <Button
                                     variant="outline"
-                                    className="gap-2"
+                                    className="gap-2 hidden md:flex"
                                     onClick={() => {
                                         if (window.confirm('Are you sure you want to reset the form? All progress will be lost.')) {
                                             localStorage.removeItem('inductionFormResponses');
