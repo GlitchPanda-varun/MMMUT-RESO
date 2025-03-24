@@ -29,6 +29,7 @@ export default function AdminPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [departmentFilter, setDepartmentFilter] = useState('all');
+    const [semesterFilter, setSemesterFilter] = useState('all');
     const [selectedApplication, setSelectedApplication] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
@@ -81,6 +82,12 @@ export default function AdminPage() {
                 return 'bg-red-100 text-red-800';
             case 'pending':
                 return 'bg-yellow-100 text-yellow-800';
+            case 'reviewing':
+                return 'bg-blue-100 text-blue-800';
+            case 'interview_1':
+                return 'bg-purple-100 text-purple-800';
+            case 'interview_2':
+                return 'bg-indigo-100 text-indigo-800';
             default:
                 return 'bg-gray-100 text-gray-800';
         }
@@ -146,20 +153,54 @@ export default function AdminPage() {
         return 0;
     });
 
+    const getSkillBadges = (skills, limit = 3) => {
+        if (!skills) return [];
+
+        const allSkills = [
+            ...(skills.designMultimedia || []),
+            ...(skills.programmingTech || []),
+            ...(skills.contentWriting || []),
+            ...(skills.additionalSkills || [])
+        ].filter(skill => skill && skill.rating && skill.rating !== "Don't Know");
+
+        return allSkills.slice(0, limit).map((skill, idx) => (
+            <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mr-2">
+                {skill.skill} - {skill.rating}
+            </span>
+        ));
+    };
+
+    // Get unique departments
+    const departments = [...new Set(applications.map(app => app.student.department))];
+
+    // Get unique semesters
+    const semesters = [...new Set(applications.map(app => app.student.semester))].sort((a, b) => a - b);
+
     const filteredApplications = sortedApplications.filter(app => {
-        const matchesSearch =
-            app.personalInfo.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            app.student.email.toLowerCase().includes(searchTerm.toLowerCase());
+        // Add null checks and default values
+        const name = app?.personalInfo?.name || '';
+        const email = app?.student?.email || '';
+        const status = app?.status || '';
+        const department = app?.student?.department || '';
+        const semester = app?.student?.semester || '';
+
+        const matchesSearch = searchTerm === '' ||
+            name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            email.toLowerCase().includes(searchTerm.toLowerCase());
 
         const matchesStatus =
             statusFilter === 'all' ||
-            app.status.toLowerCase() === statusFilter.toLowerCase();
+            status.toLowerCase() === statusFilter.toLowerCase();
 
         const matchesDepartment =
             departmentFilter === 'all' ||
-            app.student.department === departmentFilter;
+            department === departmentFilter;
 
-        return matchesSearch && matchesStatus && matchesDepartment;
+        const matchesSemester =
+            semesterFilter === 'all' ||
+            semester.toString() === semesterFilter;
+
+        return matchesSearch && matchesStatus && matchesDepartment && matchesSemester;
     });
 
     // Pagination
@@ -168,24 +209,6 @@ export default function AdminPage() {
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
     );
-
-    // Get unique departments
-    const departments = [...new Set(applications.map(app => app.student.department))];
-
-    const getSkillBadges = (skills, limit = 3) => {
-        const allSkills = [
-            ...skills.designMultimedia,
-            ...skills.programmingTech,
-            ...skills.contentWriting,
-            ...skills.additionalSkills
-        ].filter(skill => skill.rating !== "Don't Know");
-
-        return allSkills.slice(0, limit).map((skill, idx) => (
-            <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mr-2">
-                {skill.skill} - {skill.rating}
-            </span>
-        ));
-    };
 
     if (isLoading) {
         return (
@@ -251,7 +274,7 @@ export default function AdminPage() {
 
                 {/* Filters section */}
                 <div className="p-6">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                         <div className="relative">
                             <input
                                 type="text"
@@ -272,6 +295,20 @@ export default function AdminPage() {
                                 <SelectItem value="all">All Departments</SelectItem>
                                 {departments.map(dept => (
                                     <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <Select
+                            value={semesterFilter}
+                            onValueChange={setSemesterFilter}
+                        >
+                            <SelectTrigger>
+                                <SelectValue placeholder="Filter by semester" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">All Semesters</SelectItem>
+                                {semesters.map(sem => (
+                                    <SelectItem key={sem} value={sem.toString()}>Semester {sem}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -350,7 +387,7 @@ export default function AdminPage() {
                                         <TableCell>
                                             <div className="flex flex-wrap gap-1">
                                                 {getSkillBadges(application.skills)}
-                                                {application.skills.designMultimedia.length > 3 && (
+                                                {application.skills?.designMultimedia?.length > 3 && (
                                                     <button
                                                         onClick={() => setSelectedApplication(application)}
                                                         className="text-sm text-blue-600 hover:text-blue-800"
