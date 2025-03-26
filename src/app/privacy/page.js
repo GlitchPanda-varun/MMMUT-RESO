@@ -109,6 +109,23 @@ export default function PrivacyPage() {
                                 </div>
 
                                 <div>
+                                    <h4 className="text-lg font-semibold text-gray-800">Media Permissions</h4>
+                                    <p className="text-gray-700">Our Service may request access to your device's camera and photo gallery for the following core functionalities:</p>
+                                    <ul className="list-disc pl-6 space-y-2 text-gray-700">
+                                        <li>
+                                            <p><strong>Profile Pictures:</strong> To allow you to upload and update your profile picture</p>
+                                        </li>
+                                        <li>
+                                            <p><strong>Content Sharing:</strong> To enable you to share photos and videos related to educational content, assignments, or course materials</p>
+                                        </li>
+                                        <li>
+                                            <p><strong>Document Scanning:</strong> To allow you to scan and upload educational documents, assignments, or study materials</p>
+                                        </li>
+                                    </ul>
+                                    <p className="text-gray-700">These permissions are optional and you can deny or revoke them at any time through your device settings. However, this may limit your access to certain features of the Service that require these permissions.</p>
+                                </div>
+
+                                <div>
                                     <h4 className="text-lg font-semibold text-gray-800">Information from Third-Party Social Media Services</h4>
                                     <p className="text-gray-700">The Company allows You to create an account and log in to use the Service through the following Third-party Social Media Services:</p>
                                     <ul className="list-disc pl-6 space-y-2 text-gray-700">
