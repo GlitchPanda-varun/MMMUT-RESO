@@ -34,6 +34,7 @@ export default function AdminPage() {
     const [currentPage, setCurrentPage] = useState(1);
     const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
     const [updatingStatus, setUpdatingStatus] = useState(null);
+    const [isSendingEmails, setIsSendingEmails] = useState(false);
 
     useEffect(() => {
         const verifyAccess = async () => {
@@ -210,6 +211,49 @@ export default function AdminPage() {
         currentPage * ITEMS_PER_PAGE
     );
 
+    const handleBulkEmailsByStatus = async (status) => {
+        try {
+            setIsSendingEmails(true);
+
+            // Get all applications with the specified status
+            const candidateIds = applications
+                .filter(app => app.status.toLowerCase() === status.toLowerCase())
+                .map(app => app._id);
+
+            if (candidateIds.length === 0) {
+                toast.info('No candidates found with this status');
+                return;
+            }
+
+            const response = await fetch('http://localhost:4000/api/induction/notify-shortlisted', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    status: status.toUpperCase(),
+                    candidates: candidateIds
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                toast.success(`Emails sent to ${data.results.length} candidates`);
+                if (data.errors.length > 0) {
+                    toast.warning(`Failed to send ${data.errors.length} emails`);
+                }
+            } else {
+                toast.error('Failed to send emails');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            toast.error('Error sending emails');
+        } finally {
+            setIsSendingEmails(false);
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
@@ -234,40 +278,89 @@ export default function AdminPage() {
                         </div>
                         <div className="flex flex-wrap gap-3">
                             <div className="stats-card bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-                                <span className="text-sm text-yellow-800 font-medium">
-                                    Pending: {applications.filter(app => app.status.toLowerCase() === 'pending').length}
-                                </span>
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-yellow-800 font-medium">
+                                        Pending: {applications.filter(app => app.status.toLowerCase() === 'pending').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('pending')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
                             </div>
                             <div className="stats-card bg-blue-50 border border-blue-200 rounded-lg p-3">
-                                <span className="text-sm text-blue-800 font-medium">
-                                    Reviewing: {applications.filter(app => app.status.toLowerCase() === 'reviewing').length}
-                                </span>
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-blue-800 font-medium">
+                                        Reviewing: {applications.filter(app => app.status.toLowerCase() === 'reviewing').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('reviewing')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="stats-card bg-purple-50 border border-purple-200 rounded-lg p-3">
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-purple-800 font-medium">
+                                        Interview 1: {applications.filter(app => app.status.toLowerCase() === 'interview_1').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('interview_1')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-purple-500 text-white px-2 py-1 rounded hover:bg-purple-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="stats-card bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-indigo-800 font-medium">
+                                        Interview 2: {applications.filter(app => app.status.toLowerCase() === 'interview_2').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('interview_2')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-indigo-500 text-white px-2 py-1 rounded hover:bg-indigo-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
                             </div>
                             <div className="stats-card bg-green-50 border border-green-200 rounded-lg p-3">
-                                <span className="text-sm text-green-800 font-medium">
-                                    Interview 1: {applications.filter(app => app.status.toLowerCase() === 'interview_1').length}
-                                </span>
-                            </div>
-                            <div className="stats-card bg-green-50 border border-green-200 rounded-lg p-3">
-                                <span className="text-sm text-green-800 font-medium">
-                                    Interview 2: {applications.filter(app => app.status.toLowerCase() === 'interview_2').length}
-                                </span>
-                            </div>
-
-
-
-                            <div className="stats-card bg-green-50 border border-green-200 rounded-lg p-3">
-                                <span className="text-sm text-green-800 font-medium">
-                                    Accepted: {applications.filter(app => app.status.toLowerCase() === 'accepted').length}
-                                </span>
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-green-800 font-medium">
+                                        Accepted: {applications.filter(app => app.status.toLowerCase() === 'accepted').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('accepted')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-green-500 text-white px-2 py-1 rounded hover:bg-green-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
                             </div>
                             <div className="stats-card bg-red-50 border border-red-200 rounded-lg p-3">
-                                <span className="text-sm text-red-800 font-medium">
-                                    Rejected: {applications.filter(app => app.status.toLowerCase() === 'rejected').length}
-                                </span>
+                                <div className="flex flex-col">
+                                    <span className="text-sm text-red-800 font-medium">
+                                        Rejected: {applications.filter(app => app.status.toLowerCase() === 'rejected').length}
+                                    </span>
+                                    <button
+                                        onClick={() => handleBulkEmailsByStatus('rejected')}
+                                        disabled={isSendingEmails}
+                                        className="mt-2 text-xs bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
+                                    >
+                                        Send Emails
+                                    </button>
+                                </div>
                             </div>
-
-
                         </div>
                     </div>
                 </div>
