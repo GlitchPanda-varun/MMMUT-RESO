@@ -225,7 +225,7 @@ export default function AdminPage() {
                 return;
             }
 
-            const response = await fetch('https://erp-back.vercel.app/api/induction/notify-shortlisted', {
+            const response = await fetch('http://localhost:4000/api/induction/notify-shortlisted', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -235,6 +235,8 @@ export default function AdminPage() {
                     candidates: candidateIds
                 })
             });
+
+
 
             const data = await response.json();
 
@@ -253,6 +255,7 @@ export default function AdminPage() {
             setIsSendingEmails(false);
         }
     };
+    // hello
 
     if (isLoading) {
         return (

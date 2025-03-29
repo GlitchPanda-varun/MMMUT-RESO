@@ -110,7 +110,7 @@ export default function PrivacyPage() {
 
                                 <div>
                                     <h4 className="text-lg font-semibold text-gray-800">Media Permissions</h4>
-                                    <p className="text-gray-700">Our Service may request access to your device's camera and photo gallery for the following core functionalities:</p>
+                                    <p className="text-gray-700">Our Service may request access to your devices camera and photo gallery for the following core functionalities:</p>
                                     <ul className="list-disc pl-6 space-y-2 text-gray-700">
                                         <li>
                                             <p><strong>Profile Pictures:</strong> To allow you to upload and update your profile picture</p>
