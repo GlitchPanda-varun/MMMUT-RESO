@@ -371,8 +371,8 @@ export default function AdminPage() {
 
 
                 {/* Filters section */}
-                <div className="p-6">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div className="p-4">
+                    <div className="grid md:grid-cols-5 gap-4 mb-6">
                         <div className="relative">
                             <input
                                 type="text"
@@ -428,7 +428,7 @@ export default function AdminPage() {
                             </SelectContent>
                         </Select>
 
-                        <div>
+                        <div className=''>
                             <NoticeDialog />
                         </div>
                     </div>
