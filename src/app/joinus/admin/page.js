@@ -19,6 +19,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Eye } from 'lucide-react';
+import { NoticeDialog } from '@/components/NoticeDialog';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -368,6 +369,7 @@ export default function AdminPage() {
                     </div>
                 </div>
 
+
                 {/* Filters section */}
                 <div className="p-6">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -425,6 +427,10 @@ export default function AdminPage() {
                                 <SelectItem value="rejected">Rejected</SelectItem>
                             </SelectContent>
                         </Select>
+
+                        <div>
+                            <NoticeDialog />
+                        </div>
                     </div>
 
                     {/* Table section */}
