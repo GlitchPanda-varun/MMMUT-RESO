@@ -99,7 +99,7 @@ export function EditNoticeDialog({ notice, isOpen, onClose, onSuccess }) {
         <DialogHeader>
           <DialogTitle>Edit Notice</DialogTitle>
           <DialogDescription>
-            Make changes to the notice here. Click save when you're done.
+            Make changes to the notice here. Click save.
           </DialogDescription>
         </DialogHeader>
         <form
