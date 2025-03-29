@@ -18,8 +18,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select";
-import { Eye } from 'lucide-react';
+import { Eye, EyeIcon, View } from 'lucide-react';
 import { NoticeDialog } from '@/components/NoticeDialog';
+import Link from 'next/link';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -428,9 +429,16 @@ export default function AdminPage() {
                             </SelectContent>
                         </Select>
 
-                        <div className=''>
+                        <div className='flex gap-4 items-center'>
                             <NoticeDialog />
+                            <Link href="/joinus/admin/notice" className='flex p-2 gap-1 items-center'>
+
+                                <span className="text-blue-500 hover:text-blue-700 text-xs transition-colors">
+                                    Manage Notices
+                                </span>
+                            </Link>
                         </div>
+
                     </div>
 
                     {/* Table section */}
