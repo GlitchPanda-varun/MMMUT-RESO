@@ -51,7 +51,7 @@ export function EditNoticeDialog({ notice, isOpen, onClose, onSuccess }) {
 
     try {
       const response = await fetch(
-        `http://localhost:4000/api/induction-notice/update/${notice._id}`,
+        `https://erp-back.vercel.app/api/induction-notice/update/${notice._id}`,
         {
           method: "PATCH",
           headers: {

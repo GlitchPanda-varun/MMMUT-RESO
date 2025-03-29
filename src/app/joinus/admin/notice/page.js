@@ -48,7 +48,7 @@ export default function NoticePage() {
 
     const fetchNotices = async () => {
         try {
-            const response = await fetch('http://localhost:4000/api/induction-notice/all');
+            const response = await fetch('https://erp-back.vercel.app/api/induction-notice/all');
             const data = await response.json();
             if (data.success) {
                 setNotices(data.data);
@@ -69,7 +69,7 @@ export default function NoticePage() {
         try {
             setUpdatingActiveStatus(notice._id);
             const response = await fetch(
-                `http://localhost:4000/api/induction-notice/update/${notice._id}`,
+                `https://erp-back.vercel.app/api/induction-notice/update/${notice._id}`,
                 {
                     method: "PATCH",
                     headers: {

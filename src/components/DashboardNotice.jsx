@@ -23,7 +23,7 @@ export function DashboardNotice({ userStatus }) {
     const fetchNotices = async () => {
       try {
         const response = await fetch(
-          `http://localhost:4000/api/induction-notice/status/${userStatus}`,
+          `https://erp-back.vercel.app/api/induction-notice/status/${userStatus}`,
           {
             method: "GET",
             headers: {

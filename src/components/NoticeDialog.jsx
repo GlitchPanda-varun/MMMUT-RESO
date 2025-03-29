@@ -47,7 +47,7 @@ export function NoticeDialog() {
       }
 
       const response = await fetch(
-        "http://localhost:4000/api/induction-notice/create",
+        "https://erp-back.vercel.app/api/induction-notice/create",
         {
           method: "POST",
           headers: {
