@@ -34,6 +34,7 @@ import {
     MessageSquare
 } from "lucide-react";
 import Image from 'next/image';
+import { DashboardNotice } from "@/components/DashboardNotice";
 
 // Add this new constant for timeline steps
 const timelineSteps = {
@@ -358,21 +359,7 @@ const DashboardPage = () => {
                             <CardDescription>Updates about your application</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <div className="rounded-lg border bg-card p-4">
-                                <div className="flex items-start gap-4">
-                                    <AlertCircle className="w-6 h-6 text-blue-500 mt-1" />
-                                    <div className="space-y-1">
-                                        <p className="font-medium">Application Under Review</p>
-                                        <p className="text-sm text-muted-foreground">
-                                            Your application is currently being reviewed by our team. We will notify you about the next steps through email. Please make sure to check your email regularly.
-                                        </p>
-                                        <div className="pt-4 flex gap-4">
-
-                                            <Button className="w-full" onClick={() => window.location.href = 'mailto:mmmutresonance@gmail.com'}>Contact Support</Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <DashboardNotice userStatus={inductionData?.status} />
                         </CardContent>
                     </Card>
 
